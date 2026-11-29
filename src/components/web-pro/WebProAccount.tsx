@@ -40,6 +40,7 @@ export default function WebProAccount({ plan, onPlan, onActive }: Props) {
   const [notice, setNotice] = useState('');
   const [unlocking, setUnlocking] = useState(false);
   const [pendingPayment, setPendingPayment] = useState<string | null>(null);
+  const [freeScanDone, setFreeScanDone] = useState(false);
   const returned = useRef<{ paymentId: string | null; failed: boolean } | null>(null);
   const checkedUser = useRef<string | null>(null);
   const currentUser = useRef<string | null>(null);
@@ -141,18 +142,41 @@ export default function WebProAccount({ plan, onPlan, onActive }: Props) {
 
   if (access?.active) return <Workspace user={user} access={access} setAccess={setAccess} />;
 
+  const showFreeScan = !pendingPayment && (access?.freeScanAvailable === true || freeScanDone);
+  const freeUsage = access?.freeScanAvailable === true ? { used: 0, limit: 1 } : { used: 1, limit: 1 };
+
   return (
-    <Shell>
-      <Checkout
-        user={user} plan={plan} onPlan={onPlan} error={error} notice={notice} pendingPayment={pendingPayment}
-        onPaid={unlock}
-        onRestore={async () => {
-          const next = await restoreAccess();
-          setAccess(next);
-          return next.active;
-        }}
-      />
-    </Shell>
+    <div className="space-y-6">
+      {showFreeScan && (
+        <div className="mx-auto w-full max-w-4xl rounded-3xl border border-landing-green/35 bg-[#070b08] p-5 font-sans shadow-[0_30px_90px_-30px_rgba(29,185,84,0.35)] sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-landing-green">Included with your account</p>
+          <h2 className="mt-2 font-sans text-2xl font-bold text-white">Try 1 free plant photo report</h2>
+          <p className="mt-2 text-sm leading-relaxed text-white/75">
+            Upload a sharp leaf photo below for your free browser diagnosis. When you are ready for up to 40 weekly reports, saved numbers, and checklists, unlock Web Pro directly below.
+          </p>
+          <div className="mt-6">
+            <DiagnosisTool
+              freeScan
+              usage={freeUsage}
+              onUsage={(usage) => setAccess((prev) => (prev ? { ...prev, usage, freeScanAvailable: usage.used < usage.limit } : prev))}
+              onSaved={() => {}}
+              onFreeScanComplete={() => setFreeScanDone(true)}
+            />
+          </div>
+        </div>
+      )}
+      <Shell>
+        <Checkout
+          user={user} plan={plan} onPlan={onPlan} error={error} notice={notice} pendingPayment={pendingPayment}
+          onPaid={unlock}
+          onRestore={async () => {
+            const next = await restoreAccess();
+            setAccess(next);
+            return next.active;
+          }}
+        />
+      </Shell>
+    </div>
   );
 }
 

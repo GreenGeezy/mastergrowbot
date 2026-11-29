@@ -34,7 +34,7 @@
       ]
     },
     {
-      "source": "/(grow-tech/checkout|grow-tech/thank-you|playbooks/checkout|playbooks/thank-you|auth|shared|checkout-diagnostics|whop-embed-test)(.*)",
+      "source": "/(grow-tech/checkout|grow-tech/thank-you|playbooks/checkout|playbooks/thank-you|auth|shared|checkout-diagnostics|whop-embed-test|yt)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -530,6 +530,10 @@
     },
     {
       "source": "/auth/:path*",
+      "destination": "/client.html"
+    },
+    {
+      "source": "/yt",
       "destination": "/client.html"
     }
   ]

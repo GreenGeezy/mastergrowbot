@@ -9,8 +9,8 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4';
 import {
-  buyerOf, buildPrompt, checkPayment, membershipIsActive, parseReport, periodEndOf, planOf,
-  safeManageUrl, validImage, validThumbnail, WEEKLY_PHOTO_REPORTS,
+  buyerOf, buildPrompt, checkPayment, hasFreeScanAvailable, membershipIsActive, parseReport, periodEndOf, planOf,
+  safeManageUrl, validImage, validThumbnail, WEEKLY_PHOTO_REPORTS, type WebReport,
 } from './access.ts';
 
 type Json = Record<string, unknown>;
@@ -52,11 +52,57 @@ async function whop(path: string): Promise<Json | null> {
   return await res.json().catch(() => null) as Json | null;
 }
 
-const productId = () => {
+const productIds = () => {
   const id = Deno.env.get('WHOP_WEB_PRO_PRODUCT_ID');
   if (!id) throw new ApiError('Subscription checks are not set up yet.', 503, 'not_configured');
-  return id;
+  const bundle = Deno.env.get('WHOP_BUNDLE_PRODUCT_ID')?.trim();
+  return bundle && bundle !== id ? [id, bundle] : [id];
 };
+
+async function sendFreeScanRecapEmail(email: string, report: WebReport): Promise<void> {
+  const apiKey = Deno.env.get('RESEND_API_KEY')?.trim();
+  if (!apiKey || !email || email.endsWith('@privaterelay.appleid.com')) return;
+  const steps = report.fixSteps.map((s, i) => `${i + 1}. ${s}`).join('\n');
+  const text = [
+    'Your MasterGrowbot AI plant photo report is ready.',
+    '',
+    `Diagnosis: ${report.diagnosis}`,
+    `Health score: ${report.healthScore}/100 (${report.healthLabel})`,
+    `Confidence: ${report.confidence}%`,
+    '',
+    'Do this first:',
+    report.topAction,
+    '',
+    'Next steps:',
+    steps,
+    '',
+    'Want up to 40 browser photo reports every week, saved grow numbers, and printable checklists?',
+    'Start Web Pro ($59/year) or view your account: https://www.mastergrowbot.com/pro#account',
+    '',
+    'Prefer the mobile app? Eligible new Pro subscribers can try 3 days free:',
+    'iPhone: https://apps.apple.com/app/apple-store/id6752221060?pt=127859278&ct=web_pro_free_scan&mt=8',
+    'Android: https://play.google.com/store/apps/details?id=com.mastergrowbot.app&referrer=utm_source%3Demail%26utm_medium%3Dfree_scan%26utm_campaign%3Dweb_pro',
+    '',
+    'You received this one-time report recap because you ran a free browser plant scan on mastergrowbot.com.',
+    'Questions? Reply to support@mastergrowbot.com.',
+  ].join('\n');
+
+  try {
+    await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'MasterGrowbot AI <support@mastergrowbot.com>',
+        to: [email],
+        subject: `Your MasterGrowbot AI plant photo report: ${report.diagnosis}`,
+        text,
+      }),
+      signal: AbortSignal.timeout(4000),
+    });
+  } catch {
+    // Non-blocking: never fail a completed diagnosis if email delivery times out.
+  }
+}
 
 Deno.serve(async (req) => {
   const headers = cors(req);
@@ -79,7 +125,7 @@ Deno.serve(async (req) => {
 
     const body = await req.json().catch(() => null) as Json | null;
     const action = body?.action;
-    const product = productId();
+    const products = productIds();
 
     const linkedMembership = () => {
       const link = (user.app_metadata as Json | undefined)?.web_pro as Json | undefined;
@@ -87,39 +133,46 @@ Deno.serve(async (req) => {
     };
 
     // app_metadata can only be written with the service role, so a visitor cannot grant access.
+    // Preserve existing app_metadata keys (such as web_pro_free_scan_used) when linking.
     const link = async (membershipId: string, paymentId: string) => {
+      const existingMeta = (user.app_metadata as Json | undefined) ?? {};
       const { error } = await admin.auth.admin.updateUserById(user.id, {
-        app_metadata: { web_pro: { membership_id: membershipId, payment_id: paymentId, linked_at: new Date().toISOString() } },
+        app_metadata: {
+          ...existingMeta,
+          web_pro: { membership_id: membershipId, payment_id: paymentId, linked_at: new Date().toISOString() },
+        },
       });
       if (error) throw new ApiError('Your payment is safe, but we could not finish unlocking. Please try again.', 503, 'link_failed');
     };
 
     const activeMembership = async (id: string) => {
       const membership = await whop(`/memberships/${id}`);
-      return membership && membershipIsActive(membership, product, Date.now()) ? membership : null;
+      return membership && membershipIsActive(membership, products, Date.now()) ? membership : null;
     };
 
     /** Finds a paid checkout made by this account whose browser closed before it could be confirmed. */
     const recover = async (pages: number) => {
-      let after = '';
-      for (let page = 0; page < pages; page += 1) {
-        const query = new URLSearchParams({ product_id: product, status: 'paid', first: '100', order: 'created_at', direction: 'desc' });
-        const account = Deno.env.get('WHOP_COMPANY_ID');
-        if (account) query.set('account_id', account);
-        if (after) query.set('after', after);
-        const result = await whop(`/payments?${query}`);
-        for (const payment of (Array.isArray(result?.data) ? result.data : []) as Json[]) {
-          if (buyerOf(payment) !== user.id) continue;
-          const checked = checkPayment(payment, user.id, product);
-          if (!checked.ok) continue;
-          const membership = await activeMembership(checked.membershipId);
-          if (!membership) continue;
-          await link(checked.membershipId, String(payment.id));
-          return membership;
+      for (const product of products) {
+        let after = '';
+        for (let page = 0; page < pages; page += 1) {
+          const query = new URLSearchParams({ product_id: product, status: 'paid', first: '100', order: 'created_at', direction: 'desc' });
+          const account = Deno.env.get('WHOP_COMPANY_ID');
+          if (account) query.set('account_id', account);
+          if (after) query.set('after', after);
+          const result = await whop(`/payments?${query}`);
+          for (const payment of (Array.isArray(result?.data) ? result.data : []) as Json[]) {
+            if (buyerOf(payment) !== user.id) continue;
+            const checked = checkPayment(payment, user.id, products);
+            if (!checked.ok) continue;
+            const membership = await activeMembership(checked.membershipId);
+            if (!membership) continue;
+            await link(checked.membershipId, String(payment.id));
+            return membership;
+          }
+          const info = result?.page_info as Json | undefined;
+          if (!info?.has_next_page || typeof info.end_cursor !== 'string') break;
+          after = info.end_cursor;
         }
-        const info = result?.page_info as Json | undefined;
-        if (!info?.has_next_page || typeof info.end_cursor !== 'string') return null;
-        after = info.end_cursor;
       }
       return null;
     };
@@ -137,15 +190,20 @@ Deno.serve(async (req) => {
       return (data ?? []).reduce((sum: number, row: { request_count: number | null }) => sum + (row.request_count ?? 0), 0);
     };
 
-    const summary = async (membership: Json | null) => ({
-      active: Boolean(membership),
-      planId: membership ? planOf(membership) : null,
-      status: membership ? String(membership.status) : null,
-      renewsAt: membership ? (periodEndOf(membership) ? new Date(periodEndOf(membership)!).toISOString() : null) : null,
-      cancelAtPeriodEnd: membership ? membership.cancel_at_period_end === true : false,
-      manageUrl: membership ? safeManageUrl(membership.manage_url) : null,
-      usage: { used: membership ? await usedThisWeek() : 0, limit: WEEKLY_PHOTO_REPORTS },
-    });
+    const summary = async (membership: Json | null) => {
+      const active = Boolean(membership);
+      const freeScanAvailable = hasFreeScanAvailable(active, user.app_metadata as Json | undefined);
+      return {
+        active,
+        freeScanAvailable,
+        planId: membership ? planOf(membership) : null,
+        status: membership ? String(membership.status) : null,
+        renewsAt: membership ? (periodEndOf(membership) ? new Date(periodEndOf(membership)!).toISOString() : null) : null,
+        cancelAtPeriodEnd: membership ? membership.cancel_at_period_end === true : false,
+        manageUrl: membership ? safeManageUrl(membership.manage_url) : null,
+        usage: { used: active ? await usedThisWeek() : (freeScanAvailable ? 0 : 1), limit: active ? WEEKLY_PHOTO_REPORTS : 1 },
+      };
+    };
 
     if (action === 'status') return reply(await summary(await currentMembership(1)));
     if (action === 'restore') return reply(await summary(await currentMembership(5)));
@@ -155,7 +213,7 @@ Deno.serve(async (req) => {
       if (typeof paymentId !== 'string' || !/^pay_\w{4,80}$/.test(paymentId)) throw new ApiError('That payment could not be found.', 400, 'payment_mismatch');
       const payment = await whop(`/payments/${paymentId}`);
       if (!payment) throw new ApiError('Your payment is still processing.', 409, 'payment_pending');
-      const checked = checkPayment(payment, user.id, product);
+      const checked = checkPayment(payment, user.id, products);
       if (!checked.ok) {
         if (checked.code === 'payment_pending') throw new ApiError('Your payment is still processing.', 409, 'payment_pending');
         if (checked.code === 'payment_not_paid') throw new ApiError('That payment was not completed.', 402, 'payment_not_paid');
@@ -163,7 +221,7 @@ Deno.serve(async (req) => {
       }
       const membership = await whop(`/memberships/${checked.membershipId}`);
       if (!membership) throw new ApiError('Your payment is still processing.', 409, 'payment_pending');
-      if (!membershipIsActive(membership, product, Date.now())) {
+      if (!membershipIsActive(membership, products, Date.now())) {
         if (['canceled', 'expired', 'completed'].includes(String(membership.status))) {
           throw new ApiError('That subscription has ended. You can start a new one below.', 410, 'membership_ended');
         }
@@ -174,10 +232,14 @@ Deno.serve(async (req) => {
     }
 
     if (action === 'diagnose') {
-      if (!await currentMembership(1)) throw new ApiError('Web Pro is required for photo reports.', 403, 'web_pro_required');
+      const membership = await currentMembership(1);
+      const isFreeScan = !membership;
+      if (isFreeScan && !hasFreeScanAvailable(false, user.app_metadata as Json | undefined)) {
+        throw new ApiError('You have used your free photo report. Start Web Pro to unlock up to 40 photo reports every week.', 403, 'web_pro_required');
+      }
       if (!validImage(body?.image)) throw new ApiError('Choose a JPEG, PNG or WebP photo.', 400, 'invalid_image');
-      const used = await usedThisWeek();
-      if (used >= WEEKLY_PHOTO_REPORTS) throw new ApiError(`You have used your ${WEEKLY_PHOTO_REPORTS} photo reports for this week. More open up over the next few days.`, 429, 'weekly_limit');
+      const used = isFreeScan ? 0 : await usedThisWeek();
+      if (!isFreeScan && used >= WEEKLY_PHOTO_REPORTS) throw new ApiError(`You have used your ${WEEKLY_PHOTO_REPORTS} photo reports for this week. More open up over the next few days.`, 429, 'weekly_limit');
 
       let aiResponse: Response;
       try {
@@ -202,10 +264,37 @@ Deno.serve(async (req) => {
       const { error: profileError } = await client.from('profiles').upsert({ id: user.id, email: user.email ?? null }, { onConflict: 'id', ignoreDuplicates: true });
       if (!profileError) {
         const { data } = await client.from('diagnosis_reports')
-          .insert({ user_id: user.id, plant_id: null, image_url: null, confidence_score: report.confidence, diagnosis_json: { ...report, source: 'web-pro', ...(thumbnail ? { thumbnail } : {}) } })
+          .insert({
+            user_id: user.id,
+            plant_id: null,
+            image_url: null,
+            confidence_score: report.confidence,
+            diagnosis_json: { ...report, source: 'web-pro', ...(isFreeScan ? { freeScan: true } : {}), ...(thumbnail ? { thumbnail } : {}) },
+          })
           .select('id').maybeSingle();
         id = (data as { id?: string } | null)?.id ?? null;
       }
+
+      if (isFreeScan) {
+        const existingMeta = (user.app_metadata as Json | undefined) ?? {};
+        await admin.auth.admin.updateUserById(user.id, {
+          app_metadata: {
+            ...existingMeta,
+            web_pro_free_scan_used: true,
+            web_pro_free_scan_at: new Date().toISOString(),
+          },
+        });
+        if (user.email) await sendFreeScanRecapEmail(user.email, report);
+        return reply({
+          report,
+          id,
+          saved: Boolean(id),
+          freeScanUsed: true,
+          upgradeRequiredNext: true,
+          usage: { used: 1, limit: 1 },
+        });
+      }
+
       return reply({ report, id, saved: Boolean(id), usage: { used: used + 1, limit: WEEKLY_PHOTO_REPORTS } });
     }
 

@@ -2,6 +2,7 @@ import { supabase } from '@/lib/supabase';
 
 export type Access = {
   active: boolean;
+  freeScanAvailable?: boolean;
   planId: string | null;
   status: string | null;
   renewsAt: string | null;
@@ -70,7 +71,7 @@ export async function claimPayment(paymentId: string): Promise<Access> {
 }
 
 export const diagnose = (input: { image: string; thumbnail: string | null; stage: string; method: string; strain: string; notes: string }) =>
-  call<{ report: WebReport; id: string | null; saved: boolean; usage: Access['usage'] }>({ action: 'diagnose', ...input });
+  call<{ report: WebReport; id: string | null; saved: boolean; freeScanUsed?: boolean; upgradeRequiredNext?: boolean; usage: Access['usage'] }>({ action: 'diagnose', ...input });
 
 const loadError = () => new WebProError('Your saved items could not be loaded. Please try again.');
 const saveError = () => new WebProError('That could not be saved. Please try again.');

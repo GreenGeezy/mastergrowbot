@@ -211,3 +211,31 @@ test('the symptom checker keeps the app first; Web Pro shows on desktop only', a
   await expect(invite).toBeHidden();
   await expect(page.locator('a[data-cta-location="symptom-checker-results:ios"]')).toBeVisible();
 });
+
+test('free scan flow lets signed-in non-subscriber run 1 free report above checkout', async ({ page }) => {
+  const freeInactive = { ...inactive, freeScanAvailable: true, usage: { used: 0, limit: 1 } };
+  const { errors } = await mock(page, {
+    signedIn: true,
+    webPro: (b) => b.action === 'diagnose'
+      ? { body: { report: REPORT, id: 'r-free', saved: true, freeScanUsed: true, upgradeRequiredNext: true, usage: { used: 1, limit: 1 } } }
+      : { body: freeInactive },
+  });
+  await page.goto('/pro');
+  await expect(page.getByRole('heading', { name: 'Try 1 free plant photo report' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Start Web Pro' })).toBeVisible();
+  await page.locator('input[type=file]').setInputFiles('public/images/grow/cannabis-leaf-yellowing-brown-spots.webp');
+  await page.getByRole('button', { name: 'Get my plant report' }).click();
+  await expect(page.getByRole('heading', { name: 'Magnesium deficiency, early' })).toBeVisible();
+  await expect(page.getByText('Free photo report used. Start Web Pro below')).toBeVisible();
+  expect(await page.locator('body').innerText()).not.toMatch(/—|unlimited|gemini|openai|stripe/i);
+  expect(errors).toEqual([]);
+});
+
+test('youtube smart router builds tracked iOS, Android, and Web Pro links', async ({ page }) => {
+  const { errors } = await mock(page, { webPro: () => ({ body: inactive }) });
+  await page.goto('/yt?v=ep4&noredirect=1');
+  await expect(page.locator('a[data-cta-location="yt-router:ios"]')).toHaveAttribute('href', /pt=127859278&ct=yt_ep4&mt=8/);
+  await expect(page.locator('a[data-cta-location="yt-router:android"]')).toHaveAttribute('href', /utm_campaign%3Dyt_ep4/);
+  await expect(page.locator('a[data-cta-location="yt-router:web-pro"]')).toHaveAttribute('href', /\/pro\?utm_source=youtube&utm_medium=video&utm_campaign=yt_ep4#free-scan/);
+  expect(errors).toEqual([]);
+});

@@ -35,6 +35,7 @@ const CheckoutDiagnostics = lazy(() => import("@/pages/CheckoutDiagnostics"));
 const LazyAbout = lazy(publicPageLoaders.About);
 const LazyPlaybook = lazy(publicPageLoaders.Playbook);
 const LazyWebPro = lazy(publicPageLoaders.WebPro);
+const YouTubeRouter = lazy(() => import("@/pages/YouTubeRouter"));
 const AuthCallback = lazy(() => import("@/pages/AuthCallback"));
 const PlaybookCheckout = lazy(() => import("@/pages/PlaybookCheckout"));
 const PlaybookThankYou = lazy(() => import("@/pages/PlaybookThankYou"));
@@ -187,6 +188,7 @@ const App = ({ initialPage }: { initialPage?: InitialPage }) => {
           />
           <Route path="/about" element={<Suspense fallback={<LoadingSpinner />}><About /></Suspense>} />
           <Route path="/pro" element={<Suspense fallback={<LoadingSpinner />}><WebPro /></Suspense>} />
+          <Route path="/yt" element={<Suspense fallback={<LoadingSpinner />}><YouTubeRouter /></Suspense>} />
           <Route path="/auth/callback" element={<Suspense fallback={<LoadingSpinner />}><AuthCallback /></Suspense>} />
           <Route path="/playbooks" element={<Suspense fallback={<LoadingSpinner />}><Playbook /></Suspense>} />
           <Route path="/playbooks/checkout" element={<Suspense fallback={<LoadingSpinner />}><PlaybookCheckout /></Suspense>} />

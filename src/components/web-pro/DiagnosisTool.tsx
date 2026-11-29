@@ -9,9 +9,15 @@ const STAGES = ['Seedling', 'Vegetative', 'Early Flower', 'Late Flower', 'Harves
 const METHODS = ['Indoor', 'Outdoor', 'Greenhouse'];
 const fieldClass = 'mt-1.5 h-12 w-full rounded-xl border border-white/15 bg-black/40 px-3 text-base text-white outline-none transition focus:border-landing-green focus:ring-2 focus:ring-landing-green/30';
 
-type Props = { usage: Access['usage']; onUsage: (usage: Access['usage']) => void; onSaved: () => void };
+type Props = {
+  usage: Access['usage'];
+  onUsage: (usage: Access['usage']) => void;
+  onSaved: () => void;
+  freeScan?: boolean;
+  onFreeScanComplete?: () => void;
+};
 
-export default function DiagnosisTool({ usage, onUsage, onSaved }: Props) {
+export default function DiagnosisTool({ usage, onUsage, onSaved, freeScan = false, onFreeScanComplete }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const result = useRef<HTMLDivElement>(null);
   const [photo, setPhoto] = useState<{ image: string; thumbnail: string | null } | null>(null);
@@ -48,6 +54,7 @@ export default function DiagnosisTool({ usage, onUsage, onSaved }: Props) {
       onUsage(answer.usage);
       setDone({ report: answer.report, photo: photo.image, createdAt: new Date().toISOString(), saved: answer.saved });
       if (answer.saved) onSaved();
+      if (freeScan || answer.freeScanUsed) onFreeScanComplete?.();
       trackEvent('web_pro_report_complete');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'The report could not be created. Please try again.');
@@ -91,7 +98,11 @@ export default function DiagnosisTool({ usage, onUsage, onSaved }: Props) {
           {busy === 'report' && <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />}{busy === 'report' ? 'Reading your plant' : 'Get my plant report'}
         </button>
         <p className="mt-3 text-center text-sm text-white/60" aria-live="polite">
-          {busy === 'report' ? 'This usually takes under a minute. Keep this page open.' : `${left} of ${usage.limit} photo reports left this week`}
+          {busy === 'report'
+            ? 'This usually takes under a minute. Keep this page open.'
+            : freeScan
+              ? (left > 0 ? '1 free plant photo report ready' : 'Free photo report used. Start Web Pro below for up to 40 weekly reports.')
+              : `${left} of ${usage.limit} photo reports left this week`}
         </p>
         <p role="alert" className={error ? 'mt-4 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm leading-relaxed text-red-200' : 'sr-only'}>{error}</p>
       </div>

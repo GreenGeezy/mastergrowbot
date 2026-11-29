@@ -99,7 +99,8 @@ function PriceCard({ plan, onPlan, onStart }: { plan: PlanKey; onPlan: (plan: Pl
         </div>
       )}
       <p className="mt-6 flex items-end gap-2"><span className="text-5xl font-bold tracking-tight text-white">{info.display}</span><span className="pb-1.5 text-white/65">a {info.per}</span></p>
-      <p className="mt-1.5 min-h-5 text-sm text-landing-green">{plan === 'annual' ? `That is $${ANNUAL_PER_MONTH} a month` : 'Pay month to month'}</p>
+      <p className="mt-1.5 min-h-5 text-sm text-landing-green">{plan === 'annual' ? `That is $${ANNUAL_PER_MONTH} a month` : plan === 'bundle' ? 'MasterGrowbot Web Pro plus InfuseKit Edibles' : 'Pay month to month'}</p>
+      <p className="mt-2 text-xs font-medium text-white/80">Includes 1 free plant photo report after sign in.</p>
       <ul className="mt-6 space-y-3">
         {FEATURES.map((feature) => <li key={feature} className="flex gap-3 text-[15px] leading-snug text-white/85"><Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-landing-green" aria-hidden="true" />{feature}</li>)}
       </ul>
@@ -165,7 +166,7 @@ export default function WebPro() {
     const query = new URLSearchParams(window.location.search);
     let hasSession = false;
     try { hasSession = Boolean(localStorage.getItem('sb-vofwdhlwsahwxecewyek-auth-token')); } catch { /* storage blocked */ }
-    if (hasSession || window.location.hash === '#account' || query.has('payment') || query.has('status')) setOpen(true);
+    if (hasSession || window.location.hash === '#account' || window.location.hash === '#free-scan' || query.has('payment') || query.has('status')) setOpen(true);
     trackEvent('web_pro_view');
   }, []);
 

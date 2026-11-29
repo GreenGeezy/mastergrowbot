@@ -33,9 +33,17 @@ export type PaymentCheck =
   | { ok: true; membershipId: string }
   | { ok: false; code: 'payment_pending' | 'payment_mismatch' | 'payment_not_paid' };
 
+const matchesProduct = (id: string | null, expected: string | string[]) =>
+  Boolean(id && (Array.isArray(expected) ? expected.includes(id) : id === expected));
+
+/** A signed-in non-subscriber gets 1 free browser photo report before Web Pro is required. */
+export function hasFreeScanAvailable(active: boolean, appMetadata: Json | null | undefined): boolean {
+  return !active && appMetadata?.web_pro_free_scan_used !== true;
+}
+
 /** A payment unlocks only the signed-in account recorded on it at checkout. */
-export function checkPayment(payment: Json, userId: string, productId: string): PaymentCheck {
-  if (buyerOf(payment) !== userId || productOf(payment) !== productId) return { ok: false, code: 'payment_mismatch' };
+export function checkPayment(payment: Json, userId: string, productId: string | string[]): PaymentCheck {
+  if (buyerOf(payment) !== userId || !matchesProduct(productOf(payment), productId)) return { ok: false, code: 'payment_mismatch' };
   const status = str(payment.status);
   if (status === 'pending' || status === 'open' || status === 'authorized' || status === 'draft') {
     return { ok: false, code: 'payment_pending' };
@@ -46,8 +54,8 @@ export function checkPayment(payment: Json, userId: string, productId: string): 
 }
 
 /** Whether a Whop membership currently includes Web Pro. Unknown states deny access. */
-export function membershipIsActive(membership: Json, productId: string, now: number): boolean {
-  if (productOf(membership) !== productId) return false;
+export function membershipIsActive(membership: Json, productId: string | string[], now: number): boolean {
+  if (!matchesProduct(productOf(membership), productId)) return false;
   const status = str(membership.status);
   const end = periodEndOf(membership);
   if (status === 'active' || status === 'trialing' || status === 'canceling' || status === 'expiring') {

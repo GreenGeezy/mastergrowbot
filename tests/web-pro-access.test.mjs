@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  buildPrompt, checkPayment, membershipIsActive, parseReport, PAST_DUE_GRACE_MS, safeManageUrl, validImage, validThumbnail, WEEKLY_PHOTO_REPORTS,
+  buildPrompt, checkPayment, hasFreeScanAvailable, membershipIsActive, parseReport, PAST_DUE_GRACE_MS, safeManageUrl, validImage, validThumbnail, WEEKLY_PHOTO_REPORTS,
 } from '../supabase/functions/web-pro/access.ts';
 import { dli, leafVpd, rangeState, readNumber } from '../src/components/web-pro/growMath.ts';
 import { readFileSync } from 'node:fs';
@@ -93,4 +93,19 @@ test('workspace math matches the free calculators', () => {
 test('the limit shown to buyers is the limit enforced', () => {
   const site = readFileSync(new URL('../src/lib/webPro.ts', import.meta.url), 'utf8');
   assert.equal(Number(site.match(/WEEKLY_PHOTO_REPORTS = (\d+)/)[1]), WEEKLY_PHOTO_REPORTS);
+});
+
+test('1 free browser photo report is granted only once to signed-in non-subscribers', () => {
+  assert.equal(hasFreeScanAvailable(false, {}), true);
+  assert.equal(hasFreeScanAvailable(false, null), true);
+  assert.equal(hasFreeScanAvailable(false, { web_pro_free_scan_used: true }), false);
+  assert.equal(hasFreeScanAvailable(true, {}), false);
+});
+
+test('optional bundle product ID unlocks both checkPayment and membershipIsActive', () => {
+  const products = [PRODUCT, 'prod_bundle_79'];
+  assert.deepEqual(checkPayment(paid({ product_id: 'prod_bundle_79' }), USER, products), { ok: true, membershipId: 'mem_1' });
+  assert.equal(membershipIsActive(member({ product_id: 'prod_bundle_79' }), products, NOW), true);
+  assert.deepEqual(checkPayment(paid({ product_id: 'prod_other' }), USER, products), { ok: false, code: 'payment_mismatch' });
+  assert.equal(membershipIsActive(member({ product_id: 'prod_other' }), products, NOW), false);
 });

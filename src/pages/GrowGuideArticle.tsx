@@ -291,7 +291,7 @@ export default function GrowGuideArticle() {
                 </div>
               )}
               <AppPlatformButtons campaign={guide.slug} location="article-closing" className="pt-2" />
-              <WebProInvite location={`article-closing:${guide.slug}`} />
+              <WebProInvite location={`article-closing:${guide.slug}`} showOnMobile />
               {!isIpmIntent && (
               <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-landing-green/20 bg-black/40 p-5">
                 <h3 className="text-lg font-bold text-white font-sans">{bookCtaHeading}</h3>
