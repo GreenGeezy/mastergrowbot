@@ -205,6 +205,10 @@
       "destination": "/seo/about.html"
     },
     {
+      "source": "/edibles",
+      "destination": "/seo/edibles.html"
+    },
+    {
       "source": "/playbooks",
       "destination": "/seo/playbooks.html"
     },

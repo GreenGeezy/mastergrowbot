@@ -14,6 +14,7 @@ export const publicPageLoaders = {
   About: () => import('@/pages/About'),
   Playbook: () => import('@/pages/Playbook'),
   WebPro: () => import('@/pages/WebPro'),
+  Edibles: () => import('@/pages/Edibles'),
 };
 export type PublicPageKey = keyof typeof publicPageLoaders;
 export type InitialPage = { key: PublicPageKey; component: ComponentType };
@@ -25,6 +26,7 @@ export const staticPublicRoutes: Record<string, PublicPageKey> = {
     '/grow-light-calculator': 'GrowLightCalculator',
     '/cannabis-symptom-checker': 'SymptomChecker',
     '/about': 'About', '/playbooks': 'Playbook', '/pro': 'WebPro',
+    '/edibles': 'Edibles',
 };
 export function publicPageKey(path: string): PublicPageKey | undefined {
   return staticPublicRoutes[path] ?? (/^\/grow-guides\/[a-z0-9-]+$/.test(path) ? 'GrowGuideArticle' : undefined);

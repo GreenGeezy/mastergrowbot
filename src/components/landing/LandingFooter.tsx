@@ -11,6 +11,7 @@ export default function LandingFooter() {
           <Link to={GROW_TECH_URL} data-cta-location="footer:growtech" className="hover:text-landing-green transition-colors">
             Shop GrowTech
           </Link>
+          <Link to="/edibles" data-cta-location="footer:edibles" className="hover:text-landing-green transition-colors">Edibles app</Link>
           <Link to="/playbooks" className="hover:text-landing-green transition-colors">Playbooks</Link>
           <Link to="/about" className="hover:text-white/75 transition-colors">About</Link>
           <Link to="/grow-guides" className="hover:text-white/75 transition-colors">

@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { webProLive } from '@/lib/webPro';
 
-type NavLink = { label: string; to: string };
+type NavLink = { label: string; to: string; badge?: string };
 
+// "Edibles" promotes the InfuseKit app. The GrowTech store stays one click away
+// through the "Shop GrowTech" button (desktop), the mobile menu and the footer.
 const navLinksBefore: NavLink[] = [
+  { label: 'Edibles', to: '/edibles', badge: 'New' },
   { label: 'App', to: '/' },
-  { label: 'Shop', to: '/grow-tech' },
 ];
 
 // One "Free Tools" menu item holds every tool, so new tools never add a top-level item.
@@ -40,7 +42,12 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
         </Link>
 
         <div className="hidden items-center gap-5 lg:flex">
-          {navLinksBefore.map((link) => (
+          {navLinksBefore.map((link) => link.badge ? (
+            <Link key={link.to} to={link.to} data-cta-location="navigation:edibles" className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#c8f31d] transition hover:text-white">
+              {link.label}
+              <span className="rounded-full bg-[#c8f31d] px-1.5 py-0.5 text-[10px] font-black uppercase leading-none tracking-wide text-[#22082a]">{link.badge}</span>
+            </Link>
+          ) : (
             <Link key={link.to} to={link.to} className={desktopLinkClass}>{link.label}</Link>
           ))}
 
@@ -91,15 +98,19 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
       </div>
 
       {menuOpen ? (
-        <div className="fixed inset-0 z-[100] min-h-svh overflow-y-auto bg-[#010302]/98 px-5 py-5 backdrop-blur-2xl lg:hidden">
+        <div className="fixed inset-0 z-[100] min-h-svh overflow-y-auto bg-[#010302]/[0.98] px-5 py-5 backdrop-blur-2xl lg:hidden">
           <div className="flex items-center justify-between">
             <span className="text-sm font-bold text-white">MasterGrowbot <span className="text-landing-green">AI</span></span>
             <button type="button" onClick={() => changeMenu(false)} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 text-white" aria-label="Close navigation menu"><X className="h-5 w-5" /></button>
           </div>
           <div className="mt-10 flex flex-col">
             {navLinksBefore.map((link) => (
-              <Link key={link.to} to={link.to} onClick={() => changeMenu(false)} className={mobileLinkClass}>
-                {link.label}<ArrowRight className="h-5 w-5 text-landing-green" />
+              <Link key={link.to} to={link.to} onClick={() => changeMenu(false)} data-cta-location={link.badge ? 'mobile-navigation:edibles' : undefined} className={mobileLinkClass}>
+                <span className="inline-flex items-center gap-2.5">
+                  <span className={link.badge ? 'text-[#c8f31d]' : undefined}>{link.label}</span>
+                  {link.badge && <span className="rounded-full bg-[#c8f31d] px-2 py-1 text-[11px] font-black uppercase leading-none tracking-wide text-[#22082a]">{link.badge}</span>}
+                </span>
+                <ArrowRight className="h-5 w-5 text-landing-green" />
               </Link>
             ))}
             <div className="border-b border-white/[0.08] py-5">
@@ -122,6 +133,9 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
                 Web Pro<ArrowRight className="h-5 w-5 text-landing-green" />
               </Link>
             )}
+            <Link to="/grow-tech" data-cta-location="mobile-navigation:growtech" onClick={() => changeMenu(false)} className={mobileLinkClass}>
+              Shop GrowTech<ArrowRight className="h-5 w-5 text-landing-green" />
+            </Link>
           </div>
           {growTechMode ? (
             <Link to="/grow-tech#grow-light" onClick={() => changeMenu(false)} className="mt-10 flex w-full items-center justify-center gap-2 rounded-full bg-landing-green px-6 py-4 text-base font-black text-black">Explore the light <ArrowRight className="h-4 w-4" /></Link>

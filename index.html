@@ -53,6 +53,8 @@
           if (el.getAttribute('data-analytics-manual') !== 'true') {
             gtag('event', 'amazon_book_click', {'link_url': href, 'location': location});
           }
+        } else if (href && (href === '/edibles' || href.indexOf('/edibles') === 0)) {
+          gtag('event', 'edibles_click', {'link_url': href, 'location': location});
         } else if (href && (href === '/grow-tech' || href.indexOf('/grow-tech') !== -1 || location.indexOf('growtech') !== -1)) {
           gtag('event', 'growtech_click', {'link_url': href, 'location': location});
         }
