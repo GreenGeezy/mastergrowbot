@@ -104,6 +104,16 @@
       "permanent": true
     },
     {
+      "source": "/grow-guides/cannabis-soil-vs-hydro-growing",
+      "destination": "/grow-guides/hydro-vs-soil-cannabis",
+      "permanent": true
+    },
+    {
+      "source": "/grow-guides/cannabis-pest-identification-guide",
+      "destination": "/grow-guides/spider-mites-cannabis-treatment",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -157,6 +167,7 @@
     }
   ],
   "rewrites": [
+    {"source":"/grow-guides/what-to-do-after-cannabis-harvest-edibles-guide","destination":"/seo/grow-guides/what-to-do-after-cannabis-harvest-edibles-guide.html"},
     {"source":"/grow-guides/brown-spots-on-cannabis-leaves","destination":"/seo/grow-guides/brown-spots-on-cannabis-leaves.html"},
     {"source":"/grow-guides/cannabis-leaves-curling-up-or-down","destination":"/seo/grow-guides/cannabis-leaves-curling-up-or-down.html"},
     {"source":"/grow-guides/yellow-leaves-on-cannabis-causes-and-fixes","destination":"/seo/grow-guides/yellow-leaves-on-cannabis-causes-and-fixes.html"},

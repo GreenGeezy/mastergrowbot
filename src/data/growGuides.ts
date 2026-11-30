@@ -1,3 +1,4 @@
+import { whatToDoAfterHarvestEdiblesGuide } from './what-to-do-after-cannabis-harvest-edibles-guide';
 import { brownSpotsOnCannabisLeavesGuide } from './brown-spots-on-cannabis-leaves';
 import { cannabisLeavesCurlingGuide } from './cannabis-leaves-curling-up-or-down';
 import { yellowLeavesOnCannabisGuide } from './yellow-leaves-on-cannabis-causes-and-fixes';
@@ -37,6 +38,7 @@ export interface GrowGuide {
 }
 
 export const growGuides: GrowGuide[] = [
+  whatToDoAfterHarvestEdiblesGuide,
   brownSpotsOnCannabisLeavesGuide,
   cannabisLeavesCurlingGuide,
   yellowLeavesOnCannabisGuide,

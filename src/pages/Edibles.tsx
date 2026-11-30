@@ -12,7 +12,7 @@ const PAGE_URL = 'https://www.mastergrowbot.com/edibles';
 const INFUSEKIT_APP_STORE = 'https://apps.apple.com/us/app/infusekit-edibles-made-easy/id6826289362';
 const INFUSEKIT_SITE = 'https://infusekit.mastergrowbot.com/';
 const OG_IMAGE = 'https://www.mastergrowbot.com/images/infusekit/infusekit-edibles-og.jpg';
-const appStoreUrl = (content: string) => `${INFUSEKIT_APP_STORE}?utm_source=website&utm_medium=organic&utm_campaign=edibles&utm_content=${content}`;
+const appStoreUrl = (content: string) => `${INFUSEKIT_APP_STORE}?pt=127859278&ct=web_edibles_${content}&mt=8&utm_source=website&utm_medium=organic&utm_campaign=edibles&utm_content=${content}`;
 
 const screens = [
   ['01-first-edible', 'InfuseKit cannabis edibles app recipe screen with box-mix brownies and simple steps'],

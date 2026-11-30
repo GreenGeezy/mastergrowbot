@@ -15,7 +15,7 @@ import '@/components/landing/edible-finder.css';
 const PAGE_URL = 'https://www.mastergrowbot.com/edible-recipe-finder';
 const SITE = 'https://www.mastergrowbot.com';
 const INFUSEKIT_APP_STORE = 'https://apps.apple.com/us/app/infusekit-edibles-made-easy/id6826289362';
-const appStoreUrl = (content: string) => `${INFUSEKIT_APP_STORE}?utm_source=website&utm_medium=organic&utm_campaign=edible-recipe-finder&utm_content=${content}`;
+const appStoreUrl = (content: string) => `${INFUSEKIT_APP_STORE}?pt=127859278&ct=web_edible_finder_${content}&mt=8&utm_source=website&utm_medium=organic&utm_campaign=edible-recipe-finder&utm_content=${content}`;
 
 type InfusionFilter = 'any' | Infusion;
 type StyleFilter = 'any' | 'sweet' | 'savory' | 'noBake';
@@ -174,8 +174,19 @@ export default function EdibleRecipeFinder() {
       '@type': 'ListItem', position: i + 1, url: `${PAGE_URL}#${r.slug}`,
       item: {
         '@type': 'Recipe', name: r.name, description: r.summary, image: `${SITE}${r.image}`,
-        recipeYield: `${r.servings} ${r.servingLabel}`, totalTime: `PT${r.minutes}M`, recipeCategory: r.style === 'savory' ? 'Savory edible' : 'Dessert edible',
-        recipeIngredient: r.ingredients, recipeInstructions: r.steps.map((text) => ({ '@type': 'HowToStep', text })),
+        recipeYield: `${r.servings} ${r.servingLabel}`, totalTime: `PT${r.minutes}M`,
+        recipeCategory: r.style === 'savory' ? 'Savory edible' : 'Dessert edible',
+        recipeCuisine: r.cuisine,
+        keywords: r.keywords,
+        nutrition: { '@type': 'NutritionInformation', calories: r.caloriesPerServing },
+        recipeIngredient: r.ingredients,
+        recipeInstructions: r.steps.map((text, stepIndex) => ({
+          '@type': 'HowToStep',
+          name: `Step ${stepIndex + 1}`,
+          text,
+          url: `${PAGE_URL}#${r.slug}-step-${stepIndex + 1}`,
+          image: `${SITE}${r.image}`,
+        })),
         suitableForDiet: r.diets.map((d) => dietSchema[d]).filter(Boolean),
         author: { '@type': 'Organization', name: 'MasterGrowbot AI' },
       },
@@ -328,7 +339,7 @@ export default function EdibleRecipeFinder() {
                   <h3>Ingredients</h3>
                   <ul>{r.ingredients.map((i) => <li key={i}>{i}</li>)}</ul>
                   <h3>Steps</h3>
-                  <ol>{r.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+                  <ol>{r.steps.map((s, stepIndex) => <li key={s} id={`${r.slug}-step-${stepIndex + 1}`}>{s}</li>)}</ol>
                   <button type="button" className="ef-btn-ghost" onClick={() => openRecipe(r)}><Calculator aria-hidden="true" />Estimate strength per piece</button>
                 </div>
               </details>
