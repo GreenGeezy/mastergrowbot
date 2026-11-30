@@ -15,6 +15,7 @@ export const publicPageLoaders = {
   Playbook: () => import('@/pages/Playbook'),
   WebPro: () => import('@/pages/WebPro'),
   Edibles: () => import('@/pages/Edibles'),
+  EdibleRecipeFinder: () => import('@/pages/EdibleRecipeFinder'),
 };
 export type PublicPageKey = keyof typeof publicPageLoaders;
 export type InitialPage = { key: PublicPageKey; component: ComponentType };
@@ -27,6 +28,7 @@ export const staticPublicRoutes: Record<string, PublicPageKey> = {
     '/cannabis-symptom-checker': 'SymptomChecker',
     '/about': 'About', '/playbooks': 'Playbook', '/pro': 'WebPro',
     '/edibles': 'Edibles',
+    '/edible-recipe-finder': 'EdibleRecipeFinder',
 };
 export function publicPageKey(path: string): PublicPageKey | undefined {
   return staticPublicRoutes[path] ?? (/^\/grow-guides\/[a-z0-9-]+$/.test(path) ? 'GrowGuideArticle' : undefined);

@@ -209,6 +209,10 @@
       "destination": "/seo/edibles.html"
     },
     {
+      "source": "/edible-recipe-finder",
+      "destination": "/seo/edible-recipe-finder.html"
+    },
+    {
       "source": "/playbooks",
       "destination": "/seo/playbooks.html"
     },

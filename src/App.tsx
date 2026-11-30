@@ -36,6 +36,7 @@ const LazyAbout = lazy(publicPageLoaders.About);
 const LazyPlaybook = lazy(publicPageLoaders.Playbook);
 const LazyWebPro = lazy(publicPageLoaders.WebPro);
 const LazyEdibles = lazy(publicPageLoaders.Edibles);
+const LazyEdibleRecipeFinder = lazy(publicPageLoaders.EdibleRecipeFinder);
 const YouTubeRouter = lazy(() => import("@/pages/YouTubeRouter"));
 const AuthCallback = lazy(() => import("@/pages/AuthCallback"));
 const PlaybookCheckout = lazy(() => import("@/pages/PlaybookCheckout"));
@@ -69,6 +70,7 @@ const App = ({ initialPage }: { initialPage?: InitialPage }) => {
   const Playbook = initialPage?.key === 'Playbook' ? initialPage.component : LazyPlaybook;
   const WebPro = initialPage?.key === 'WebPro' ? initialPage.component : LazyWebPro;
   const Edibles = initialPage?.key === 'Edibles' ? initialPage.component : LazyEdibles;
+  const EdibleRecipeFinder = initialPage?.key === 'EdibleRecipeFinder' ? initialPage.component : LazyEdibleRecipeFinder;
   const LensKit = initialPage?.key === 'LensKit' ? initialPage.component : LazyLensKit;
   return (
     <TooltipProvider>
@@ -191,6 +193,7 @@ const App = ({ initialPage }: { initialPage?: InitialPage }) => {
           <Route path="/about" element={<Suspense fallback={<LoadingSpinner />}><About /></Suspense>} />
           <Route path="/pro" element={<Suspense fallback={<LoadingSpinner />}><WebPro /></Suspense>} />
           <Route path="/edibles" element={<Suspense fallback={<LoadingSpinner />}><Edibles /></Suspense>} />
+          <Route path="/edible-recipe-finder" element={<Suspense fallback={<LoadingSpinner />}><EdibleRecipeFinder /></Suspense>} />
           <Route path="/yt" element={<Suspense fallback={<LoadingSpinner />}><YouTubeRouter /></Suspense>} />
           <Route path="/auth/callback" element={<Suspense fallback={<LoadingSpinner />}><AuthCallback /></Suspense>} />
           <Route path="/playbooks" element={<Suspense fallback={<LoadingSpinner />}><Playbook /></Suspense>} />
