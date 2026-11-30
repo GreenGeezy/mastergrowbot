@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { webProLive } from '@/lib/webPro';
+import InfuseKitButton from './InfuseKitButton';
 
 type NavLink = { label: string; to: string; badge?: string };
 
-// "Edibles" promotes the InfuseKit app. The GrowTech store stays one click away
-// through the "Shop GrowTech" button (desktop), the mobile menu and the footer.
+// "Edibles" and the InfuseKit header button promote the InfuseKit app.
+// The GrowTech store stays reachable through the mobile menu and the footer.
 const navLinksBefore: NavLink[] = [
   { label: 'Edibles', to: '/edibles', badge: 'New' },
   { label: 'App', to: '/' },
@@ -84,7 +85,7 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
             </a>
           ) : (
             <>
-              <Link to="/grow-tech" className="rounded-full border border-white/12 px-4 py-2.5 text-sm font-semibold text-white/76 transition hover:border-landing-green/35 hover:text-landing-green">Shop GrowTech</Link>
+              <InfuseKitButton ctaLocation="navigation:infusekit" />
               <a href={navAppStoreUrl} data-cta-location="navigation:stores" className="group inline-flex items-center gap-2 rounded-full bg-landing-green px-5 py-2.5 text-sm font-black text-black shadow-[0_0_28px_rgba(29,185,84,0.24)] transition hover:-translate-y-0.5 hover:bg-landing-green-glow">
                 Get the App <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </a>
@@ -92,9 +93,12 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
           )}
         </div>
 
-        <button type="button" onClick={() => changeMenu(true)} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 text-white lg:hidden" aria-label="Open navigation menu" aria-expanded={menuOpen}>
-          <Menu className="h-5 w-5" />
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          {!growTechMode && <InfuseKitButton ctaLocation="mobile-header:infusekit" className="sm:hidden" />}
+          <button type="button" onClick={() => changeMenu(true)} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/12 text-white" aria-label="Open navigation menu" aria-expanded={menuOpen}>
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
       {menuOpen ? (

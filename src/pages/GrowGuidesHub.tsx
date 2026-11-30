@@ -7,7 +7,7 @@ import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
 import GrowWeekInvite from '@/components/landing/GrowWeekInvite';
-import GrowTechCTA from '@/components/landing/GrowTechCTA';
+import InfuseKitButton from '@/components/landing/InfuseKitButton';
 import IPMPlaybookSection from '@/components/landing/IPMPlaybookSection';
 import { AppPlatformButtons } from '@/components/landing/cta';
 import { Input } from '@/components/ui/input';
@@ -103,7 +103,7 @@ export default function GrowGuidesHub() {
           >
             <AppPlatformButtons campaign="grow-guides" location="grow-guides-hero" />
             <div className="flex flex-col items-center gap-2 pt-1">
-              <GrowTechCTA variant="compact" showSubtext ctaLocation="grow-guides:growtech" />
+              <InfuseKitButton variant="hero" showSubtext ctaLocation="grow-guides:infusekit" />
             </div>
           </motion.div>
         </div>
