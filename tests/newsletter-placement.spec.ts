@@ -21,7 +21,7 @@ for (const size of sizes) {
       await expect(page.locator('#weekly-newsletter')).toHaveCount(1);
       const order = await page.locator('main > *').evaluateAll(els => els.map(e => e.id));
       expect(order[order.length - 1]).toBe('weekly-newsletter');
-      expect(order.indexOf('ipm-playbook')).toBe(order.length - 2);
+      expect(order.indexOf('infusekit-pro')).toBe(order.length - 2);
       expect(await page.locator(`main ${promo.split(', ').join(', main ')}`).count()).toBe(2); // the band's email field and its one tool link
       expect(await page.locator('#weekly-newsletter').locator(promo).count()).toBe(2);
       expect(await page.locator('footer').locator(promo).count()).toBe(0);
