@@ -78,7 +78,7 @@ export default function InfuseKitHomeSections() {
             <div className="ihk-offer">
               <div className="ihk-offer-head">
                 <p className="ihk-offer-price"><b>$49.99</b><span>per year</span></p>
-                <span className="ihk-offer-badge">3 days free</span>
+                <span className="ihk-offer-badge">7 days free</span>
               </div>
               <p className="ihk-offer-note">About $0.96 a week after your free trial. Prefer weekly? $5.99 per week, no trial.</p>
               <a className="ihk-btn-lime" href={appStoreUrl('pro-trial')} data-product-id="infusekit" data-cta-location="homepage-infusekit:pro-trial" rel="noopener">
@@ -90,7 +90,7 @@ export default function InfuseKitHomeSections() {
                 <li><Star size={15} aria-hidden="true" className="ihk-star" />From the team behind 5-star MasterGrowbot AI</li>
               </ul>
             </div>
-            <p className="ihk-fine">U.S. App Store prices. The 3-day free trial is for eligible new subscribers to the yearly plan. Subscriptions renew automatically unless canceled at least 24 hours before the period ends; manage them in your App Store settings. Estimates are based on your inputs, not lab testing, and are not medical advice.</p>
+            <p className="ihk-fine">U.S. App Store prices. The 7-day free trial is for eligible new subscribers to the yearly plan. Subscriptions renew automatically unless canceled at least 24 hours before the period ends; manage them in your App Store settings. Estimates are based on your inputs, not lab testing, and are not medical advice.</p>
           </div>
         </div>
       </section>

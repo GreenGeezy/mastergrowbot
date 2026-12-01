@@ -38,7 +38,7 @@ const features = [
 
 const faqs = [
   ['What is InfuseKit?', 'InfuseKit is an iPhone and iPad app for making homemade cannabis edibles. It brings recipes, cannabutter and oil preparation guides, pantry recipe ideas and THC and CBD batch estimates into one kitchen companion. It is made by the team behind MasterGrowbot AI.'],
-  ['Is InfuseKit free?', 'Yes. InfuseKit is free to download, and the recipe library, infusion guides, batch calculator and your first custom recipe are included. InfuseKit Pro is optional: $49.99 per year with a 3-day free trial for eligible new subscribers, or $5.99 per week. Prices are U.S. App Store prices.'],
+  ['Is InfuseKit free?', 'Yes. InfuseKit is free to download, and the recipe library, infusion guides, batch calculator and your first custom recipe are included. InfuseKit Pro is optional: $49.99 per year with a 7-day free trial for eligible new subscribers, or $5.99 per week. Prices are U.S. App Store prices.'],
   ['How does InfuseKit estimate THC and CBD?', 'You enter the information from your product label, or your flower numbers, and the quantities you use. InfuseKit calculates an estimate for the whole batch and for each equal piece. Estimates are not laboratory measurements, and photos are never used to measure potency.'],
   ['Do I need an account?', 'No. InfuseKit never asks you to sign up or sign in, and your saved recipes and batches stay on your device.'],
   ['Is InfuseKit on Android?', 'InfuseKit is available on iPhone and iPad today.'],
@@ -68,7 +68,7 @@ export default function Edibles() {
     offers: [
       { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free download' },
       { '@type': 'Offer', price: '5.99', priceCurrency: 'USD', description: 'InfuseKit Pro weekly' },
-      { '@type': 'Offer', price: '49.99', priceCurrency: 'USD', description: 'InfuseKit Pro yearly, 3-day free trial for eligible new subscribers' },
+      { '@type': 'Offer', price: '49.99', priceCurrency: 'USD', description: 'InfuseKit Pro yearly, 7-day free trial for eligible new subscribers' },
     ],
     downloadUrl: INFUSEKIT_APP_STORE,
     url: INFUSEKIT_SITE,
@@ -117,7 +117,7 @@ export default function Edibles() {
                 <a className="ik-ghost" href="#how">See how it works</a>
               </div>
               <ul className="ik-proof">
-                {['Free to download', 'No account needed', '3-day free Pro trial on yearly'].map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}
+                {['Free to download', 'No account needed', '7-day free Pro trial on yearly'].map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}
                 <li><Star aria-hidden="true" className="ik-star" />From the team behind 5-star MasterGrowbot AI</li>
               </ul>
             </div>
@@ -198,7 +198,7 @@ export default function Edibles() {
             <div className="ik-price-card">
               <p className="ik-price-badge">Best value</p>
               <p className="ik-price"><b>$49.99</b> per year</p>
-              <p className="ik-price-note">About $0.96 a week, with a 3-day free trial for eligible new subscribers. Or $5.99 per week, no trial.</p>
+              <p className="ik-price-note">About $0.96 a week, with a 7-day free trial for eligible new subscribers. Or $5.99 per week, no trial.</p>
               <ul>
                 {['Free: recipes, guides and the batch calculator', 'Pro: more custom recipes from your pantry', 'Pro: room to save every recipe and batch', 'Restore purchases with your Apple Account'].map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}
               </ul>

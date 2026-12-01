@@ -352,7 +352,7 @@ export default function EdibleRecipeFinder() {
             <img src="/images/infusekit/infusekit-icon.webp" alt="InfuseKit app icon" width={72} height={72} />
             <p className="ef-kicker"><Sparkles aria-hidden="true" />From the makers of MasterGrowbot AI</p>
             <h2 className="ef-h2">Every recipe, guide and batch estimate <span>in your pocket.</span></h2>
-            <p className="ef-sub">InfuseKit is the edibles app for iPhone and iPad: cannabutter and oil guides, recipes for your diet, and THC and CBD estimates for every batch. Free to download, with a 3-day free trial of Pro on the yearly plan.</p>
+            <p className="ef-sub">InfuseKit is the edibles app for iPhone and iPad: cannabutter and oil guides, recipes for your diet, and THC and CBD estimates for every batch. Free to download, with a 7-day free trial of Pro on the yearly plan.</p>
             <div className="ef-final-actions">
               <a href={appStoreUrl('final')} data-product-id="infusekit" data-cta-location="edible-recipe-finder:final" rel="noopener" className="ef-btn-lime ef-btn-lg">Download InfuseKit free <ArrowRight aria-hidden="true" /></a>
               <Link to="/edibles" className="ef-text-link">See how InfuseKit works</Link>
