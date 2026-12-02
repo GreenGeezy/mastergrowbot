@@ -1,3 +1,4 @@
+import { overwateredVsUnderwateredCannabisGuide } from './overwatered-vs-underwatered-cannabis';
 import { whatToDoAfterHarvestEdiblesGuide } from './what-to-do-after-cannabis-harvest-edibles-guide';
 import { brownSpotsOnCannabisLeavesGuide } from './brown-spots-on-cannabis-leaves';
 import { cannabisLeavesCurlingGuide } from './cannabis-leaves-curling-up-or-down';
@@ -38,6 +39,7 @@ export interface GrowGuide {
 }
 
 export const growGuides: GrowGuide[] = [
+  overwateredVsUnderwateredCannabisGuide,
   whatToDoAfterHarvestEdiblesGuide,
   brownSpotsOnCannabisLeavesGuide,
   cannabisLeavesCurlingGuide,

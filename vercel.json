@@ -167,6 +167,7 @@
     }
   ],
   "rewrites": [
+    {"source":"/grow-guides/overwatered-vs-underwatered-cannabis","destination":"/seo/grow-guides/overwatered-vs-underwatered-cannabis.html"},
     {"source":"/grow-guides/what-to-do-after-cannabis-harvest-edibles-guide","destination":"/seo/grow-guides/what-to-do-after-cannabis-harvest-edibles-guide.html"},
     {"source":"/grow-guides/brown-spots-on-cannabis-leaves","destination":"/seo/grow-guides/brown-spots-on-cannabis-leaves.html"},
     {"source":"/grow-guides/cannabis-leaves-curling-up-or-down","destination":"/seo/grow-guides/cannabis-leaves-curling-up-or-down.html"},
