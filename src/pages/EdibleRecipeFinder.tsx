@@ -126,7 +126,7 @@ function RecipeModal({ recipe, onClose }: { recipe: EdibleRecipe; onClose: () =>
             </div>
             <p className="ef-fine">Estimates assume the infusion is mixed evenly and portions are equal. Not a lab result or a consumption recommendation.</p>
             <div className="ef-est-cta">
-              <p><b>Don’t know your number?</b> InfuseKit estimates it from your flower or product label, then saves the batch.</p>
+              <p><b>Don’t know your number?</b> Use our free <Link to="/edible-dosage-calculator" onClick={onClose} style={{ color: '#c8f31d', textDecoration: 'underline' }}>Edible Dosage Calculator</Link> to estimate mg per tbsp from your flower, or let InfuseKit save every batch.</p>
               <a href={appStoreUrl('estimator')} data-product-id="infusekit" data-cta-location="edible-recipe-finder:estimator" rel="noopener" className="ef-btn-lime">Get InfuseKit free <ArrowRight aria-hidden="true" /></a>
             </div>
           </section>
@@ -355,6 +355,7 @@ export default function EdibleRecipeFinder() {
             <p className="ef-sub">InfuseKit is the edibles app for iPhone and iPad: cannabutter and oil guides, recipes for your diet, and THC and CBD estimates for every batch. Free to download, with a 7-day free trial of Pro on the yearly plan.</p>
             <div className="ef-final-actions">
               <a href={appStoreUrl('final')} data-product-id="infusekit" data-cta-location="edible-recipe-finder:final" rel="noopener" className="ef-btn-lime ef-btn-lg">Download InfuseKit free <ArrowRight aria-hidden="true" /></a>
+              <Link to="/edible-dosage-calculator" className="ef-text-link">Open Edible Dosage Calculator</Link>
               <Link to="/edibles" className="ef-text-link">See how InfuseKit works</Link>
             </div>
             <p className="ef-fine">For adults 21+ where cannabis is legal. Recipes list common allergens but cannot rule out cross-contact, so read every label. Estimates are not lab results or medical advice. Label edibles clearly and store them away from children and pets. Growing your own? Browse our <Link to="/grow-guides">grow guides</Link>.</p>

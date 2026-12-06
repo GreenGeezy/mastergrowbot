@@ -29,6 +29,9 @@ export default function LandingFooter() {
           <Link to="/edible-recipe-finder" className="hover:text-white/75 transition-colors">
             Edible Recipe Finder
           </Link>
+          <Link to="/edible-dosage-calculator" className="hover:text-white/75 transition-colors">
+            Edible Dosage Calculator
+          </Link>
           {webProLive && (
             <Link to="/pro" data-cta-location="footer:web-pro" className="hover:text-white/75 transition-colors">
               Web Pro

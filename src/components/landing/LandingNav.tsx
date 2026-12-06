@@ -20,6 +20,7 @@ export const freeTools: (NavLink & { blurb: string })[] = [
   { label: 'Grow Light Calculator', to: '/grow-light-calculator', blurb: 'DLI, PPFD and light hours' },
   { label: 'Symptom Checker', to: '/cannabis-symptom-checker', blurb: 'Yellow leaves, spots, curling, drooping' },
   { label: 'Edible Recipe Finder', to: '/edible-recipe-finder', blurb: 'Vegan, keto, gluten-free and allergy-friendly edibles' },
+  { label: 'Edible Dosage Calculator', to: '/edible-dosage-calculator', blurb: 'THC and CBD mg per tbsp and per piece' },
 ];
 
 const navLinksAfter: NavLink[] = [

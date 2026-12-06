@@ -213,7 +213,7 @@ export default function Edibles() {
             <div>
               <p className="ik-kicker">FAQ</p>
               <h2 className="ik-h2">Questions growers ask <span>about InfuseKit.</span></h2>
-              <p className="ik-sub">Want the full tour? <a href={INFUSEKIT_SITE} onClick={() => track('faq')}>Visit the InfuseKit website</a>. Still growing? <Link to="/grow-guides">Read our grow guides</Link> or <Link to="/grow-tech">shop GrowTech gear</Link>.</p>
+              <p className="ik-sub">Want to test a batch right now? Try our free <Link to="/edible-dosage-calculator">Edible Dosage Calculator</Link> or <Link to="/edible-recipe-finder">Edible Recipe Finder</Link>, or <a href={INFUSEKIT_SITE} onClick={() => track('faq')}>visit the InfuseKit website</a>. Still growing? <Link to="/grow-guides">Read our grow guides</Link> or <Link to="/grow-tech">shop GrowTech gear</Link>.</p>
             </div>
             <div className="ik-faq">
               {faqs.map(([q, a], i) => (
