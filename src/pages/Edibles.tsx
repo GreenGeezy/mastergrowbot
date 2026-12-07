@@ -1,6 +1,7 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight, Calculator, Camera, Check, Droplets, Leaf, Star } from 'lucide-react';
+import { ArrowRight, Calculator, Camera, Check, Droplets, Leaf, Play, Star } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
@@ -54,6 +55,40 @@ function AppStoreButton({ location, label = 'Download InfuseKit free' }: { locat
       <span className="ik-store-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v11" /><path d="m6.5 10 5.5 5.5 5.5-5.5" /><path d="M5 20h14" /></svg></span>
       <span className="ik-store-text"><small>{label}</small><b>App Store · iPhone &amp; iPad</b></span>
     </a>
+  );
+}
+
+function PromoVideo() {
+  const milestones = useRef(new Set<number>());
+  function progress(video: HTMLVideoElement) {
+    if (!Number.isFinite(video.duration) || !video.duration) return;
+    for (const milestone of [25, 50, 75, 100]) {
+      if (video.currentTime / video.duration >= milestone / 100 && !milestones.current.has(milestone)) {
+        milestones.current.add(milestone);
+        trackEvent('edibles_video_progress', { product_id: 'infusekit', creative: 'infusekit_promo_30s', milestone });
+      }
+    }
+  }
+  return (
+    <figure className="ik-video-frame">
+      <video
+        controls
+        playsInline
+        preload="none"
+        poster="/images/infusekit/infusekit-promo-poster.webp"
+        width={1080}
+        height={1350}
+        aria-label="InfuseKit narrated 30 second tour: batch THC and CBD estimates, cannabutter and oil guides, pantry recipe ideas, free on the App Store"
+        onPlay={() => trackEvent('edibles_video_play', { product_id: 'infusekit', creative: 'infusekit_promo_30s' })}
+        onTimeUpdate={(event) => progress(event.currentTarget)}
+        onEnded={(event) => progress(event.currentTarget)}
+      >
+        <source src="/videos/infusekit/infusekit-promo-30s.mp4" type="video/mp4" />
+        <track kind="captions" src="/videos/infusekit/infusekit-promo-30s.vtt" srcLang="en" label="English" />
+        Your browser does not support video. See the app screens below.
+      </video>
+      <figcaption>Sound on: narrated tour with captions. Music: Sascha Ende, ende.app (CC BY 4.0).</figcaption>
+    </figure>
   );
 }
 
@@ -114,7 +149,7 @@ export default function Edibles() {
               <p className="ik-lede">InfuseKit is the edibles app for growers. Make cannabutter or oil step by step, bake easy recipes, and see a clear THC and CBD estimate for the whole batch and every piece before you bake.</p>
               <div className="ik-ctas">
                 <AppStoreButton location="hero" />
-                <a className="ik-ghost" href="#how">See how it works</a>
+                <a className="ik-ghost" href="#watch"><Play aria-hidden="true" className="ik-ghost-play" />Watch the 30-sec tour</a>
               </div>
               <ul className="ik-proof">
                 {['Free to download', 'No account needed', '7-day free Pro trial on yearly'].map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}
@@ -137,6 +172,23 @@ export default function Edibles() {
             <span>Private by design</span>
           </div>
         </div>
+
+        <section id="watch" className="ik-section ik-video-section" aria-labelledby="ik-video-title">
+          <div className="ik-wrap ik-video-grid">
+            <div>
+              <p className="ik-kicker">See it in 30 seconds</p>
+              <h2 className="ik-h2" id="ik-video-title">Guesswork, gone. <span>Watch a batch come together.</span></h2>
+              <p className="ik-sub">Use your own flower, follow a cannabutter or oil guide step by step, and see an estimated THC and CBD amount for the whole batch and every piece before you bake.</p>
+              <ul className="ik-video-points">
+                {['Batch and per-piece THC and CBD estimates', 'Step-by-step cannabutter and oil guides', 'Snap your pantry for recipe ideas: lower sugar, vegan, keto', 'No account. Your recipes stay on your device.'].map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}
+              </ul>
+              <div className="ik-ctas">
+                <AppStoreButton location="video" />
+              </div>
+            </div>
+            <PromoVideo />
+          </div>
+        </section>
 
         <section id="how" className="ik-section">
           <div className="ik-wrap">

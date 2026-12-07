@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Camera, FileText, NotebookPen, Play, Pause, RotateCcw, ArrowLeft, ScanLine, Sparkles } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { HERO_DEMO_SECONDS, HERO_VERSION } from "@/lib/heroDemoMetadata";
+import { HERO_DEMO_SECONDS, HERO_VERSION, HERO_VIDEO_CREATIVE } from "@/lib/heroDemoMetadata";
 import HeroExampleReport from "./HeroExampleReport";
 
 const steps = [
@@ -76,7 +76,7 @@ export default function HeroProductDemo() {
     for (const milestone of [25, 50, 75, 100]) {
       if (video.currentTime / video.duration >= milestone / 100 && !milestones.current.has(milestone)) {
         milestones.current.add(milestone);
-        trackEvent("hero_video_progress", { placement: "homepage_hero", creative: "hero_v7", hero_version: HERO_VERSION, milestone });
+        trackEvent("hero_video_progress", { placement: "homepage_hero", creative: HERO_VIDEO_CREATIVE, hero_version: HERO_VERSION, milestone });
       }
     }
   }
@@ -93,7 +93,7 @@ export default function HeroProductDemo() {
     setAnalyzing(false);
     if (!videoOpen) {
       milestones.current.clear();
-      trackEvent("hero_video_open", { placement: "homepage_hero", creative: "hero_v7", hero_version: HERO_VERSION });
+      trackEvent("hero_video_open", { placement: "homepage_hero", creative: HERO_VIDEO_CREATIVE, hero_version: HERO_VERSION });
     }
     setVideoOpen(!videoOpen);
   }
@@ -107,10 +107,10 @@ export default function HeroProductDemo() {
     </div>
     <div id="hero-demo-panel" className={`hero-demo-panel${videoOpen ? " is-video" : ""}`}>
       {videoOpen ? <div className="hero-demo-video">
-        <video controls playsInline autoPlay preload="none" poster="/images/premium/hero-video-poster-v7.jpg" aria-label="MasterGrowbot narrated app walkthrough with instrumental music" onTimeUpdate={event => recordProgress(event.currentTarget)} onEnded={event => recordProgress(event.currentTarget)} onPlay={() => trackEvent("app_report_video_play", { placement: "homepage_hero", creative: "hero_v7", hero_version: HERO_VERSION })}>
-          <source src="/videos/mastergrowbot-hero-narrated-wide-v7.mp4" media="(min-width: 768px)" type="video/mp4" />
-          <source src="/videos/mastergrowbot-hero-narrated-portrait-v7.mp4" type="video/mp4" />
-          <track kind="captions" src="/videos/mastergrowbot-hero-narrated-v7.vtt" srcLang="en" label="English" default />
+        <video controls playsInline autoPlay preload="none" poster="/images/premium/hero-video-poster-v8.webp" aria-label="MasterGrowbot AI narrated 30 second promo: snap a plant photo, get an AI report and a clear plan, then try it free on iPhone or Android" onTimeUpdate={event => recordProgress(event.currentTarget)} onEnded={event => recordProgress(event.currentTarget)} onPlay={() => trackEvent("app_report_video_play", { placement: "homepage_hero", creative: HERO_VIDEO_CREATIVE, hero_version: HERO_VERSION })}>
+          <source src="/videos/mastergrowbot-hero-promo-wide-v8.mp4" media="(min-width: 768px)" type="video/mp4" />
+          <source src="/videos/mastergrowbot-hero-promo-portrait-v8.mp4" type="video/mp4" />
+          <track kind="captions" src="/videos/mastergrowbot-hero-promo-v8.vtt" srcLang="en" label="English" />
           Your browser does not support video. Explore the app preview below.
         </video>
       </div> : active === 0 ? <div className={`hero-photo-experience${analyzing ? " is-analyzing" : ""}`}>
@@ -143,6 +143,6 @@ export default function HeroProductDemo() {
     <div className="hero-demo-note" aria-live={playing ? "off" : "polite"} aria-atomic="true"><span><Sparkles size={14} aria-hidden="true" /> 0{active + 1} / 03 · {showPlan ? "RECOVERY PLAN" : step.label.toUpperCase()}</span><strong>{showPlan ? "A clear plan for your next check" : step.title}</strong><p>{showPlan ? "Review practical grow tips, record your checks, and follow up on what changes." : step.detail}</p></div>
     <div className="hero-demo-steps" role="group" aria-label="Explore the app workflow">{steps.map(({ label, icon: Icon }, index) => <button ref={index === 1 ? reportButton : undefined} key={label} type="button" aria-pressed={active === index && !videoOpen} aria-controls="hero-demo-panel" onClick={() => select(index)}><Icon size={17} aria-hidden="true" /><span>{label}</span></button>)}</div>
     <div className="hero-plan-controls">{active === 1 && !videoOpen && <button className="hero-plan-toggle" type="button" aria-pressed={showPlan} onClick={() => { setPlaying(false); setPhase(0); setShowPlan(!showPlan); }}>{showPlan ? "View health report" : "Explore recovery steps"}</button>}</div>
-    <p className="hero-demo-disclosure">Photo sequence & report are illustrative, not live analysis or a diagnosis · Journal: supplied app screen.</p>
+    <p className="hero-demo-disclosure">{videoOpen ? "Example report from the website. Individual results vary. Music: Sascha Ende, ende.app (CC BY 4.0)." : "Photo sequence & report are illustrative, not live analysis or a diagnosis · Journal: supplied app screen."}</p>
   </div>;
 }
