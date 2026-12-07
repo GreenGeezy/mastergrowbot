@@ -1,3 +1,4 @@
+import { lightBurnVsNutrientBurnCannabisGuide } from './light-burn-vs-nutrient-burn-cannabis';
 import { pictureThisVsMasterGrowbotAiGuide } from './picturethis-vs-mastergrowbot-ai';
 import { trichomesVsMoldCannabisGuide } from './trichomes-vs-mold-cannabis';
 import { overwateredVsUnderwateredCannabisGuide } from './overwatered-vs-underwatered-cannabis';
@@ -41,6 +42,7 @@ export interface GrowGuide {
 }
 
 export const growGuides: GrowGuide[] = [
+  lightBurnVsNutrientBurnCannabisGuide,
   pictureThisVsMasterGrowbotAiGuide,
   trichomesVsMoldCannabisGuide,
   overwateredVsUnderwateredCannabisGuide,

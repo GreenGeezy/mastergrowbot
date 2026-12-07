@@ -167,6 +167,7 @@
     }
   ],
   "rewrites": [
+    {"source":"/grow-guides/light-burn-vs-nutrient-burn-cannabis","destination":"/seo/grow-guides/light-burn-vs-nutrient-burn-cannabis.html"},
     {"source":"/grow-guides/picturethis-vs-mastergrowbot-ai","destination":"/seo/grow-guides/picturethis-vs-mastergrowbot-ai.html"},
     {"source":"/grow-guides/trichomes-vs-mold-cannabis","destination":"/seo/grow-guides/trichomes-vs-mold-cannabis.html"},
     {"source":"/grow-guides/overwatered-vs-underwatered-cannabis","destination":"/seo/grow-guides/overwatered-vs-underwatered-cannabis.html"},
