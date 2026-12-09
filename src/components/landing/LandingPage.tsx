@@ -1,6 +1,6 @@
 import RealReports from '@/components/landing/RealReports';
 import InfuseKitHomeSections from './InfuseKitHomeSections';
-import NewsletterBand from './NewsletterBand';
+import BooksShowcaseBand from './BooksShowcaseBand';
 import { useEffect } from "react";
 import HeroSection from "./HeroSection";
 import AppTestimonials from "./AppTestimonials";
@@ -84,7 +84,7 @@ export default function LandingPage() {
           </section>
         )}
         <InfuseKitHomeSections />
-        <NewsletterBand />
+        <BooksShowcaseBand />
       </main>
       <LandingFooter />
       <MobileDownloadBar />

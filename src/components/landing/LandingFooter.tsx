@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AMAZON_BOOK_URL, GROW_TECH_URL } from './ctaLinks';
+import { AI_GROW_GUIDE_PAPERBACK_URL, GROW_TECH_URL } from './ctaLinks';
 import { webProLive } from '@/lib/webPro';
 
 export default function LandingFooter() {
@@ -12,7 +12,7 @@ export default function LandingFooter() {
             Shop GrowTech
           </Link>
           <Link to="/edibles" data-cta-location="footer:edibles" className="hover:text-landing-green transition-colors">Edibles app</Link>
-          <Link to="/playbooks" className="hover:text-landing-green transition-colors">Playbooks</Link>
+          <Link to="/books" data-cta-location="footer:books" className="hover:text-landing-green transition-colors">Books</Link>
           <Link to="/about" className="hover:text-white/75 transition-colors">About</Link>
           <Link to="/grow-guides" className="hover:text-white/75 transition-colors">
             Grow Guides
@@ -38,14 +38,14 @@ export default function LandingFooter() {
             </Link>
           )}
           <a
-            href={AMAZON_BOOK_URL}
+            href={AI_GROW_GUIDE_PAPERBACK_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Available on Amazon, opens in new tab"
+            aria-label="The AI Grow Guide on Amazon, opens in new tab"
             data-cta-location="footer:amazon-book"
             className="hover:text-white/75 transition-colors"
           >
-            IPM book on Amazon
+            Books on Amazon
           </a>
           <Link to="/contact" className="hover:text-white/75 transition-colors">
             Contact

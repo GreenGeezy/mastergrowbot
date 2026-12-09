@@ -1,0 +1,4 @@
+date,time,plant_id,stage,location_on_plant,observation,light_condition,missing_or_open,next_check
+2026-12-07,08:10,P04,veg,lower fans tag side,"lower fans drooping; half-inch standing water in saucer; pot feels heavy",neutral white,"center root moisture unmeasured","2026-12-08 08:10 matched wide photo after emptying tray"
+2026-12-07,08:15,B12,veg,mid-tier fan left of tag,"2 pale tan specks right of central vein fork; underside clean under 10x lens",neutral white,"dense back corner unchecked","2026-12-09 08:15 matched vein-fork photo"
+UNKNOWN,07:45 (thu),P04,veg,lower fans tag side,"Example messy note converted: lower fans drooping hard; watered last night maybe half gal?",warm LED,"saucer not checked; pot not lifted; watering volume unconfirmed","tonight check saucer and pot weight"

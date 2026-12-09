@@ -33,7 +33,7 @@ const GrowTechThankYou = lazy(() => import("@/pages/GrowTechThankYou"));
 const WhopEmbedTest = lazy(() => import("@/pages/WhopEmbedTest"));
 const CheckoutDiagnostics = lazy(() => import("@/pages/CheckoutDiagnostics"));
 const LazyAbout = lazy(publicPageLoaders.About);
-const LazyPlaybook = lazy(publicPageLoaders.Playbook);
+const LazyBooks = lazy(publicPageLoaders.Books);
 const LazyWebPro = lazy(publicPageLoaders.WebPro);
 const LazyEdibles = lazy(publicPageLoaders.Edibles);
 const LazyEdibleRecipeFinder = lazy(publicPageLoaders.EdibleRecipeFinder);
@@ -68,7 +68,7 @@ const App = ({ initialPage }: { initialPage?: InitialPage }) => {
   const GrowLightCalculator = initialPage?.key === 'GrowLightCalculator' ? initialPage.component : LazyGrowLightCalculator;
   const SymptomChecker = initialPage?.key === 'SymptomChecker' ? initialPage.component : LazySymptomChecker;
   const About = initialPage?.key === 'About' ? initialPage.component : LazyAbout;
-  const Playbook = initialPage?.key === 'Playbook' ? initialPage.component : LazyPlaybook;
+  const Books = initialPage?.key === 'Books' ? initialPage.component : LazyBooks;
   const WebPro = initialPage?.key === 'WebPro' ? initialPage.component : LazyWebPro;
   const Edibles = initialPage?.key === 'Edibles' ? initialPage.component : LazyEdibles;
   const EdibleRecipeFinder = initialPage?.key === 'EdibleRecipeFinder' ? initialPage.component : LazyEdibleRecipeFinder;
@@ -199,7 +199,8 @@ const App = ({ initialPage }: { initialPage?: InitialPage }) => {
           <Route path="/edible-dosage-calculator" element={<Suspense fallback={<LoadingSpinner />}><EdibleDosageCalculator /></Suspense>} />
           <Route path="/yt" element={<Suspense fallback={<LoadingSpinner />}><YouTubeRouter /></Suspense>} />
           <Route path="/auth/callback" element={<Suspense fallback={<LoadingSpinner />}><AuthCallback /></Suspense>} />
-          <Route path="/playbooks" element={<Suspense fallback={<LoadingSpinner />}><Playbook /></Suspense>} />
+          <Route path="/books" element={<Suspense fallback={<LoadingSpinner />}><Books /></Suspense>} />
+          <Route path="/playbooks" element={<LegacyRedirect to="/books" />} />
           <Route path="/playbooks/checkout" element={<Suspense fallback={<LoadingSpinner />}><PlaybookCheckout /></Suspense>} />
           <Route path="/playbooks/thank-you" element={<Suspense fallback={<LoadingSpinner />}><PlaybookThankYou /></Suspense>} />
           <Route
@@ -226,7 +227,7 @@ const App = ({ initialPage }: { initialPage?: InitialPage }) => {
               </Suspense>
             }
           />
-          <Route path="/playbook" element={<Navigate to="/playbooks" replace />} />
+          <Route path="/playbook" element={<LegacyRedirect to="/books" />} />
           <Route path="/playbook/checkout" element={<Navigate to="/playbooks/checkout" replace />} />
           <Route path="/playbook/thank-you" element={<Navigate to="/playbooks/thank-you" replace />} />
           <Route path="*" element={<main className="min-h-screen bg-black p-12 text-white"><h1>Page not found</h1><a href="/">Return to MasterGrowbot</a></main>} />

@@ -1,0 +1,23 @@
+NEUTRAL PHOTO FILE-NAMING GUIDE (NO-BIAS SYSTEM)
+Format: YYYY-MM-DD_PlantID_View-Landmark_CaptureLight.jpg
+
+Rules:
+1. Lead with ISO date (YYYY-MM-DD) so every phone and computer sorts photos in true timeline order.
+2. Put your neutral pot ID next (P01, P04, B12). Never put your street address or name in a shared filename.
+3. Describe the physical view and landmark (wide-tag, mid-fan-top, mid-fan-under, stem-base, saucer).
+4. Record the capture light (neutral-white, daylight, warm-led, blurple-led).
+5. Strip diagnosis guesses ("mites", "burn", "deficiency", "rot") out of filenames so you do not bias an AI chat or future reader.
+6. If date or light is unknown on an older shot, write UNK instead of guessing.
+
+Examples:
+- BAD:  IMG_4821.JPG
+- GOOD: 2026-12-07_P09_whole-pot-tag_neutral-white.jpg
+
+- BAD:  spider_mites_omg.jpg
+- GOOD: 2026-12-07_P09_mid-fan-top_warm-led.jpg
+
+- BAD:  IMG_4824.JPG
+- GOOD: 2026-12-07_P09_mid-fan-under_neutral-white.jpg
+
+- BAD:  burnt_tips_help.png
+- GOOD: UNK_P04_top-shoot-close_UNK.jpg

@@ -151,8 +151,13 @@
       "permanent": true
     },
     {
+      "source": "/playbooks",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
       "source": "/playbook",
-      "destination": "/playbooks",
+      "destination": "/books",
       "permanent": true
     },
     {
@@ -232,8 +237,8 @@
       "destination": "/seo/edible-dosage-calculator.html"
     },
     {
-      "source": "/playbooks",
-      "destination": "/seo/playbooks.html"
+      "source": "/books",
+      "destination": "/seo/books.html"
     },
     {
       "source": "/vpd-calculator",

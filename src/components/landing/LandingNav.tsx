@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { webProLive } from '@/lib/webPro';
 import InfuseKitButton from './InfuseKitButton';
+import { AmazonSmileMark } from './AmazonTrustCta';
 
-type NavLink = { label: string; to: string; badge?: string };
+type NavLink = { label: string; to: string; badge?: string; amazonAccent?: boolean };
 
 // "Edibles" and the InfuseKit header button promote the InfuseKit app.
 // The GrowTech store stays reachable through the mobile menu and the footer.
@@ -25,6 +26,7 @@ export const freeTools: (NavLink & { blurb: string })[] = [
 
 const navLinksAfter: NavLink[] = [
   { label: 'Guides', to: '/grow-guides' },
+  { label: 'Books', to: '/books', amazonAccent: true },
 ];
 
 const desktopLinkClass = 'group inline-flex items-center gap-1.5 text-sm font-medium text-white/62 transition hover:text-white';
@@ -70,9 +72,21 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
             </div>
           </div>
 
-          {navLinksAfter.map((link) => (
-            <Link key={link.to} to={link.to} className={desktopLinkClass}>{link.label}</Link>
-          ))}
+          {navLinksAfter.map((link) =>
+            link.amazonAccent ? (
+              <Link
+                key={link.to}
+                to={link.to}
+                data-cta-location="navigation:books"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-landing-green/35 bg-landing-green/10 px-3 py-1 text-sm font-semibold text-white transition hover:border-[#FFD26A]/60 hover:bg-landing-green/18"
+              >
+                <AmazonSmileMark className="h-3.5 w-4 text-[#FFD26A] transition group-hover:text-landing-green" />
+                <span>{link.label}</span>
+              </Link>
+            ) : (
+              <Link key={link.to} to={link.to} className={desktopLinkClass}>{link.label}</Link>
+            )
+          )}
           {webProLive && (
             <Link to="/pro" data-cta-location="navigation:web-pro" className="group inline-flex items-center gap-1.5 text-sm font-semibold text-landing-green transition hover:text-landing-green-glow">
               Web Pro
@@ -130,8 +144,23 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
               </div>
             </div>
             {navLinksAfter.map((link) => (
-              <Link key={link.to} to={link.to} onClick={() => changeMenu(false)} className={mobileLinkClass}>
-                {link.label}<ArrowRight className="h-5 w-5 text-landing-green" />
+              <Link
+                key={link.to}
+                to={link.to}
+                data-cta-location={link.amazonAccent ? 'mobile-navigation:books' : undefined}
+                onClick={() => changeMenu(false)}
+                className={mobileLinkClass}
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <span>{link.label}</span>
+                  {link.amazonAccent && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#FFD26A]/45 bg-[#FFD26A]/15 px-2.5 py-1 text-[11px] font-bold uppercase leading-none tracking-wide text-[#FFD26A]">
+                      <AmazonSmileMark className="h-3 w-3.5 text-[#FFD26A]" />
+                      <span>Amazon</span>
+                    </span>
+                  )}
+                </span>
+                <ArrowRight className="h-5 w-5 text-landing-green" />
               </Link>
             ))}
             {webProLive && (
