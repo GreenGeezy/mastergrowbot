@@ -21,7 +21,12 @@ import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
 import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
-import { AmazonSmileMark, AmazonTrustCta } from '@/components/landing/AmazonTrustCta';
+import {
+  AmazonRatingSlot,
+  AmazonSmileMark,
+  AmazonStars,
+  AmazonTrustCta,
+} from '@/components/landing/AmazonTrustCta';
 import {
   amazonReviewUrl,
   appStoreUrl,
@@ -43,11 +48,35 @@ import '@/components/landing/cinematic.css';
 const CANONICAL_URL = 'https://www.mastergrowbot.com/books';
 const OG_IMAGE = 'https://www.mastergrowbot.com/images/books/aplus-saucer-reversal.webp';
 
-const PRESS_LOGOS = [
-  { src: '/images/recognition/forbes.webp', alt: 'Forbes', width: 220, height: 64 },
-  { src: '/images/recognition/denver-post.webp', alt: 'The Denver Post', width: 280, height: 64 },
-  { src: '/images/recognition/business-insider.webp', alt: 'Business Insider', width: 260, height: 64 },
-  { src: '/images/recognition/cu.webp', alt: 'University of Colorado', width: 220, height: 64 },
+const AUTHORITY_CREDENTIALS = [
+  'Founder of GrowBot (1st Cannabis Grow App on Apple App Store)',
+  'Co-Founder & Former CEO of Grownetics',
+  'CU Boulder New Venture Challenge Winner',
+  'The Cannabist Awards · Best Technology',
+  'Founder of MasterGrowbot AI (5.0★ App Store) & InfuseKit',
+];
+
+const INDUSTRY_QUOTES = [
+  {
+    name: 'Sohum J Shah',
+    role: 'Cannabis Visionary',
+    image: '/images/ai-strategy/sohum-testimonial.jpeg',
+    quote:
+      "I've been friends with Eli for close to a decade, seeing him lead Grownetics and Visicann to create the 1st ever Machine Learning Algorithms for growing and extracting Cannabis as Founder & CEO. It is fair to say that Eli is the undisputable OG of AI Cannabis.",
+  },
+  {
+    name: 'Dane Matheson',
+    role: 'Forbes Business Dev Council',
+    image: '/images/ai-strategy/dane-testimonial.jpeg',
+    quote:
+      'Super proud of our CEO of Grownetics Eli Duffy for speaking at the San Francisco Chamber of Commerce on the future of Canna-business, primarily the convergence of Artificial Intelligence and Cannabis.',
+  },
+  {
+    name: 'Nic Easley',
+    role: 'CEO of 3C Consulting',
+    image: '/images/ai-strategy/nic-testimonial.jpeg',
+    quote: 'Please welcome to the stage Eli Duffy, the Steve Jobs of Cannabis.',
+  },
 ];
 
 const BOOK_FAQS = [
@@ -281,6 +310,43 @@ export default function Books() {
                 />
               </div>
 
+              {/* Verified Author Amazon Ratings Trust Strip (Halo Proof + New Release Review Invite) */}
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs">
+                <a
+                  href="#all-books"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#FFA41C]/35 bg-[#FFA41C]/10 px-3 py-1.5 font-semibold text-white transition hover:border-[#FFA41C]/65"
+                >
+                  <AmazonStars score={5} sizeClass="h-3.5 w-3.5" />
+                  <span className="font-bold text-[#FFD26A]">5.0</span>
+                  <span className="text-white/75">IPM Playbook on Amazon</span>
+                </a>
+                <a
+                  href="#all-books"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#FFA41C]/30 bg-[#FFA41C]/[0.07] px-3 py-1.5 font-semibold text-white transition hover:border-[#FFA41C]/60"
+                >
+                  <AmazonStars score={4.5} sizeClass="h-3.5 w-3.5" />
+                  <span className="font-bold text-[#FFD26A]">4.5</span>
+                  <span className="text-white/75">AI High on Amazon</span>
+                </a>
+                <a
+                  href={amazonReviewUrl(flagship.kindleAsin)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cta-location="books-hero:first-review-ai-grow-guide"
+                  data-analytics-manual="true"
+                  onClick={() =>
+                    trackEvent('amazon_review_click', {
+                      book: 'ai-grow-guide',
+                      location: 'books-hero-pill',
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full border border-landing-green/35 bg-landing-green/10 px-3 py-1.5 font-semibold text-landing-green transition hover:border-[#FFD26A]/60 hover:text-[#FFD26A]"
+                >
+                  <span>Already read The AI Grow Guide? Leave a rating</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
+
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/60">
                 <span>Color Paperback, Kindle eBook, and Kindle Unlimited on Amazon.</span>
                 <a
@@ -349,37 +415,186 @@ export default function Books() {
                     <p className="text-[11px] text-white/55">Tent Cards</p>
                   </div>
                 </div>
+
+                <div className="mt-4 border-t border-white/10 pt-4">
+                  <AmazonRatingSlot
+                    reviewHref={amazonReviewUrl(flagship.kindleAsin)}
+                    bookId={flagship.id}
+                    location="books-hero-card"
+                  />
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Author & press credibility bar */}
-          <div className="mt-12 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-5 py-5 sm:px-7">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-xl font-sans">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-landing-green">
-                  Written by Eli Duffy
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-white/75">
-                  Founder of MasterGrowbot AI and co-founder of GrowBot and Grownetics. Over a decade walking grow
-                  rooms, debugging plant cameras, and building practical tools for legal growers.
-                </p>
+          {/* Prominent Platinum Authority Recognition Banner */}
+          <div className="mt-12 overflow-hidden rounded-3xl border border-[#FFD26A]/25 bg-gradient-to-b from-[#0b1711] via-[#070f0b] to-[#050907] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.55)] sm:p-8">
+            <div className="flex flex-col items-center text-center font-sans">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#FFD26A]/35 bg-[#FFD26A]/10 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD26A]">
+                <span>Recognized Pioneer in AI &amp; Cannabis · Featured In</span>
+              </span>
+              <div className="mt-5 w-full max-w-4xl overflow-hidden rounded-2xl border border-white/[0.08] bg-[#08130e] px-3 py-3 sm:px-6 sm:py-4">
+                <img
+                  src="/images/recognition/recognition-platinum.webp"
+                  alt="Eli Duffy and MasterGrowbot AI recognized by Forbes, Business Insider, The Denver Post, and University of Colorado Boulder"
+                  width={1600}
+                  height={533}
+                  className="mx-auto h-auto w-full max-w-3xl object-contain"
+                />
               </div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                {PRESS_LOGOS.map((logo) => (
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
+                {AUTHORITY_CREDENTIALS.map((badge) => (
                   <span
-                    key={logo.alt}
-                    className="inline-flex items-center justify-center rounded-lg bg-white/95 px-3 py-1.5 shadow-sm"
+                    key={badge}
+                    className="rounded-full border border-landing-green/30 bg-landing-green/[0.08] px-3.5 py-1.5 text-xs font-semibold text-white/85"
                   >
-                    <img
-                      src={logo.src}
-                      alt={logo.alt}
-                      width={logo.width}
-                      height={logo.height}
-                      className="h-5 w-auto object-contain sm:h-6"
-                    />
+                    {badge}
                   </span>
                 ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 1A: ELI DUFFY FOUNDER AUTHORITY & PEER RECOGNITION */}
+        <section
+          aria-labelledby="author-authority-heading"
+          className="relative z-10 border-t border-white/[0.07] bg-[#050b08] px-4 py-16 sm:px-6 sm:py-20"
+        >
+          <div className="mx-auto max-w-6xl">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-4 rounded-3xl bg-landing-green/12 blur-2xl"
+                />
+                <div className="relative overflow-hidden rounded-3xl border border-landing-green/25 bg-black/50 p-3 shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+                  <img
+                    src="/images/ai-strategy/eli-arcview-investor-forum.png"
+                    alt="Eli Duffy delivering a keynote presentation at the ArcView Investor Forum in Las Vegas"
+                    width={960}
+                    height={640}
+                    className="aspect-[3/2] w-full rounded-2xl object-cover object-top"
+                  />
+                  <div className="mt-3 flex items-center justify-between gap-3 px-2 pb-1 font-sans">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FFD26A]">
+                        Eli Duffy · Author &amp; Founder
+                      </p>
+                      <p className="text-xs text-white/65">
+                        Keynote Speaker · ArcView Investor Forum, Las Vegas
+                      </p>
+                    </div>
+                    <span className="rounded-full border border-[#FFA41C]/40 bg-[#FFA41C]/12 px-2.5 py-1 text-[11px] font-bold text-[#FFD26A]">
+                      5.0★ &amp; 4.5★ Author
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="font-sans">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-landing-green">
+                  About the Author · Convergence of AI &amp; Cannabis
+                </p>
+                <h2
+                  id="author-authority-heading"
+                  className="mt-2.5 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl"
+                >
+                  A Decade Building at the Intersection of Cannabis Cultivation and AI
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-white/75 sm:text-base">
+                  Eli Duffy founded <strong className="text-white">GrowBot</strong>, the first cannabis growing app on
+                  the Apple App Store, and later co-founded and served as CEO of{' '}
+                  <strong className="text-white">Grownetics</strong>, pioneering early machine learning and sensor
+                  systems for commercial cultivation. Along the way, his work earned recognition from Forbes, Business
+                  Insider, The Denver Post, the CU Boulder New Venture Challenge, and The Cannabist Best Technology
+                  Awards.
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
+                  Today, as Founder of <strong className="text-white">MasterGrowbot AI</strong> and{' '}
+                  <strong className="text-white">InfuseKit</strong>, Eli puts those ten years of grow-room troubleshooting
+                  into clear, no-fluff books and phone-first tools any legal adult home grower can use before dinner.
+                </p>
+
+                <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {INDUSTRY_QUOTES.map((item) => (
+                    <figure
+                      key={item.name}
+                      className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                    >
+                      <blockquote className="text-xs leading-relaxed text-white/80">
+                        &ldquo;{item.quote}&rdquo;
+                      </blockquote>
+                      <figcaption className="mt-3 flex items-center gap-2.5 border-t border-white/10 pt-3">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          width={40}
+                          height={40}
+                          className="h-9 w-9 shrink-0 rounded-full border border-white/15 object-cover"
+                        />
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-bold text-white">{item.name}</p>
+                          <p className="truncate text-[11px] text-white/55">{item.role}</p>
+                        </div>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 1B: EDITORIAL WORKBENCH PHOTO + TRUST PSYCHOLOGY STRIP */}
+        <section
+          aria-labelledby="bench-standard-heading"
+          className="relative z-10 border-t border-white/[0.07] px-4 py-14 sm:px-6 sm:py-16"
+        >
+          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-gradient-to-br from-[#0b1510] via-[#070d0a] to-[#050806] p-6 sm:p-8 lg:grid-cols-[1.05fr_0.95fr] lg:p-10">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/50">
+              <img
+                src="/images/books/books-tent-bench-editorial.webp"
+                alt="Grow-room wooden workbench with brass loupe, open paper notebook, black pen, and a cannabis fan leaf on slate stone"
+                width={1408}
+                height={792}
+                className="h-auto w-full object-cover"
+              />
+            </div>
+            <div className="font-sans">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#FFD26A]">
+                Why Growers Keep These Books Beside the Tent
+              </p>
+              <h2
+                id="bench-standard-heading"
+                className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+              >
+                One Avoided Mistake Pays for the Book Many Times Over
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/72 sm:text-base">
+                One wrong flush, an unnecessary bottle of cal-mag, or a missed mite colony in week four of flower costs
+                weeks of electricity and trim weight. Every guide in this library is written to slow down knee-jerk
+                guesses and turn a phone photo plus a two-minute physical check into a clear next move.
+              </p>
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                  <p className="text-xs font-bold text-[#FFD26A]">Proven Track Record</p>
+                  <p className="mt-1 text-xs leading-relaxed text-white/65">
+                    5.0 stars on the IPM Playbook and 4.5 stars on AI High on Amazon.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                  <p className="text-xs font-bold text-landing-green">Zero Gadget Tax</p>
+                  <p className="mt-1 text-xs leading-relaxed text-white/65">
+                    Works with your smartphone camera, a pen, and our free printable cards.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
+                  <p className="text-xs font-bold text-white">Try Free First</p>
+                  <p className="mt-1 text-xs leading-relaxed text-white/65">
+                    Download the 4x6 Leaf Check cards below before you buy a single page.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -681,6 +896,15 @@ export default function Books() {
 
                   <h3 className="mt-5 text-xl font-bold text-white">{book.title}</h3>
                   <p className="mt-1 text-xs font-medium text-[#FFD26A]/90">{book.subtitle}</p>
+                  <div className="mt-3">
+                    <AmazonRatingSlot
+                      score={book.amazonRating?.score}
+                      label={book.amazonRating?.label}
+                      reviewHref={amazonReviewUrl(book.kindleAsin)}
+                      bookId={book.id}
+                      location="books-grid-rating"
+                    />
+                  </div>
                   <p className="mt-3 text-sm leading-relaxed text-white/70">{book.summary}</p>
 
                   <div className="mt-4 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-3">
@@ -856,7 +1080,11 @@ export default function Books() {
                     <p className="truncate text-sm font-semibold text-white group-hover:text-[#FFD26A]">
                       {book.title}
                     </p>
-                    <p className="text-xs text-white/50">Write an honest review</p>
+                    <p className="mt-0.5 text-xs text-white/55">
+                      {book.amazonRating
+                        ? `${book.amazonRating.score.toFixed(1)} on Amazon · Add your honest rating`
+                        : 'New release · Be one of the first to rate'}
+                    </p>
                   </div>
                   <ExternalLink
                     className="h-4 w-4 shrink-0 text-[#FFD26A]/80 transition group-hover:translate-x-0.5"

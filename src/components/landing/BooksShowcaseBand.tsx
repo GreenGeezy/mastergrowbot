@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, Download } from 'lucide-react';
 import { CATALOG_BOOKS } from '@/data/booksCatalog';
-import { AmazonSmileMark, AmazonTrustCta } from './AmazonTrustCta';
+import { amazonReviewUrl } from './ctaLinks';
+import { AmazonRatingSlot, AmazonSmileMark, AmazonStars, AmazonTrustCta } from './AmazonTrustCta';
 
 export default function BooksShowcaseBand() {
   const [bookIdx, setBookIdx] = useState(0);
@@ -90,7 +91,11 @@ export default function BooksShowcaseBand() {
               >
                 <BookOpen className="h-3.5 w-3.5 text-landing-green" aria-hidden="true" />
                 <span>{book.title}</span>
-                {idx === 0 && (
+                {book.amazonRating ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FFA41C]/15 px-2 py-0.5 text-[11px] font-bold text-[#FFD26A]">
+                    <span>★ {book.amazonRating.score.toFixed(1)}</span>
+                  </span>
+                ) : (
                   <span className="rounded-full bg-[#FFD26A] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-black">
                     New
                   </span>
@@ -175,6 +180,15 @@ export default function BooksShowcaseBand() {
               {activeBook.title}
             </h3>
             <p className="mt-1 text-sm font-medium text-[#FFD26A]/90">{activeBook.subtitle}</p>
+            <div className="mt-3">
+              <AmazonRatingSlot
+                score={activeBook.amazonRating?.score}
+                label={activeBook.amazonRating?.label}
+                reviewHref={amazonReviewUrl(activeBook.kindleAsin)}
+                bookId={activeBook.id}
+                location="homepage-books-slideshow"
+              />
+            </div>
             <p className="mt-4 text-base font-semibold text-white/95">{activeBook.headline}</p>
             <p className="mt-2 text-sm leading-relaxed text-white/70 sm:text-base">
               {activeBook.summary}

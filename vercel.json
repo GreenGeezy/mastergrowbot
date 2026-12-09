@@ -172,6 +172,7 @@
     }
   ],
   "rewrites": [
+    {"source":"/grow-guides/best-apps-for-making-cannabis-edibles-at-home","destination":"/seo/grow-guides/best-apps-for-making-cannabis-edibles-at-home.html"},
     {"source":"/grow-guides/light-burn-vs-nutrient-burn-cannabis","destination":"/seo/grow-guides/light-burn-vs-nutrient-burn-cannabis.html"},
     {"source":"/grow-guides/picturethis-vs-mastergrowbot-ai","destination":"/seo/grow-guides/picturethis-vs-mastergrowbot-ai.html"},
     {"source":"/grow-guides/trichomes-vs-mold-cannabis","destination":"/seo/grow-guides/trichomes-vs-mold-cannabis.html"},

@@ -1,3 +1,4 @@
+import { bestAppsForMakingCannabisEdiblesGuide } from './best-apps-for-making-cannabis-edibles-at-home';
 import { lightBurnVsNutrientBurnCannabisGuide } from './light-burn-vs-nutrient-burn-cannabis';
 import { pictureThisVsMasterGrowbotAiGuide } from './picturethis-vs-mastergrowbot-ai';
 import { trichomesVsMoldCannabisGuide } from './trichomes-vs-mold-cannabis';
@@ -42,6 +43,7 @@ export interface GrowGuide {
 }
 
 export const growGuides: GrowGuide[] = [
+  bestAppsForMakingCannabisEdiblesGuide,
   lightBurnVsNutrientBurnCannabisGuide,
   pictureThisVsMasterGrowbotAiGuide,
   trichomesVsMoldCannabisGuide,

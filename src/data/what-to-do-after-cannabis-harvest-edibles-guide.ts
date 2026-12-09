@@ -140,9 +140,9 @@ Follow these four post-harvest storage habits every single time:
     },
   ],
   relatedSlugs: [
+    'best-apps-for-making-cannabis-edibles-at-home',
     'how-to-cure-cannabis',
     'cannabis-harvest-timing-trichomes',
     'cannabis-trichome-stages-harvest-guide',
-    'brown-spots-on-cannabis-leaves',
   ],
 };

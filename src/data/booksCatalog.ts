@@ -31,6 +31,12 @@ export interface CatalogBook {
   kindleUrl: string;
   paperbackAsin: string;
   kindleAsin: string;
+  amazonRating?: {
+    score: number;
+    label: string;
+    note: string;
+  };
+  reviewPromptNote?: string;
   cover: {
     src: string;
     alt: string;
@@ -60,6 +66,7 @@ export const CATALOG_BOOKS: CatalogBook[] = [
     kindleUrl: AI_GROW_GUIDE_KINDLE_URL,
     paperbackAsin: 'B0HV9PYPHN',
     kindleAsin: 'B0HTK9QSTX',
+    reviewPromptNote: 'Just released on Amazon. Already reading? Be one of the first growers to leave an honest review.',
     cover: {
       src: '/images/books/the-ai-grow-guide-cover.webp',
       alt: 'The AI Grow Guide book cover by Eli Duffy featuring a botanical cannabis leaf specimen',
@@ -120,6 +127,11 @@ export const CATALOG_BOOKS: CatalogBook[] = [
     kindleUrl: IPM_PLAYBOOK_KINDLE_URL,
     paperbackAsin: 'B0H67S3QBG',
     kindleAsin: 'B0H5LWKBSV',
+    amazonRating: {
+      score: 5.0,
+      label: '5.0 out of 5 on Amazon',
+      note: 'Top-rated pest & mold prevention reference by Eli Duffy',
+    },
     cover: {
       src: '/images/books/ipm-playbook-cover.webp',
       alt: 'The Master Cannabis IPM Playbook cover by Eli Duffy',
@@ -163,7 +175,7 @@ export const CATALOG_BOOKS: CatalogBook[] = [
     subtitle: 'A Practical Guide to Artificial Intelligence in the Cannabis Community',
     headline: 'Where artificial intelligence meets cannabis business and cultivation.',
     summary:
-      'Written by GrowBot and Grownetics founder Eli Duffy, AI High zooms out from the grow tent to examine how artificial intelligence, data discipline, and automation are reshaping modern cannabis businesses and cultivation teams.',
+      'Written by GrowBot founder and former Grownetics CEO Eli Duffy, AI High zooms out from the grow tent to examine how artificial intelligence, data discipline, and automation are reshaping modern cannabis businesses and cultivation teams.',
     bestFor: 'Founders, operators, and curious readers exploring AI across cannabis business and cultivation.',
     highlights: [
       'Real lessons from a decade building cultivation technology and walking commercial grow rooms',
@@ -175,6 +187,11 @@ export const CATALOG_BOOKS: CatalogBook[] = [
     kindleUrl: AI_HIGH_KINDLE_URL,
     paperbackAsin: 'B0CZC9RQ3W',
     kindleAsin: 'B0CYLST497',
+    amazonRating: {
+      score: 4.5,
+      label: '4.5 out of 5 on Amazon',
+      note: 'Reader-rated cannabis & AI guide across Paperback, Hardcover, and Kindle',
+    },
     cover: {
       src: '/images/books/ai-high-cover.webp',
       alt: 'AI High book cover by Eli Duffy',

@@ -26,6 +26,112 @@ export function AmazonSmileMark({ className = 'h-4 w-5' }: { className?: string 
   );
 }
 
+export function AmazonStars({
+  score,
+  sizeClass = 'h-4 w-4',
+}: {
+  score: number;
+  sizeClass?: string;
+}) {
+  return (
+    <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+      {[1, 2, 3, 4, 5].map((i) => {
+        const full = score >= i;
+        const half = !full && score >= i - 0.5;
+        if (full) {
+          return (
+            <svg key={i} viewBox="0 0 20 20" fill="#FFA41C" className={sizeClass}>
+              <path d="M10 1.6l2.53 5.13 5.66.82-4.1 4 0.97 5.64L10 14.52l-5.06 2.67.97-5.64-4.1-4 5.66-.82L10 1.6z" />
+            </svg>
+          );
+        }
+        if (half) {
+          const clipId = `half-star-${i}`;
+          return (
+            <svg key={i} viewBox="0 0 20 20" className={sizeClass}>
+              <defs>
+                <clipPath id={clipId}>
+                  <rect x="0" y="0" width="10" height="20" />
+                </clipPath>
+              </defs>
+              <path
+                d="M10 1.6l2.53 5.13 5.66.82-4.1 4 0.97 5.64L10 14.52l-5.06 2.67.97-5.64-4.1-4 5.66-.82L10 1.6z"
+                fill="rgba(255,164,28,0.22)"
+                stroke="#FFA41C"
+                strokeWidth="1.1"
+              />
+              <path
+                d="M10 1.6l2.53 5.13 5.66.82-4.1 4 0.97 5.64L10 14.52l-5.06 2.67.97-5.64-4.1-4 5.66-.82L10 1.6z"
+                fill="#FFA41C"
+                clipPath={`url(#${clipId})`}
+              />
+            </svg>
+          );
+        }
+        return (
+          <svg
+            key={i}
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="#FFA41C"
+            strokeWidth="1.4"
+            className={`${sizeClass} opacity-75`}
+          >
+            <path d="M10 1.6l2.53 5.13 5.66.82-4.1 4 0.97 5.64L10 14.52l-5.06 2.67.97-5.64-4.1-4 5.66-.82L10 1.6z" />
+          </svg>
+        );
+      })}
+    </span>
+  );
+}
+
+export function AmazonRatingSlot({
+  score,
+  label,
+  reviewHref,
+  bookId,
+  location,
+}: {
+  score?: number;
+  label?: string;
+  reviewHref?: string;
+  bookId: string;
+  location: string;
+}) {
+  if (typeof score === 'number' && label) {
+    return (
+      <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-[#FFA41C]/30 bg-[#FFA41C]/[0.09] px-3 py-2 text-xs font-sans">
+        <AmazonStars score={score} sizeClass="h-3.5 w-3.5" />
+        <span className="font-bold text-[#FFD26A]">{score.toFixed(1)}</span>
+        <span className="text-white/75">{label}</span>
+      </div>
+    );
+  }
+
+  return (
+    <a
+      href={reviewHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cta-location={`${location}:first-review-${bookId}`}
+      data-analytics-manual="true"
+      onClick={() =>
+        trackEvent('amazon_review_click', {
+          book: bookId,
+          location,
+        })
+      }
+      className="group inline-flex flex-wrap items-center gap-2 rounded-xl border border-landing-green/35 bg-landing-green/[0.08] px-3 py-2 text-xs font-sans transition hover:border-[#FFD26A]/60 hover:bg-[#FFA41C]/[0.12]"
+    >
+      <AmazonStars score={0} sizeClass="h-3.5 w-3.5" />
+      <span className="font-semibold text-white group-hover:text-[#FFD26A]">
+        New Release · Read it? Leave an honest Amazon rating
+      </span>
+      <ExternalLink className="h-3 w-3 text-[#FFD26A] opacity-80" aria-hidden="true" />
+    </a>
+  );
+}
+
 interface AmazonTrustCtaProps {
   href: string;
   label?: string;
