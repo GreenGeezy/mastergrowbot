@@ -3,6 +3,7 @@ import {
   AI_GROW_GUIDE_PAPERBACK_URL,
   AI_HIGH_KINDLE_URL,
   AI_HIGH_PAPERBACK_URL,
+  CLEAN_EDIBLES_KINDLE_URL,
   IPM_PLAYBOOK_KINDLE_URL,
   IPM_PLAYBOOK_PAPERBACK_URL,
 } from '@/components/landing/ctaLinks';
@@ -18,7 +19,7 @@ export interface BookSlideMedia {
 }
 
 export interface CatalogBook {
-  id: 'ai-grow-guide' | 'ipm-playbook' | 'ai-high';
+  id: 'ai-grow-guide' | 'clean-edibles-cookbook' | 'ipm-playbook' | 'ai-high';
   badge: string;
   title: string;
   subtitle: string;
@@ -103,6 +104,59 @@ export const CATALOG_BOOKS: CatalogBook[] = [
         label: 'Completed vs. Blank Card',
         alt: 'Side-by-side completed tent observation note next to a blank writable field card',
         width: 960,
+        height: 600,
+        aspect: 'landscape',
+      },
+    ],
+  },
+  {
+    id: 'clean-edibles-cookbook',
+    badge: 'New Organic Cookbook · Free Kindle Dec 14 to 16',
+    title: 'The Clean Cannabis Edibles Cookbook',
+    subtitle: '50 Healthy Organic Recipes, Easy Butter & Oil Infusions, and Foolproof Dosing Math',
+    headline: 'Ditch sugar bombs, seed oils, grassy butter, and dosing guesswork.',
+    summary:
+      'An 84-page full-color kitchen manual pairing 50 100% seed-oil-free organic recipes (28 Paleo, 20+ Keto, 28+ Vegan, 45+ Gluten-Free, plus Savory dinners) with 5 clean oil and butter bases, botanical terpene pairing, exact 2.5 mg / 5 mg / 10 mg dosing splits, and InfuseKit QR workflows.',
+    bestFor: 'Health-minded home cooks and growers who want clean organic edibles with predictable dosing math.',
+    highlights: [
+      'Five clean seed-oil-free bases: grass-fed clarified ghee, organic coconut oil, pure C8 MCT oil, EVOO, and avocado oil',
+      '50 whole-food sweet and savory recipes with Master Dietary Quick-Finder Index, macros, and allergen swaps',
+      'Conservative 65% dosing tables, printable 21+ safety jar labels, 5 AI pantry-swap prompts, and InfuseKit QR codes',
+    ],
+    formatsNote: 'Live now on Amazon Kindle and Kindle Unlimited (Free Kindle promo Dec 14 to 16; Full-Color 7x10 Paperback coming next).',
+    primaryUrl: CLEAN_EDIBLES_KINDLE_URL,
+    kindleUrl: CLEAN_EDIBLES_KINDLE_URL,
+    paperbackAsin: 'B0HVVVR13M',
+    kindleAsin: 'B0HVVVR13M',
+    reviewPromptNote: 'New release! Free on Kindle Dec 14 to 16. Already cooking from it? Leave an honest review on Amazon to help other clean-kitchen readers.',
+    cover: {
+      src: '/images/books/clean-cannabis-edibles-cookbook-cover.webp',
+      alt: 'The Clean Cannabis Edibles Cookbook cover by Eli Duffy showing organic butter, infused olive oil, avocado toast, dark chocolate bark, and a fresh cannabis leaf',
+      width: 800,
+      height: 1280,
+    },
+    gallery: [
+      {
+        src: '/images/books/edibles-aplus-01-bases.webp',
+        label: '5 Clean Bases & Dosing',
+        alt: 'Five seed-oil-free cannabis infusion bases and 2.5 mg to 10 mg dosing split guide',
+        width: 970,
+        height: 600,
+        aspect: 'landscape',
+      },
+      {
+        src: '/images/books/edibles-aplus-02-recipes.webp',
+        label: 'Sweet & Savory Recipes',
+        alt: 'Four organic cannabis recipes from the cookbook: chimichurri steak drizzle, keto egg bites, vegan brownies, and golden turmeric latte',
+        width: 970,
+        height: 600,
+        aspect: 'landscape',
+      },
+      {
+        src: '/images/books/edibles-aplus-03-infusekit.webp',
+        label: 'Book + InfuseKit App',
+        alt: 'The Clean Cannabis Edibles Cookbook paired with the InfuseKit Edibles Made Easy iPhone app pantry scanner',
+        width: 970,
         height: 600,
         aspect: 'landscape',
       },
@@ -287,5 +341,32 @@ export const WORKFLOW_DOWNLOADS: CompanionDownload[] = [
     format: 'MD',
     detail: 'Clean instructions a friend or plant sitter can follow tomorrow',
     href: '/downloads/ai-grow-guide/five-ai-workflows/grow-handoff-template.md',
+  },
+];
+
+export const CLEAN_EDIBLES_DOWNLOADS: CompanionDownload[] = [
+  {
+    title: 'Clean Kitchen Decarb & Dosing Fridge Card',
+    format: 'PDF',
+    detail: 'One-page printable decarb temps, 5 clean bases, 65% dosing table, and InfuseKit App Store QR code',
+    href: '/downloads/clean-edibles/clean-edibles-dosing-and-decarb-fridge-card.pdf',
+  },
+  {
+    title: 'Printable 21+ Infused Jar & Container Labels',
+    format: 'PDF',
+    detail: '8 grayscale-friendly cut-out safety labels for butter dishes, oil jars, and freezer packs',
+    href: '/downloads/clean-edibles/printable-infused-jar-labels.pdf',
+  },
+  {
+    title: 'Master Infusion & Batch Tracking Log',
+    format: 'CSV',
+    detail: 'Spreadsheet template for strain %, grams, clean fat base, yield, and mg per tablespoon',
+    href: '/downloads/clean-edibles/master-infusion-batch-log.csv',
+  },
+  {
+    title: 'Five Clean Kitchen AI Prompts & Paper Swaps',
+    format: 'TXT',
+    detail: 'Copy-paste pantry-swap and gram-scaling prompts plus 100% offline 1:1 substitution rules',
+    href: '/downloads/clean-edibles/five-ai-kitchen-prompts-and-swaps.txt',
   },
 ];

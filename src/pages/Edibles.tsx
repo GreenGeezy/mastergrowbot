@@ -260,6 +260,62 @@ export default function Edibles() {
           </div>
         </section>
 
+        <section id="cookbook" className="ik-section">
+          <div className="ik-wrap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '2rem', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
+              <a href="https://www.amazon.com/dp/B0HVVVR13M" target="_blank" rel="noopener noreferrer" style={{ display: 'block', maxWidth: '300px' }}>
+                <img
+                  src="/images/books/clean-cannabis-edibles-cookbook-cover.webp"
+                  alt="The Clean Cannabis Edibles Cookbook by Eli Duffy"
+                  width={800}
+                  height={1280}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ width: '100%', height: 'auto', borderRadius: '14px', boxShadow: '0 20px 50px rgba(0,0,0,0.45)', border: '1px solid rgba(255,255,255,0.12)' }}
+                />
+              </a>
+            </div>
+            <div>
+              <p className="ik-kicker">Official Companion Cookbook · Free on Kindle Dec 14 to 16</p>
+              <h2 className="ik-h2">The Clean Cannabis Edibles Cookbook. <span>50 Healthy Organic Recipes.</span></h2>
+              <p className="ik-sub">Pair the InfuseKit iPhone app with our full-color 100% seed-oil-free cookbook featuring 5 clean culinary oil and butter bases, Paleo, Keto, Vegan, Gluten-Free, and Savory recipes, exact 2.5 mg / 5 mg / 10 mg dosing math, and scannable app QR codes.</p>
+              <div className="ik-ctas" style={{ marginTop: '1.25rem', flexWrap: 'wrap' }}>
+                <a
+                  href="https://www.amazon.com/dp/B0HVVVR13M"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ik-ghost"
+                  style={{ background: '#FFD26A', color: '#0b1410', borderColor: '#FFD26A', fontWeight: 800 }}
+                >
+                  View Cookbook on Amazon
+                </a>
+                <a
+                  href="/downloads/clean-edibles/clean-edibles-dosing-and-decarb-fridge-card.pdf"
+                  download
+                  className="ik-ghost"
+                >
+                  Free Dosing Fridge Card (PDF)
+                </a>
+                <a
+                  href="/downloads/clean-edibles/printable-infused-jar-labels.pdf"
+                  download
+                  className="ik-ghost"
+                >
+                  Free 21+ Jar Labels (PDF)
+                </a>
+                <a
+                  href="/downloads/clean-edibles/master-infusion-batch-log.csv"
+                  download
+                  className="ik-ghost"
+                >
+                  Batch Log (CSV)
+                </a>
+              </div>
+              <p className="ik-fine" style={{ marginTop: '0.85rem' }}>Already reading the cookbook? Leaving an honest review on Amazon helps other home cooks find clean, accurately dosed recipes.</p>
+            </div>
+          </div>
+        </section>
+
         <section className="ik-section ik-section-alt">
           <div className="ik-wrap ik-faq-grid">
             <div>

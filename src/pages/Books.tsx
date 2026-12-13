@@ -34,6 +34,7 @@ import {
 } from '@/components/landing/ctaLinks';
 import {
   CATALOG_BOOKS,
+  CLEAN_EDIBLES_DOWNLOADS,
   LEAF_CHECK_DOWNLOADS,
   WORKFLOW_DOWNLOADS,
   type CompanionDownload,
@@ -93,8 +94,8 @@ const BOOK_FAQS = [
     a: 'Yes. Every PDF, CSV spreadsheet, checklist, and prompt file on this page downloads directly with no email wall, no account signup, and no purchase required.',
   },
   {
-    q: 'Are all three books available in both Paperback and Kindle on Amazon?',
-    a: 'Yes. The AI Grow Guide, The Master Cannabis IPM Playbook, and AI High are all published on Amazon in Paperback and Kindle formats, and AI High is also available in Hardcover. Live pricing and Kindle Unlimited availability are shown on each Amazon listing.',
+    q: 'Are all four books available on Amazon?',
+    a: 'Yes. The AI Grow Guide, The Clean Cannabis Edibles Cookbook, The Master Cannabis IPM Playbook, and AI High are published on Amazon with Kindle and Kindle Unlimited access, plus Paperback editions (and Hardcover for AI High). Live pricing is shown on each Amazon listing.',
   },
 ];
 
@@ -818,6 +819,34 @@ export default function Books() {
                 <DownloadList items={WORKFLOW_DOWNLOADS} group="five_workflows" />
               </article>
             </div>
+
+            {/* Resource 3: Clean Cannabis Edibles Companion Pack */}
+            <article className="mt-7 flex flex-col rounded-3xl border border-landing-green/25 bg-gradient-to-br from-[#0d1c14] to-[#08110c] p-6 sm:p-8">
+              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div className="font-sans">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD26A]/35 bg-[#FFD26A]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#FFD26A]">
+                    <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>New · Clean Edibles Kitchen Pack</span>
+                  </span>
+                  <h3 className="mt-3 text-2xl font-bold text-white">
+                    The Clean Cannabis Edibles Cookbook Companion Pack
+                  </h3>
+                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-white/70">
+                    Free printable 21+ jar safety labels, one-page decarb and 65% dosing fridge card with an InfuseKit App Store QR code, editable batch CSV log, and 5 clean kitchen AI prompts.
+                  </p>
+                </div>
+                <a
+                  href="https://www.amazon.com/dp/B0HVVVR13M"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#FFD26A] px-5 py-2.5 text-sm font-extrabold text-black transition hover:bg-[#ffde8f]"
+                >
+                  <span>View Cookbook on Amazon</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+              <DownloadList items={CLEAN_EDIBLES_DOWNLOADS} group="clean_edibles" />
+            </article>
           </div>
         </section>
 

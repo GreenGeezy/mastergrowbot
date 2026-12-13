@@ -1,0 +1,34 @@
+THE CLEAN CANNABIS EDIBLES COOKBOOK: FREE DIGITAL COMPANION PACK
+Five Copy-Paste AI Kitchen Prompts + Offline Paper Substitution Guide
+Free tools & InfuseKit app: https://www.mastergrowbot.com/edibles
+Free browser dosage calculator: https://www.mastergrowbot.com/edible-dosage-calculator
+========================================================================
+
+PROMPT 1: SEED-OIL-FREE PANTRY SWAP (MISSING INGREDIENTS OR ALLERGIES)
+Prompt: "I am making [Recipe Name] which uses [Total Fat Tbsp] of clean fat and yields [Servings] equal pieces. I do NOT have [Missing Ingredient], and I need this batch to stay 100% seed-oil-free and [Paleo / Keto / Vegan / Nut-Free]. Suggest one clean whole-food swap that preserves texture, keep total fat volume identical so my dosing math stays exact, and flag any allergen labels to check."
+Paper Fallback: Open the Clean Substitution Matrix in Part 4. Swap fat 1:1 (coconut oil, ghee, avocado oil), swap 1 egg for 1 tbsp ground flax + 2.5 tbsp warm water, and keep total fat tablespoons locked.
+
+PROMPT 2: EXACT DILUTION SPLIT (HIT 2.5 MG OR 5 MG CLEANLY)
+Prompt: "My infused [fat base] jar is estimated at [X] mg THC per tablespoon. My recipe requires [Total Tbsp] total fat and makes [N] equal portions. My target is [Target mg] per portion. Calculate the exact split of infused fat plus plain uninfused fat in tablespoons and teaspoons so total fat equals [Total Tbsp], and show the arithmetic."
+Paper Fallback: Target mg × Portions = Total mg needed. Divide by your jar's mg/tbsp = Infused Tbsp needed. Subtract from Total Fat Tbsp to get Plain Fat Tbsp.
+
+PROMPT 3: WHOLE-FOOD TERPENE & FLAVOR PAIRING
+Prompt: "My infused [olive / coconut / ghee] jar has a strong herbal cannabis taste. I am preparing [Dish Name] for [4] servings with zero refined sugar. Suggest 2 to 3 whole-food aromatic pairings (citrus zest, black pepper, rosemary, basil, ginger, or dark cacao) that complement the terpenes cleanly."
+Paper Fallback: Use the Terpene Stacking Table in Foundation 02 and Flavor Matrix in Part 4.
+
+PROMPT 4: GRAM-WEIGHT SCALING FOR ZERO HOT SPOTS
+Prompt: "Scale [Recipe Name] from [Original Servings] to [New Servings] equal portions. Convert all ingredients into grams alongside cups and tablespoons so I can weigh on a kitchen scale, and note any pan-size or bake-time adjustments while staying at or below 350°F."
+Paper Fallback: Halve or double linearly, drop one pan size (9x13 -> 8x8 -> loaf pan), and check baked items 5 minutes early.
+
+PROMPT 5: PRE-BAKE SAFETY & UNIFORM PORTION AUDIT
+Prompt: "Audit my planned batch before I start: [Infused Fat & Est mg/tbsp], [Amount Used], [Total Servings], [Mixing Method]. Flag any risk of hot spots, overheating above 350°F, seed-oil hidden ingredients, or allergen cross-contact, and recommend the cleanest portioning tool."
+Paper Fallback: Tare empty bowl, weigh finished batter in grams, divide by serving count, and scoop every piece to the exact gram.
+
+CLEAN 1:1 DIETARY SUBSTITUTION MATRIX
+------------------------------------------------------------------------
+- Grass-Fed Ghee (Dairy) -> Organic Refined Coconut Oil or Pure Avocado Oil (1:1 by tbsp): Identical fat volume keeps your dosing math 100% unchanged.
+- Large Egg (Baking) -> 1 tbsp ground golden flax + 2.5 tbsp warm water (1 flax egg = 1 egg): Rest 5 minutes until gelled before whisking into wet ingredients.
+- Wheat / Grain Flour -> Superfine Blanched Almond Flour (Paleo/Keto) or 1:1 GF Flour (See recipe notes): Almond flour cuts glycemic load dramatically and adds clean fat + fiber.
+- Refined White Sugar -> Monk Fruit / Allulose (Keto) or Coconut Sugar / Maple / Raw Honey (Paleo) (1:1 dry (3/4 liquid)): If swapping liquid honey/maple for dry sweetener, cut other liquid by 2 tbsp.
+- Soy Lecithin (Avoid) -> Organic Cold-Pressed Sunflower Lecithin (or omit & blend) (1/2 tsp per cup oil): Avoid hexane-extracted soy lecithin; sunflower lecithin is clean and non-GMO.
+- Peanut Butter (Legume) -> Roasted Almond, Cashew, Macadamia, or Sunflower Seed Butter (1:1 by volume): Almond/macadamia keeps recipes strictly Paleo; sunflower seed keeps them nut-free.

@@ -55,7 +55,7 @@ export default function BooksShowcaseBand() {
               Field Guides Built for Your Grow Space
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/68 sm:text-base">
-              Three practical cannabis cultivation and AI books by Eli Duffy, paired with free printable tent cards you can keep beside your plants.
+              Four practical cannabis growing, clean edibles, and AI books by Eli Duffy, paired with free printable tent and kitchen cards.
             </p>
           </div>
           <Link
@@ -63,7 +63,7 @@ export default function BooksShowcaseBand() {
             data-cta-location="homepage-books-slideshow:all-books-top"
             className="inline-flex items-center gap-2 text-sm font-semibold text-landing-green transition hover:text-landing-green-glow"
           >
-            <span>Explore all 3 books &amp; free cards</span>
+            <span>Explore all 4 books &amp; free cards</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
