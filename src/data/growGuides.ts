@@ -1,3 +1,4 @@
+import { growWithJaneAlternativesGuide } from './grow-with-jane-alternatives';
 import { plantaVsMasterGrowbotAiGuide } from './planta-vs-mastergrowbot-ai';
 import { bestAppsForMakingCannabisEdiblesGuide } from './best-apps-for-making-cannabis-edibles-at-home';
 import { lightBurnVsNutrientBurnCannabisGuide } from './light-burn-vs-nutrient-burn-cannabis';
@@ -44,6 +45,7 @@ export interface GrowGuide {
 }
 
 export const growGuides: GrowGuide[] = [
+  growWithJaneAlternativesGuide,
   plantaVsMasterGrowbotAiGuide,
   bestAppsForMakingCannabisEdiblesGuide,
   lightBurnVsNutrientBurnCannabisGuide,
