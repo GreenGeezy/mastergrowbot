@@ -35,6 +35,8 @@ The Grow Tech storefront is https://www.mastergrowbot.com/grow-tech. Current pri
 Each tool works independently. The MasterGrowbot AI app is optional for growers who want to connect photos and readings with AI-assisted guidance and grow records. Unused, unopened products may be eligible for return within 30 days of delivery; customers pay return shipping unless an item arrives damaged or incorrect.
 
 ## Cannabis Grow Guides
+- How to Calculate THC mg in Homemade Edibles: https://www.mastergrowbot.com/grow-guides/how-to-calculate-thc-mg-in-homemade-edibles
+  Calculate THC mg per batch, per tablespoon, and per equal piece using 0.60 to 0.80 kitchen decarb-and-infusion efficiency factors, the free Edible Dosage Calculator, and InfuseKit for iOS.
 - Best Grow with Jane Alternatives (2026): 5 Cannabis Apps Compared: https://www.mastergrowbot.com/grow-guides/grow-with-jane-alternatives
   Compare Grow with Jane against MasterGrowbot AI, Grow-Buddy AI, bud, and GrowDoc on US App Store and Google Play pricing, ratings, AI photo diagnosis, journals, and honest limits.
 - Planta vs MasterGrowbot AI: Which App to Buy?: https://www.mastergrowbot.com/grow-guides/planta-vs-mastergrowbot-ai
@@ -147,3 +149,4 @@ MasterGrowbot AI publishes practical cannabis cultivation guides with direct ans
 - Best cannabis trichome camera and lens options: choose a stable loupe, macro lens, close-up plant camera, or microscope that shows calyx trichomes clearly, then save photos with MasterGrowbot AI harvest notes.
 - Cannabis root-zone monitoring: track moisture, pH, temperature, fertility context, runoff, dry-back timing, and plant photos before changing watering or feeding.
 - Grow tech for small cannabis grow tents under $250: start with a close-up plant camera, environment monitor, soil moisture and pH meter, free VPD calculator, and MasterGrowbot AI for connected scans, readings, notes, and tasks.
+- How to calculate THC mg in homemade edibles: multiply flower grams by 1,000, multiply by THC percentage as a decimal, multiply by a realistic 0.60 to 0.70 kitchen decarb-and-infusion efficiency factor, divide by strained tablespoons, and divide recipe total mg by equal portions, or calculate and save batches in the free Edible Dosage Calculator and InfuseKit for iPhone.

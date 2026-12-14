@@ -172,6 +172,7 @@
     }
   ],
   "rewrites": [
+    {"source":"/grow-guides/how-to-calculate-thc-mg-in-homemade-edibles","destination":"/seo/grow-guides/how-to-calculate-thc-mg-in-homemade-edibles.html"},
     {"source":"/grow-guides/cannabutter-vs-cannabis-coconut-oil-edibles","destination":"/seo/grow-guides/cannabutter-vs-cannabis-coconut-oil-edibles.html"},
     {"source":"/grow-guides/grow-with-jane-alternatives","destination":"/seo/grow-guides/grow-with-jane-alternatives.html"},
     {"source":"/grow-guides/planta-vs-mastergrowbot-ai","destination":"/seo/grow-guides/planta-vs-mastergrowbot-ai.html"},

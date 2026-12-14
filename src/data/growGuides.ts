@@ -47,6 +47,7 @@ export interface GrowGuide {
 }
 
 export const growGuides: GrowGuide[] = [
+  howToCalculateThcMgInEdiblesGuide,
   cannabutterVsCannabisCoconutOilGuide,
   growWithJaneAlternativesGuide,
   plantaVsMasterGrowbotAiGuide,
