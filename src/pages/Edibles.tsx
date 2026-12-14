@@ -5,6 +5,7 @@ import { ArrowRight, Calculator, Camera, Check, Droplets, Leaf, Play, Star } fro
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
+import EdiblesCookbookShowcase from '@/components/landing/EdiblesCookbookShowcase';
 import { trackEvent } from '@/lib/analytics';
 import '@/components/landing/premium.css';
 import '@/components/landing/edibles.css';
@@ -260,77 +261,6 @@ export default function Edibles() {
           </div>
         </section>
 
-        <section id="cookbook" className="ik-section">
-          <div className="ik-wrap" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '2rem', alignItems: 'center' }}>
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <a href="https://www.amazon.com/dp/B0HVYF97MX" target="_blank" rel="noopener noreferrer" style={{ display: 'block', maxWidth: '300px' }}>
-                <img
-                  src="/images/books/clean-cannabis-edibles-cookbook-cover.webp"
-                  alt="The Clean Cannabis Edibles Cookbook by Eli Duffy"
-                  width={800}
-                  height={1280}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ width: '100%', height: 'auto', borderRadius: '14px', boxShadow: '0 20px 50px rgba(0,0,0,0.45)', border: '1px solid rgba(255,255,255,0.12)' }}
-                />
-              </a>
-            </div>
-            <div>
-              <p className="ik-kicker">Official Companion Cookbook · Full-Color Paperback ($19.99) &amp; Free Kindle Dec 14 to 16</p>
-              <h2 className="ik-h2">The Clean Cannabis Edibles Cookbook. <span>50 Healthy Organic Recipes.</span></h2>
-              <p className="ik-sub">Pair the InfuseKit iPhone app with our full-color 7x10, 100% seed-oil-free cookbook featuring 5 clean culinary oil and butter bases, Paleo, Keto, Vegan, Gluten-Free, and Savory recipes, exact 2.5 mg / 5 mg / 10 mg dosing math, and scannable app QR codes.</p>
-              <div className="ik-ctas" style={{ marginTop: '1.25rem', flexWrap: 'wrap' }}>
-                <a
-                  href="https://www.amazon.com/dp/B0HVYF97MX"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ik-ghost"
-                  style={{ background: '#FFD26A', color: '#0b1410', borderColor: '#FFD26A', fontWeight: 800 }}
-                >
-                  Paperback ($19.99) on Amazon
-                </a>
-                <a
-                  href="https://www.amazon.com/dp/B0HVVVR13M"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ik-ghost"
-                  style={{ borderColor: 'rgba(255,210,106,0.55)', color: '#FFD26A', fontWeight: 700 }}
-                >
-                  Free Kindle Edition (Dec 14 to 16)
-                </a>
-                <a
-                  href="/downloads/clean-edibles/clean-edibles-dosing-and-decarb-fridge-card.pdf"
-                  download
-                  className="ik-ghost"
-                >
-                  Free Dosing Fridge Card (PDF)
-                </a>
-                <a
-                  href="/downloads/clean-edibles/printable-infused-jar-labels.pdf"
-                  download
-                  className="ik-ghost"
-                >
-                  Free 21+ Jar Labels (PDF)
-                </a>
-                <a
-                  href="/downloads/clean-edibles/master-infusion-batch-log.csv"
-                  download
-                  className="ik-ghost"
-                >
-                  Batch Log (CSV)
-                </a>
-              </div>
-              <p className="ik-fine" style={{ marginTop: '0.85rem' }}>
-                Already cooking from the book?{' '}
-                <a href="https://www.amazon.com/review/create-review?asin=B0HVYF97MX" target="_blank" rel="noopener noreferrer" style={{ color: '#FFD26A', textDecoration: 'underline' }}>
-                  Share an honest review on Amazon
-                </a>{' '}
-                to help other home cooks find clean, accurately dosed recipes.
-              </p>
-            </div>
-          </div>
-        </section>
-
         <section className="ik-section ik-section-alt">
           <div className="ik-wrap ik-faq-grid">
             <div>
@@ -359,6 +289,8 @@ export default function Edibles() {
             <p className="ik-legal">For adults 21+ where cannabis is legal. Estimates are based on your inputs, not lab testing. Not medical advice.</p>
           </div>
         </section>
+
+        <EdiblesCookbookShowcase />
       </main>
 
       <LandingFooter />
