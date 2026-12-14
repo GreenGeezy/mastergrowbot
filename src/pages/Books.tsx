@@ -251,6 +251,35 @@ export default function Books() {
           className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_at_top,rgba(29,185,84,0.14),rgba(243,160,26,0.05)_42%,transparent_75%)]"
         />
 
+        {/* LIVE LAUNCH PROMO STRIP */}
+        <div className="relative z-10 border-b border-[#FFD26A]/25 bg-gradient-to-r from-[#13261b] via-[#1c2f1f] to-[#13261b] px-4 py-3 text-center font-sans text-xs sm:text-sm">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-white/90">
+            <span className="rounded-full bg-[#FFD26A] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-black">
+              New Release · Free Kindle Dec 14 to 16
+            </span>
+            <span>
+              <strong className="text-white">The Clean Cannabis Edibles Cookbook</strong> is live on Amazon in Full-Color 7x10 Paperback ($19.99) and FREE on Kindle through Dec 16.
+            </span>
+            <a
+              href="https://www.amazon.com/dp/B0HVVVR13M"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#FFD26A] underline underline-offset-4 hover:text-[#ffe196]"
+            >
+              Claim Free Kindle Copy
+            </a>
+            <span className="text-white/35">·</span>
+            <a
+              href="https://www.amazon.com/dp/B0HVYF97MX"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-landing-green underline underline-offset-4 hover:text-landing-green-glow"
+            >
+              View Full-Color Paperback
+            </a>
+          </div>
+        </div>
+
         {/* SECTION 1: FLAGSHIP HERO */}
         <section className="relative z-10 mx-auto max-w-6xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
@@ -835,15 +864,26 @@ export default function Books() {
                     Free printable 21+ jar safety labels, one-page decarb and 65% dosing fridge card with an InfuseKit App Store QR code, editable batch CSV log, and 5 clean kitchen AI prompts.
                   </p>
                 </div>
-                <a
-                  href="https://www.amazon.com/dp/B0HVVVR13M"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#FFD26A] px-5 py-2.5 text-sm font-extrabold text-black transition hover:bg-[#ffde8f]"
-                >
-                  <span>View Cookbook on Amazon</span>
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="https://www.amazon.com/dp/B0HVYF97MX"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#FFD26A] px-5 py-2.5 text-sm font-extrabold text-black transition hover:bg-[#ffde8f]"
+                  >
+                    <span>Paperback ($19.99) &amp; Free Kindle</span>
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={amazonReviewUrl('B0HVYF97MX')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2.5 text-xs font-bold text-white/90 transition hover:border-[#FFD26A]/50 hover:text-[#FFD26A]"
+                  >
+                    <span>Leave an Honest Amazon Review</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
               <DownloadList items={CLEAN_EDIBLES_DOWNLOADS} group="clean_edibles" />
             </article>
@@ -867,7 +907,7 @@ export default function Books() {
                   id="all-books-heading"
                   className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
                 >
-                  All Three Books by Eli Duffy
+                  All Four Books by Eli Duffy
                 </h2>
               </div>
               <p className="max-w-md text-sm text-white/65">
@@ -876,12 +916,12 @@ export default function Books() {
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-7 lg:grid-cols-2">
               {CATALOG_BOOKS.map((book, idx) => (
                 <article
                   key={book.id}
                   className={`flex flex-col rounded-3xl border p-6 font-sans transition ${
-                    idx === 0
+                    idx <= 1
                       ? 'border-[#FFD26A]/40 bg-gradient-to-b from-[#101e16] via-[#09120d] to-[#060a08] shadow-[0_20px_60px_rgba(0,0,0,0.5)]'
                       : 'border-white/10 bg-[#0a120e]'
                   }`}
@@ -889,7 +929,7 @@ export default function Books() {
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
-                        idx === 0
+                        idx <= 1
                           ? 'bg-[#FFD26A] text-black'
                           : 'border border-landing-green/35 bg-landing-green/10 text-landing-green'
                       }`}
@@ -929,10 +969,23 @@ export default function Books() {
                     <AmazonRatingSlot
                       score={book.amazonRating?.score}
                       label={book.amazonRating?.label}
-                      reviewHref={amazonReviewUrl(book.kindleAsin)}
+                      reviewHref={amazonReviewUrl(book.paperbackAsin)}
                       bookId={book.id}
                       location="books-grid-rating"
                     />
+                    {book.reviewPromptNote && (
+                      <p className="mt-2 rounded-xl border border-[#FFD26A]/20 bg-[#FFD26A]/[0.05] px-3 py-2 text-[11px] leading-relaxed text-white/75">
+                        {book.reviewPromptNote}{' '}
+                        <a
+                          href={amazonReviewUrl(book.paperbackAsin)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-bold text-[#FFD26A] underline underline-offset-2 hover:text-[#ffe094]"
+                        >
+                          Write an honest review on Amazon
+                        </a>
+                      </p>
+                    )}
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-white/70">{book.summary}</p>
 
@@ -959,15 +1012,15 @@ export default function Books() {
                     <div className="flex flex-col gap-2.5">
                       <AmazonTrustCta
                         href={book.primaryUrl}
-                        label="Paperback on Amazon"
+                        label={book.id === 'clean-edibles-cookbook' ? 'Full-Color Paperback ($19.99)' : 'Paperback on Amazon'}
                         bookId={`${book.id}-paperback`}
                         location="books-grid"
-                        variant={idx === 0 ? 'gold' : 'emerald'}
+                        variant={idx <= 1 ? 'gold' : 'emerald'}
                         className="w-full"
                       />
                       <AmazonTrustCta
                         href={book.kindleUrl}
-                        label="Kindle on Amazon"
+                        label={book.id === 'clean-edibles-cookbook' ? 'Kindle ($0.00 Free Dec 14 to 16)' : 'Kindle on Amazon'}
                         bookId={`${book.id}-kindle`}
                         location="books-grid"
                         variant="outline"

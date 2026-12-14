@@ -1,6 +1,7 @@
 export const AMAZON_BOOK_URL = 'https://a.co/d/07dQFaw0';
+export const CLEAN_EDIBLES_PAPERBACK_URL = 'https://www.amazon.com/dp/B0HVYF97MX';
 export const CLEAN_EDIBLES_KINDLE_URL = 'https://www.amazon.com/dp/B0HVVVR13M';
-export const CLEAN_EDIBLES_SHORT_URL = 'https://a.co/d/0e6jvkUI';
+export const CLEAN_EDIBLES_SHORT_URL = 'https://a.co/d/097R3IHD';
 export const AI_GROW_GUIDE_PAPERBACK_URL = 'https://www.amazon.com/dp/B0HV9PYPHN';
 export const AI_GROW_GUIDE_KINDLE_URL = 'https://www.amazon.com/dp/B0HTK9QSTX';
 export const AI_GROW_GUIDE_SHORT_URL = 'https://a.co/d/05JDj9Qt';
