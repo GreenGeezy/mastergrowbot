@@ -15,15 +15,15 @@ const a = (href: string, text: string) => `<a href="${href}" class="text-landing
 
 export const growWithJaneAlternativesGuide: GrowGuide = {
   slug: SLUG,
-  title: 'Best Grow with Jane Alternatives (2026): 5 Cannabis Apps Compared',
-  h1: 'Best Grow with Jane Alternatives for Cannabis Growers (2026)',
+  title: 'Best Grow with Jane Alternatives (2027): 5 Cannabis Apps Compared',
+  h1: 'Best Grow with Jane Alternatives for Cannabis Growers (2027)',
   shortDescription:
     'Compare 5 Grow with Jane alternatives on US App Store and Google Play prices, ratings, update dates, AI photo diagnosis, journals, and honest limits.',
-  metaTitle: 'Grow with Jane Alternatives (2026) | MasterGrowbot AI',
+  metaTitle: 'Grow with Jane Alternatives (2027) | MasterGrowbot AI',
   metaDescription:
     'Compare 5 Grow with Jane alternatives on pricing, AI diagnosis, journals, and honest limits. Try MasterGrowbot AI Pro free for 3 days.',
   publishedDate: '2026-12-13T00:00:00Z',
-  modifiedDate: '2026-12-13T00:00:00Z',
+  modifiedDate: '2026-12-14T00:00:00Z',
   intro: `Choose MasterGrowbot AI as your primary Grow with Jane alternative if you want cannabis photo diagnosis, saved plant reports, daily tasks, and 300 to 600 strain profiles in one private workspace ($99.99/yr iOS Pro, $59.99/yr Android Pro). Compared across 5 active cannabis grow apps checked on December 13, 2026, Grow with Jane holds a 4.11-star rating across 340 US App Store reviews, while alternatives like MasterGrowbot AI, Grow-Buddy AI ($24.99/yr Premium), bud (1,971 US ratings, last updated July 2022), and GrowDoc target different budgets and workflows.
 
 Best for: home cannabis growers outgrowing manual growlogs, looking for stronger stage-aware leaf diagnosis, or comparing annual subscription costs before starting a new cycle. Download MasterGrowbot AI on [iPhone](${IOS}) or [Android](${ANDROID}) to scan leaves with our proprietary cannabis cultivation AI. Eligible new Pro subscribers can try 3 days free. Want fast browser triage first? Open our free [cannabis symptom checker](/cannabis-symptom-checker) or [VPD calculator](/vpd-calculator).
@@ -135,7 +135,7 @@ Ready to test a private, diagnosis-first alternative on your current plants? Dow
   ],
   faqs: [
     {
-      question: 'What is the best alternative to Grow with Jane in 2026?',
+      question: 'What is the best alternative to Grow with Jane in 2027?',
       answer:
         'MasterGrowbot AI is the strongest Grow with Jane alternative if you want cannabis photo diagnosis, saved reports, daily care tasks, and 300 to 600 strain profiles in a private workspace. Budget growers who want a free AI chat tier can compare Grow-Buddy AI, while growers wanting only a social photo log can look at bud.',
     },

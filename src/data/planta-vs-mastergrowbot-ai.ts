@@ -19,11 +19,11 @@ export const plantaVsMasterGrowbotAiGuide: GrowGuide = {
   h1: 'Planta vs MasterGrowbot AI: Houseplant Care App or Cannabis Grow App?',
   shortDescription:
     'Compare Planta (115K iOS ratings, general plant care schedules, and Dr. Planta) and MasterGrowbot AI (cannabis diagnosis, grow journal, daily tasks, and 300 to 600 strain profiles).',
-  metaTitle: 'Planta vs MasterGrowbot AI (2026) | MasterGrowbot AI',
+  metaTitle: 'Planta vs MasterGrowbot AI (2027) | MasterGrowbot AI',
   metaDescription:
     'Compare Planta and MasterGrowbot AI on store prices, ratings, care reminders vs cannabis diagnosis, and honest limits. Try MasterGrowbot AI free.',
   publishedDate: '2026-12-12T00:00:00Z',
-  modifiedDate: '2026-12-12T00:00:00Z',
+  modifiedDate: '2026-12-14T00:00:00Z',
   intro: `Choose MasterGrowbot AI if you grow cannabis and want stage-aware photo diagnosis, a saved grow journal, daily care tasks, and 300 to 600 cannabis strain profiles in one app. Choose Planta if you mainly care for indoor houseplants or garden beds and want automated care schedules, species identification, and 115K App Store ratings starting at $35.99 to $47.99 per year on iOS.
 
 Best for: cannabis growers deciding between a popular general houseplant tracker (Planta) and a dedicated cannabis cultivation app (MasterGrowbot AI) before paying for a subscription. Download MasterGrowbot AI on [iPhone](${IOS}) or [Android](${ANDROID}) to scan leaves with our proprietary cannabis cultivation AI. Eligible new Pro subscribers can try 3 days free. Want a quick browser triage first? Open our free [cannabis symptom checker](/cannabis-symptom-checker) before installing.

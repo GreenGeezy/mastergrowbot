@@ -19,11 +19,11 @@ export const pictureThisVsMasterGrowbotAiGuide: GrowGuide = {
   h1: 'PictureThis vs MasterGrowbot AI: General Plant Identifier or Cannabis Grow App?',
   shortDescription:
     'Compare PictureThis (400,000+ general plant species) and MasterGrowbot AI (cannabis-specific diagnosis, grow journal, tasks, and 300 to 600 strain profiles) using live store facts.',
-  metaTitle: 'PictureThis vs MasterGrowbot AI (2026) | MasterGrowbot AI',
+  metaTitle: 'PictureThis vs MasterGrowbot AI (2027) | MasterGrowbot AI',
   metaDescription:
     'Compare PictureThis and MasterGrowbot AI on pricing, store ratings, cannabis diagnosis depth, grow journals, and honest limits. Try MasterGrowbot AI.',
   publishedDate: '2026-12-07T00:00:00Z',
-  modifiedDate: '2026-12-07T00:00:00Z',
+  modifiedDate: '2026-12-14T00:00:00Z',
   intro: `Choose MasterGrowbot AI if you grow cannabis indoors or outdoors and need stage-aware leaf diagnosis, a saved grow journal, daily care tasks, and 300 to 600 cannabis strain profiles in one app. Choose PictureThis if you want a broad botanical identifier covering more than 400,000 houseplants, trees, flowers, and garden weeds at a lower annual price ($39.99 per year on iOS).
 
 Best for: home cannabis growers comparing a general plant scanner against a dedicated cultivation tool before subscribing. Download [MasterGrowbot AI](${IOS}) on [iPhone](${IOS}) or [Android](${ANDROID}) to test photo diagnosis with our proprietary cannabis cultivation AI. Eligible new Pro subscribers can try 3 days free. Need a quick browser check first? Run our free [cannabis symptom checker](/cannabis-symptom-checker) before installing anything.
