@@ -1,3 +1,5 @@
+import { cannabutterVsCannabisCoconutOilGuide } from './cannabutter-vs-cannabis-coconut-oil-edibles';
+import { howToCalculateThcMgInEdiblesGuide } from './how-to-calculate-thc-mg-in-homemade-edibles';
 import { growWithJaneAlternativesGuide } from './grow-with-jane-alternatives';
 import { plantaVsMasterGrowbotAiGuide } from './planta-vs-mastergrowbot-ai';
 import { bestAppsForMakingCannabisEdiblesGuide } from './best-apps-for-making-cannabis-edibles-at-home';
@@ -45,6 +47,7 @@ export interface GrowGuide {
 }
 
 export const growGuides: GrowGuide[] = [
+  cannabutterVsCannabisCoconutOilGuide,
   growWithJaneAlternativesGuide,
   plantaVsMasterGrowbotAiGuide,
   bestAppsForMakingCannabisEdiblesGuide,

@@ -172,6 +172,7 @@
     }
   ],
   "rewrites": [
+    {"source":"/grow-guides/cannabutter-vs-cannabis-coconut-oil-edibles","destination":"/seo/grow-guides/cannabutter-vs-cannabis-coconut-oil-edibles.html"},
     {"source":"/grow-guides/grow-with-jane-alternatives","destination":"/seo/grow-guides/grow-with-jane-alternatives.html"},
     {"source":"/grow-guides/planta-vs-mastergrowbot-ai","destination":"/seo/grow-guides/planta-vs-mastergrowbot-ai.html"},
     {"source":"/grow-guides/best-apps-for-making-cannabis-edibles-at-home","destination":"/seo/grow-guides/best-apps-for-making-cannabis-edibles-at-home.html"},
