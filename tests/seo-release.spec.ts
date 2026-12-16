@@ -16,13 +16,13 @@ test('all guide strings render links without executable HTML', async ({ page }) 
 test('leading AI app guide removes unsupported comparisons and retains conversion paths', async ({ page }) => {
   const path = '/grow-guides/best-ai-cannabis-growing-apps-2026';
   await page.goto(path);
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('Best AI Cannabis Growing Apps: What to Compare in 2026');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('Best AI Cannabis Growing Apps: What to Compare in 2027');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.mastergrowbot.com${path}`);
   await expect(page.locator('article')).not.toContainText(/tested dozens|85-90|3,000|15-20%|most advanced|\$9\.99/);
   await expect(page.getByRole('heading', {name: 'Quick answer: choose by the job, not the AI label'})).toBeVisible();
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(s => JSON.parse(s));
-  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-11-05');
+  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-16');
   expect(schemas.some(s => s['@type'] === 'BreadcrumbList')).toBe(true);
   await expect(page.locator('article a[href^="https://apps.apple.com"]').first()).toBeAttached();
   await expect(page.locator('article a[href^="https://play.google.com"]').first()).toBeAttached();
