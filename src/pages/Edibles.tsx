@@ -5,6 +5,7 @@ import { ArrowRight, Calculator, Camera, Check, Droplets, Leaf, Play, Star } fro
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
+import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
 import EdiblesCookbookShowcase from '@/components/landing/EdiblesCookbookShowcase';
 import { trackEvent } from '@/lib/analytics';
 import '@/components/landing/premium.css';
@@ -294,6 +295,7 @@ export default function Edibles() {
       </main>
 
       <LandingFooter />
+      <MobileDownloadBar product="infusekit" campaign="edibles-landing" />
     </div>
   );
 }

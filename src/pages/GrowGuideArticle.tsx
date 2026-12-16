@@ -8,6 +8,7 @@ import GuideAppPreview from '@/components/GuideAppPreview';
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
+import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
 import { AmazonBookButton } from '@/components/landing/AmazonBookButton';
 import { AppPlatformButtons } from '@/components/landing/cta';
 import {
@@ -572,6 +573,10 @@ export default function GrowGuideArticle() {
 
       <GrowWeekInvite source="grow_guides" content={guide.slug} />
       <LandingFooter />
+      <MobileDownloadBar
+        product={isEdiblesIntent ? 'infusekit' : 'mastergrowbot'}
+        campaign={guide.slug}
+      />
     </div>
   );
 }

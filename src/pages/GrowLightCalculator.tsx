@@ -5,6 +5,7 @@ import { ChevronRight, Copy, Check } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
+import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
 import { AppPlatformButtons } from '@/components/landing/cta';
 import { appStoreUrl, playStoreUrl } from '@/components/landing/ctaLinks';
 import WebProInvite from '@/components/web-pro/WebProInvite';
@@ -578,6 +579,7 @@ export default function GrowLightCalculator() {
         </div>
       </div>
       <LandingFooter />
+      <MobileDownloadBar campaign="grow-light-calculator" />
     </div>
   );
 }

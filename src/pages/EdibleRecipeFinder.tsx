@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowRight, Calculator, Check, ChefHat, Clock, Leaf, Rot
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
+import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
 import EdiblesCookbookShowcase from '@/components/landing/EdiblesCookbookShowcase';
 import { trackEvent } from '@/lib/analytics';
 import { ALLERGENS, DIETS, edibleRecipes, type Allergen, type Diet, type EdibleRecipe, type Infusion } from '@/data/edibleRecipes';
@@ -367,6 +368,7 @@ export default function EdibleRecipeFinder() {
       </main>
 
       <LandingFooter />
+      <MobileDownloadBar product="infusekit" campaign="edible-recipe-finder" />
       {open && <RecipeModal recipe={open} onClose={() => setOpen(null)} />}
     </div>
   );

@@ -5,6 +5,7 @@ import { ChevronRight, RotateCcw } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
+import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
 import RealReports from '@/components/landing/RealReports';
 import { AppPlatformButtons } from '@/components/landing/cta';
 import WebProInvite from '@/components/web-pro/WebProInvite';
@@ -488,6 +489,7 @@ export default function SymptomChecker() {
       </div>
 
       <LandingFooter />
+      <MobileDownloadBar campaign="cannabis-symptom-checker" />
     </div>
   );
 }
