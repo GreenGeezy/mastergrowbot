@@ -10,7 +10,13 @@ import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
 import { AmazonBookButton } from '@/components/landing/AmazonBookButton';
 import { AppPlatformButtons } from '@/components/landing/cta';
-import { appStoreUrl as buildAppStoreUrl, playStoreUrl as buildPlayStoreUrl } from '@/components/landing/ctaLinks';
+import {
+  AI_GROW_GUIDE_PAPERBACK_URL,
+  AMAZON_BOOK_URL,
+  CLEAN_EDIBLES_PAPERBACK_URL,
+  appStoreUrl as buildAppStoreUrl,
+  playStoreUrl as buildPlayStoreUrl,
+} from '@/components/landing/ctaLinks';
 import { growGuides, getGuideBySlug } from '@/data/growGuides';
 import { trackEvent } from '@/lib/analytics';
 import IPMPlaybookSection from '@/components/landing/IPMPlaybookSection';
@@ -58,6 +64,20 @@ export default function GrowGuideArticle() {
     'quarantine',
     'scouting',
   ]);
+  const isEdiblesIntent = hasAnyKeyword(intentText, [
+    'edible',
+    'cannabutter',
+    'infusekit',
+    'thc mg',
+    'thc-mg',
+    'coconut oil',
+    'coconut-oil',
+    'cookbook',
+    'decarb',
+    'gummies',
+    'brownies',
+  ]);
+  const infusekitAppStoreUrl = `https://apps.apple.com/us/app/infusekit-edibles-made-easy/id6826289362?pt=127859278&ct=guide_${guide.slug}&mt=8&utm_source=website&utm_medium=organic&utm_campaign=${guide.slug}`;
   // Journal/software pages mention photos too; that alone is not hardware intent.
   const isLightingIntent = /100w-led|grow-light|ag1000/.test(guide.slug);
   // The lens kit page shows "Ordering opens soon", so these readers get the app CTA until it can be bought.
@@ -68,12 +88,31 @@ export default function GrowGuideArticle() {
   const appCtaBody = isIpmIntent
     ? 'Take a photo and get instant AI grow help when pest or disease symptoms show up.'
     : 'Keep your plant photos, notes, and daily tasks in one app.';
-  const bookCtaHeading = isIpmIntent
-    ? 'Protect Your Grow with the IPM Playbook'
-    : 'Save Your Grow from Pests & Diseases';
-  const bookCtaBody = isIpmIntent
-    ? 'Use the IPM Playbook as your weekly pest prevention system.'
-    : 'Use The Master Cannabis IPM Playbook as your weekly pest and disease prevention system.';
+  const bookCtaEyebrow = isEdiblesIntent
+    ? 'Clean Edibles Cookbook'
+    : isIpmIntent
+      ? 'IPM Playbook'
+      : 'The AI Grow Guide';
+  const bookCtaHeading = isEdiblesIntent
+    ? 'Cook Cleaner Homemade Edibles with Exact Dosing'
+    : isIpmIntent
+      ? 'Protect Your Grow with the IPM Playbook'
+      : 'Master Every Grow Stage with The AI Grow Guide';
+  const bookCtaBody = isEdiblesIntent
+    ? 'Get The Clean Cannabis Edibles Cookbook on Amazon for vegan, keto, paleo, and gluten-free recipes with clear mg dosing math.'
+    : isIpmIntent
+      ? 'Use the IPM Playbook as your weekly pest prevention system.'
+      : 'Get The AI Grow Guide paperback on Amazon for step-by-step VPD, feeding, training, and harvest workflows.';
+  const bookCtaHref = isEdiblesIntent
+    ? CLEAN_EDIBLES_PAPERBACK_URL
+    : isIpmIntent
+      ? AMAZON_BOOK_URL
+      : AI_GROW_GUIDE_PAPERBACK_URL;
+  const bookCtaLabel = isEdiblesIntent
+    ? 'Get the Edibles Cookbook on Amazon'
+    : isIpmIntent
+      ? 'View the IPM Playbook on Amazon'
+      : 'Get The AI Grow Guide on Amazon';
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -221,6 +260,33 @@ export default function GrowGuideArticle() {
             {isLightingIntent && <aside className="my-6 rounded-xl border border-emerald-300/30 p-5" aria-label="AG1000 package"><img src="/images/grow-tech/ag1000-details-v2/dimming.webp" alt="AG1000 panel and manual dimmer, product graphic" width={240} height={240} loading="lazy" className="mb-4 w-48 rounded-lg"/><p className="font-semibold">ALPHAGROW AG1000 · 100W · 20–100% dimming</p><p className="mt-2">$199 USD once · US shipping included</p><p className="mt-2 text-sm">US plug. Estimated delivery about two weeks from payment. Tent and ventilation sold separately.</p><Link className="mt-4 inline-flex min-h-12 items-center rounded-full bg-emerald-300 px-6 py-3 font-bold text-emerald-950" to={`/grow-tech/checkout/grow-light?utm_source=grow-guide&utm_medium=internal&utm_campaign=november-ag1000&utm_content=${guide.slug}`}>Get the AG1000 for $199 →</Link><Link className="ml-4 inline-block py-3 text-emerald-200 underline" to="/grow-tech#grow-light">View equipment photos</Link></aside>}
             {guide.slug === 'best-ai-cannabis-growing-apps-2026' ? <GuideAppPreview /> : isLensIntent ? (
               <LensOfferLink location={`${guide.slug}:intro`} />
+            ) : isEdiblesIntent ? (
+              <div className="mb-10 rounded-2xl border border-[#c8f31d]/30 bg-[#c8f31d]/10 p-6 flex flex-col gap-4">
+                <div className="flex-1">
+                  <p className="text-sm font-semibold text-[#c8f31d] font-sans mb-1">InfuseKit: Edibles Made Easy (iOS)</p>
+                  <p className="text-sm text-white/80 font-sans">
+                    Save your cannabutter and oil batches, filter vegan, keto, and gluten-free recipes, and estimate mg per serving right on iPhone. Free to download, with a 7-day free trial on Yearly Pro.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={infusekitAppStoreUrl}
+                    data-product-id="infusekit"
+                    data-cta-location="article-inline:infusekit-ios"
+                    rel="noopener"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#c8f31d] px-5 py-2.5 text-sm font-bold text-[#14081a] hover:bg-[#d8ff42] transition-colors font-sans"
+                  >
+                    Download InfuseKit Free (7-Day Trial)
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <Link
+                    to="/edible-dosage-calculator"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 px-4 py-2.5 text-sm font-semibold text-white hover:border-[#c8f31d]/50 transition-colors font-sans"
+                  >
+                    Try Free Dosage Calculator
+                  </Link>
+                </div>
+              </div>
             ) : (
               <div className="mb-10 rounded-2xl border border-landing-green/20 bg-landing-green/5 p-6 flex flex-col gap-4">
                 <div className="flex-1">
@@ -276,10 +342,16 @@ export default function GrowGuideArticle() {
             <div className="mb-12 rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-transparent p-8 text-center space-y-4">
 
               <h2 className="text-2xl sm:text-3xl font-bold text-landing-green font-sans">
-                {guide.slug === 'best-ai-cannabis-growing-apps-2026' ? 'Choose your MasterGrowbot AI plan' : 'Download MasterGrowbot AI: Free 3-Day Trial'}
+                {isEdiblesIntent
+                  ? 'Download InfuseKit: 7-Day Free Trial on Yearly Pro'
+                  : guide.slug === 'best-ai-cannabis-growing-apps-2026'
+                    ? 'Choose your MasterGrowbot AI plan'
+                    : 'Download MasterGrowbot AI: Free 3-Day Trial'}
               </h2>
               <p className="text-white/75 font-sans text-sm sm:text-base max-w-lg mx-auto">
-                Explore MasterGrowbot AI for plant photos, journal notes, and daily tasks. Check your app store for current trial eligibility and subscription terms.
+                {isEdiblesIntent
+                  ? 'Track homemade cannabutter and infused oil strength, scan your pantry for custom recipes, and cook with confidence on iPhone.'
+                  : 'Explore MasterGrowbot AI for plant photos, journal notes, and daily tasks. Check your app store for current trial eligibility and subscription terms.'}
               </p>
               {isIpmIntent && (
                 <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-landing-green/20 bg-black/40 p-5">
@@ -287,18 +359,41 @@ export default function GrowGuideArticle() {
                   <p className="mt-2 text-sm text-white/75 font-sans">
                     {bookCtaBody}
                   </p>
-                  <AmazonBookButton location="article-closing" className="mt-4" />
+                  <AmazonBookButton location="article-closing" href={bookCtaHref} label={bookCtaLabel} className="mt-4" />
                 </div>
               )}
-              <AppPlatformButtons campaign={guide.slug} location="article-closing" className="pt-2" />
-              <WebProInvite location={`article-closing:${guide.slug}`} showOnMobile />
+              {isEdiblesIntent ? (
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={infusekitAppStoreUrl}
+                    data-product-id="infusekit"
+                    data-cta-location="article-closing:infusekit-ios"
+                    rel="noopener"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#c8f31d] px-7 py-3 text-base font-bold text-[#14081a] hover:bg-[#d8ff42] transition-colors font-sans"
+                  >
+                    Download InfuseKit on iOS
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <Link
+                    to="/edible-dosage-calculator"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white hover:border-[#c8f31d]/50 transition-colors font-sans"
+                  >
+                    Free Edible Dosage Calculator
+                  </Link>
+                </div>
+              ) : (
+                <>
+                  <AppPlatformButtons campaign={guide.slug} location="article-closing" className="pt-2" />
+                  <WebProInvite location={`article-closing:${guide.slug}`} />
+                </>
+              )}
               {!isIpmIntent && (
               <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-landing-green/20 bg-black/40 p-5">
                 <h3 className="text-lg font-bold text-white font-sans">{bookCtaHeading}</h3>
                 <p className="mt-2 text-sm text-white/75 font-sans">
                   {bookCtaBody}
                 </p>
-                <AmazonBookButton location="article-closing" className="mt-4" />
+                <AmazonBookButton location="article-closing" href={bookCtaHref} label={bookCtaLabel} className="mt-4" />
               </div>
               )}
             </div>
@@ -321,7 +416,7 @@ export default function GrowGuideArticle() {
               {isIpmIntent && (
                 <div className="rounded-2xl border border-landing-green/20 bg-landing-green/5 p-5 space-y-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-landing-green font-sans">
-                    IPM Playbook
+                    {bookCtaEyebrow}
                   </p>
                   <p className="text-sm font-semibold text-white font-sans leading-snug">
                     {bookCtaHeading}
@@ -331,44 +426,76 @@ export default function GrowGuideArticle() {
                   </p>
                   <AmazonBookButton
                     location="article-sidebar"
+                    href={bookCtaHref}
+                    label={bookCtaLabel}
                     className="w-full"
                     imageClassName="h-[52px] max-w-full sm:h-[58px]"
                   />
                 </div>
               )}
 
-              <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5 space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/70 font-sans">
-                  AI Plant Diagnosis
-                </p>
-                <p className="text-sm font-semibold text-white font-sans leading-snug">
-                  Download MasterGrowbot AI
-                </p>
+              {isEdiblesIntent ? (
+                <div className="rounded-2xl border border-[#c8f31d]/25 bg-[#c8f31d]/10 p-5 space-y-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#c8f31d] font-sans">
+                    Homemade Edibles App
+                  </p>
+                  <p className="text-sm font-semibold text-white font-sans leading-snug">
+                    Download InfuseKit (iOS)
+                  </p>
+                  <p className="text-xs text-white/75 font-sans leading-relaxed">
+                    Save cannabutter and oil potency, scan pantry ingredients, and start a 7-day free trial on Yearly Pro.
+                  </p>
+                  <a
+                    href={infusekitAppStoreUrl}
+                    data-product-id="infusekit"
+                    data-cta-location="article-sidebar:infusekit-ios"
+                    rel="noopener"
+                    className="flex items-center justify-center gap-2 w-full bg-[#c8f31d] text-[#14081a] font-bold text-sm px-4 py-2.5 rounded-xl hover:bg-[#d8ff42] transition-colors font-sans"
+                  >
+                    Download InfuseKit Free
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                  <Link
+                    to="/edible-dosage-calculator"
+                    className="flex items-center justify-center gap-2 w-full border border-white/15 text-white/80 font-medium text-sm px-4 py-2.5 rounded-xl hover:border-[#c8f31d]/50 hover:text-white transition-colors font-sans"
+                  >
+                    Free Dosage Calculator
+                  </Link>
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5 space-y-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-white/70 font-sans">
+                    AI Plant Diagnosis
+                  </p>
+                  <p className="text-sm font-semibold text-white font-sans leading-snug">
+                    Download MasterGrowbot AI
+                  </p>
 
-                <p className="text-xs text-white/70 font-sans leading-relaxed">
-                  Explore photo analysis and a digital plant journal. AI responses are informational and can be mistaken.
-                </p>
-                <a
-                  href={appStoreUrl}
-                  data-cta-location="article-sidebar:ios"
-                  className="flex items-center justify-center gap-2 w-full bg-landing-green text-black font-semibold text-sm px-4 py-2.5 rounded-xl hover:bg-landing-green/90 transition-colors font-sans"
-                >
-                  Get instant AI plant diagnosis on iOS
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={playStoreUrl}
-                  data-cta-location="article-sidebar:android"
-                  className="flex items-center justify-center gap-2 w-full border border-white/10 text-white/70 font-medium text-sm px-4 py-2.5 rounded-xl hover:border-landing-green/40 hover:text-white transition-colors font-sans"
-                >
-                  Get instant AI plant diagnosis on Android
-                </a>
-              </div>
+                  <p className="text-xs text-white/70 font-sans leading-relaxed">
+                    Explore photo analysis and a digital plant journal. AI responses are informational and can be mistaken.
+                  </p>
+                  <a
+                    href={appStoreUrl}
+                    data-cta-location="article-sidebar:ios"
+                    className="flex items-center justify-center gap-2 w-full bg-landing-green text-black font-semibold text-sm px-4 py-2.5 rounded-xl hover:bg-landing-green/90 transition-colors font-sans"
+                  >
+                    Get instant AI plant diagnosis on iOS
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={playStoreUrl}
+                    data-cta-location="article-sidebar:android"
+                    className="flex items-center justify-center gap-2 w-full border border-white/10 text-white/70 font-medium text-sm px-4 py-2.5 rounded-xl hover:border-landing-green/40 hover:text-white transition-colors font-sans"
+                  >
+                    Get instant AI plant diagnosis on Android
+                  </a>
+                </div>
+              )}
 
               {!isIpmIntent && (
               <div className="rounded-2xl border border-landing-green/20 bg-landing-green/5 p-5 space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-landing-green font-sans">
-                  IPM Playbook
+                  {bookCtaEyebrow}
                 </p>
                 <p className="text-sm font-semibold text-white font-sans leading-snug">
                   {bookCtaHeading}
@@ -378,6 +505,8 @@ export default function GrowGuideArticle() {
                 </p>
                 <AmazonBookButton
                   location="article-sidebar"
+                  href={bookCtaHref}
+                  label={bookCtaLabel}
                   className="w-full"
                   imageClassName="h-[52px] max-w-full sm:h-[58px]"
                 />

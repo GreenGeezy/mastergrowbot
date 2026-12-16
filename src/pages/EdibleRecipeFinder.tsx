@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowRight, Calculator, Check, ChefHat, Clock, Leaf, Rot
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
+import EdiblesCookbookShowcase from '@/components/landing/EdiblesCookbookShowcase';
 import { trackEvent } from '@/lib/analytics';
 import { ALLERGENS, DIETS, edibleRecipes, type Allergen, type Diet, type EdibleRecipe, type Infusion } from '@/data/edibleRecipes';
 import '@/components/landing/premium.css';
@@ -361,6 +362,8 @@ export default function EdibleRecipeFinder() {
             <p className="ef-fine">For adults 21+ where cannabis is legal. Recipes list common allergens but cannot rule out cross-contact, so read every label. Estimates are not lab results or medical advice. Label edibles clearly and store them away from children and pets. Growing your own? Browse our <Link to="/grow-guides">grow guides</Link>.</p>
           </div>
         </section>
+
+        <EdiblesCookbookShowcase />
       </main>
 
       <LandingFooter />

@@ -5,6 +5,7 @@ import { ArrowRight, Calculator, Check, Droplets, Leaf, Scale, ShieldCheck, Spar
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
+import EdiblesCookbookShowcase from '@/components/landing/EdiblesCookbookShowcase';
 import { trackEvent } from '@/lib/analytics';
 import '@/components/landing/premium.css';
 import '@/components/landing/edible-finder.css';
@@ -488,6 +489,8 @@ export default function EdibleDosageCalculator() {
             </p>
           </div>
         </section>
+
+        <EdiblesCookbookShowcase />
       </main>
 
       <LandingFooter />
