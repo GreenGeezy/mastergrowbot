@@ -257,7 +257,7 @@ test('plant identifier guide targets app-comparison intent with safer claims', a
   await expect(page.locator('article')).not.toContainText(/85|90|95|Gemini 3\.1|tested dozens|treatment protocols/i);
 
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(s => JSON.parse(s));
-  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-09-25');
+  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-21');
   for (const href of [
     '/grow-guides/best-ai-plant-diagnosis-apps-cannabis',
     '/grow-guides/best-ai-plant-cameras-cannabis-growers-2026',
