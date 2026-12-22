@@ -1,5 +1,6 @@
 import RealReports from '@/components/landing/RealReports';
 import InfuseKitHomeSections from './InfuseKitHomeSections';
+import VpdHomeSection from '@/components/vpd-app/VpdHomeSection';
 import BooksShowcaseBand from './BooksShowcaseBand';
 import { useEffect } from "react";
 import HeroSection from "./HeroSection";
@@ -37,6 +38,7 @@ export default function LandingPage() {
         <RealReports campaign="homepage" location="homepage" />
         <GrowerBenefits />
         <FeatureSection />
+        <VpdHomeSection />
         {webProLive && (
           <section className="premium-wrap my-12" aria-labelledby="home-web-pro-title">
             <div className="rounded-3xl border border-landing-green/25 bg-gradient-to-br from-landing-green/[0.08] via-[#070b08] to-[#050806] p-7 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">

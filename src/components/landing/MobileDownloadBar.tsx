@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { appStoreUrl, playStoreUrl } from "./ctaLinks";
+import { appStoreUrl, playStoreUrl, vpdAppStoreUrl } from "./ctaLinks";
 
 const INFUSEKIT_IOS_BASE = "https://apps.apple.com/us/app/infusekit-edibles-made-easy/id6826289362";
 
 interface MobileDownloadBarProps {
-  product?: "mastergrowbot" | "infusekit";
+  product?: "mastergrowbot" | "infusekit" | "vpd";
   campaign?: string;
   scrollThreshold?: number;
 }
@@ -96,6 +96,35 @@ export default function MobileDownloadBar({
             Try Free <ArrowRight size={16} aria-hidden="true" />
           </a>
         )}
+      </aside>
+    );
+  }
+
+  // VPD Calculator AI is iPhone only, so Android visitors fall through to the MasterGrowbot AI bar.
+  if (product === "vpd" && platform !== "android") {
+    return (
+      <aside
+        className={`lg:hidden fixed inset-x-2.5 bottom-2.5 z-[60] flex items-center gap-2.5 rounded-[18px] border border-[#ceef94]/40 bg-[#06201af5] px-3 py-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.65)] backdrop-blur-md transition-all duration-300 ${
+          show ? "translate-y-0 opacity-100 pointer-events-auto" : "translate-y-[140%] opacity-0 pointer-events-none"
+        }`}
+        aria-label="Download VPD Calculator AI"
+        aria-hidden={!show}
+      >
+        <img src="/images/vpd-app/vpd-icon.webp" alt="" width={42} height={42} className="shrink-0 rounded-[10px]" />
+        <div className="min-w-0 flex-1 leading-tight">
+          <strong className="block truncate text-sm font-bold text-[#f7f6ee]">VPD Calculator AI</strong>
+          <span className="block truncate text-xs text-[#b4c9bf]">Get the exact humidity fix</span>
+        </div>
+        <a
+          href={vpdAppStoreUrl(campaign, `sticky-${campaign}`)}
+          data-product-id="vpd-calculator-ai"
+          data-cta-location={`mobile-sticky-bar:${campaign}:vpd-ios`}
+          rel="noopener"
+          tabIndex={show ? 0 : -1}
+          className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-xl bg-[#ceef94] px-3.5 text-sm font-bold text-[#0b2520]"
+        >
+          3 days free
+        </a>
       </aside>
     );
   }

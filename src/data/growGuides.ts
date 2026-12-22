@@ -3833,12 +3833,12 @@ Start your free 7-day trial today and experience data-driven cultivation that ma
     metaTitle: "Best VPD Calculator for Cannabis 2027 | MasterGrowbot AI",
     metaDescription: "Compare the best VPD calculator apps and tools for cannabis growers. Free online calculators, mobile apps, and VPD charts for every grow stage.",
     publishedDate: "2026-04-13T00:00:00Z",
-    modifiedDate: "2026-12-14T00:00:00Z",
+    modifiedDate: "2026-12-22T00:00:00Z",
     intro: `Finding the right VPD calculator app can transform your cannabis grow by helping you maintain perfect environmental conditions for maximum yields. VPD (Vapor Pressure Deficit) measures the difference between moisture in the air and how much moisture the air can hold at a given temperature, directly affecting how your plants transpire and uptake nutrients.
 
 In practice, I've seen growers increase their yields by 15-20% simply by dialing in their VPD using the right calculator tool. The challenge isn't understanding VPD importance, it's finding a calculator that's accurate, easy to use, and designed specifically for cannabis cultivation stages.
 
-Every serious grower needs a reliable VPD calculator app or tool. Whether you prefer free online calculators, dedicated mobile apps, or traditional VPD charts, I'll break down the best options available in 2027. Ready to optimize your grow environment? Download [MasterGrowbot AI](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=best-vpd-calculator-apps-cannabis) for iOS or [Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app?utm_source=website&utm_medium=organic&utm_campaign=best-vpd-calculator-apps-cannabis) and get instant access to our integrated VPD calculator plus AI-powered grow guidance.`,
+Every serious grower needs a reliable VPD calculator app or tool. Whether you prefer free online calculators, dedicated mobile apps, or traditional VPD charts, I'll break down the best options available in 2027. Two of the tools below are made by us: the free web calculator and VPD Calculator AI for iPhone. We say so wherever they appear.`,
     sections: [
     {
       heading: "What Is VPD and Why Every Cannabis Grower Needs to Track It",
@@ -3863,6 +3863,14 @@ The calculator also provides specific adjustment recommendations. If your VPD is
 What sets this tool apart from competitors is its integration with [MasterGrowbot AI](/), allowing you to log your VPD readings alongside other grow metrics for comprehensive tracking and analysis.`,
     },
     {
+      heading: "Best VPD App for iPhone: VPD Calculator AI",
+      body: `[VPD Calculator AI](/vpd-app) is our dedicated iPhone app for growers who check their room every day. You type in air temperature and relative humidity, and it shows leaf VPD, the target zone for your growth stage, and the exact humidity or temperature that brings the room back in range.
+
+It goes further than a web calculator in four ways. It saves every reading, compares your tents side by side, recaps how often your room stayed in zone over the week, and works offline inside the grow room. A PPFD, DLI and lux tool is built in, and optional AI insights explain a reading in plain language. There is no account to create and there are no ads.
+
+Know the limits before you download. It runs on iPhone only, and it does not connect to hardware, so you enter readings from your own thermometer and hygrometer. The app is free to download but needs a subscription: $29.99 per year or $3.99 per week in the US, with a 3-day free trial for eligible new subscribers. If you only check VPD now and then, the free web calculator is all you need.`,
+    },
+    {
       heading: "VPD Calculator Apps Compared: Free vs Paid Options",
       body: `The market offers several VPD calculator apps, each with distinct advantages and limitations. MasterGrowbot's free web calculator leads the pack for cannabis-specific applications, but dedicated mobile apps offer unique features worth considering.
 
@@ -3880,7 +3888,8 @@ For growers seeking comprehensive tracking, the full [MasterGrowbot AI mobile ap
       heading: "VPD Calculator Tools Comparison: Features and Pricing",
       bodyHtml: `<div class="overflow-x-auto my-4"><table class="w-full border-collapse border border-white/20 rounded-lg"><thead><tr><th class="border border-white/20 px-3 py-2 text-left text-landing-green text-sm font-semibold">Tool</th><th class="border border-white/20 px-3 py-2 text-left text-landing-green text-sm font-semibold">Price</th><th class="border border-white/20 px-3 py-2 text-left text-landing-green text-sm font-semibold">Platform</th><th class="border border-white/20 px-3 py-2 text-left text-landing-green text-sm font-semibold">Cannabis-Specific</th><th class="border border-white/20 px-3 py-2 text-left text-landing-green text-sm font-semibold">Key Features</th></tr></thead><tbody>
         <tr><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">MasterGrowbot VPD Calculator</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Free</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Web/Mobile</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Yes</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Growth stage optimization, instant recommendations, color-coded results</td></tr>
-        <tr><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">MasterGrowbot AI App</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Free trial, then $9.99/month</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">iOS/Android</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Yes</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Integrated VPD tracking, AI guidance, grow logs, strain database</td></tr>
+        <tr><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">VPD Calculator AI (our app)</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Free download, subscription required: $29.99/year or $3.99/week, 3-day trial if eligible</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">iPhone</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Growth stage targets</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Leaf VPD, exact humidity or temperature fix, multiple tents, week in zone, PPFD and DLI, offline</td></tr>
+        <tr><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">MasterGrowbot AI App</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Free download, Pro from $59.99/year on Android and $99.99/year on iPhone</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">iOS/Android</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Yes</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Integrated VPD tracking, AI guidance, grow logs, strain database</td></tr>
         <tr><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Pulse VPD App</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">$4.99</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">iOS/Android</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">No</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Basic calculations, graphical displays, general horticulture focus</td></tr>
         <tr><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Dimlux Maxi Controller</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Free</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">iOS/Android</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">No</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Hardware integration, basic calculations, equipment marketing</td></tr>
         <tr><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Generic VPD Apps</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">$1.99-$9.99</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">iOS/Android</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">No</td><td class="border border-white/20 px-3 py-2 text-white/70 text-sm">Raw calculations only, no guidance or recommendations</td></tr>
@@ -3943,10 +3952,14 @@ For serious cannabis cultivation, VPD calculator apps provide superior value thr
 
 Unlike standalone VPD calculator apps, MasterGrowbot AI connects your environmental data with plant health observations, feeding schedules, and harvest predictions. The AI analyzes your VPD trends alongside other grow metrics to identify optimization opportunities and potential problems before they impact your yields.
 
-Download MasterGrowbot AI for [iOS](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=best-vpd-calculator-apps-cannabis) or [Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app?utm_source=website&utm_medium=organic&utm_campaign=best-vpd-calculator-apps-cannabis) and start your free trial today. Experience the difference between basic VPD calculations and comprehensive grow intelligence that adapts to your specific setup, strains, and growing goals.`,
+Download MasterGrowbot AI for [iOS](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=best-vpd-calculator-apps-cannabis) or [Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=best-vpd-calculator-apps-cannabis) and start your free trial today. Experience the difference between basic VPD calculations and comprehensive grow intelligence that adapts to your specific setup, strains, and growing goals.`,
     }
     ],
     faqs: [
+    {
+      question: "What is the best VPD calculator app for iPhone?",
+      answer: "VPD Calculator AI is our dedicated iPhone app. It shows leaf VPD, the target zone for your growth stage and the exact humidity to aim for, tracks several tents and works offline. It needs a subscription of $29.99 per year or $3.99 per week, with a 3-day free trial for eligible new subscribers.",
+    },
     {
       question: "What is the best free VPD calculator app for cannabis growers?",
       answer: "The MasterGrowbot VPD calculator at mastergrowbot.com/vpd-calculator is the best free option for cannabis growers. It provides cannabis-specific recommendations for each growth stage and works on any device without requiring downloads.",

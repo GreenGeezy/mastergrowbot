@@ -55,6 +55,8 @@
           }
         } else if (href && (href === '/edibles' || href.indexOf('/edibles') === 0)) {
           gtag('event', 'edibles_click', {'link_url': href, 'location': location});
+        } else if (href && href.indexOf('/vpd-app') === 0) {
+          gtag('event', 'vpd_app_click', {'link_url': href, 'location': location, 'product_id': 'vpd-calculator-ai'});
         } else if (href && (href === '/grow-tech' || href.indexOf('/grow-tech') !== -1 || location.indexOf('growtech') !== -1)) {
           gtag('event', 'growtech_click', {'link_url': href, 'location': location});
         }

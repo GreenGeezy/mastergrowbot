@@ -36,6 +36,7 @@ const LazyAbout = lazy(publicPageLoaders.About);
 const LazyBooks = lazy(publicPageLoaders.Books);
 const LazyWebPro = lazy(publicPageLoaders.WebPro);
 const LazyEdibles = lazy(publicPageLoaders.Edibles);
+const LazyVpdApp = lazy(publicPageLoaders.VpdApp);
 const LazyEdibleRecipeFinder = lazy(publicPageLoaders.EdibleRecipeFinder);
 const LazyEdibleDosageCalculator = lazy(publicPageLoaders.EdibleDosageCalculator);
 const YouTubeRouter = lazy(() => import("@/pages/YouTubeRouter"));
@@ -71,6 +72,7 @@ const App = ({ initialPage }: { initialPage?: InitialPage }) => {
   const Books = initialPage?.key === 'Books' ? initialPage.component : LazyBooks;
   const WebPro = initialPage?.key === 'WebPro' ? initialPage.component : LazyWebPro;
   const Edibles = initialPage?.key === 'Edibles' ? initialPage.component : LazyEdibles;
+  const VpdApp = initialPage?.key === 'VpdApp' ? initialPage.component : LazyVpdApp;
   const EdibleRecipeFinder = initialPage?.key === 'EdibleRecipeFinder' ? initialPage.component : LazyEdibleRecipeFinder;
   const EdibleDosageCalculator = initialPage?.key === 'EdibleDosageCalculator' ? initialPage.component : LazyEdibleDosageCalculator;
   const LensKit = initialPage?.key === 'LensKit' ? initialPage.component : LazyLensKit;
@@ -194,6 +196,7 @@ const App = ({ initialPage }: { initialPage?: InitialPage }) => {
           />
           <Route path="/about" element={<Suspense fallback={<LoadingSpinner />}><About /></Suspense>} />
           <Route path="/pro" element={<Suspense fallback={<LoadingSpinner />}><WebPro /></Suspense>} />
+          <Route path="/vpd-app" element={<Suspense fallback={<LoadingSpinner />}><VpdApp /></Suspense>} />
           <Route path="/edibles" element={<Suspense fallback={<LoadingSpinner />}><Edibles /></Suspense>} />
           <Route path="/edible-recipe-finder" element={<Suspense fallback={<LoadingSpinner />}><EdibleRecipeFinder /></Suspense>} />
           <Route path="/edible-dosage-calculator" element={<Suspense fallback={<LoadingSpinner />}><EdibleDosageCalculator /></Suspense>} />

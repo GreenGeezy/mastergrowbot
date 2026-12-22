@@ -8,7 +8,7 @@ import LandingFooter from '@/components/landing/LandingFooter';
 import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
 import { AppPlatformButtons } from '@/components/landing/cta';
 import { appStoreUrl, playStoreUrl } from '@/components/landing/ctaLinks';
-import WebProInvite from '@/components/web-pro/WebProInvite';
+import { VpdAppBand } from '@/components/vpd-app/VpdAppParts';
 
 // ─── Types and constants ──────────────────────────────────────────────────────
 
@@ -192,7 +192,7 @@ export default function GrowLightCalculator() {
         <script type="application/ld+json">{JSON.stringify(webAppSchema)}</script>
       </Helmet>
 
-      <LandingNav />
+      <LandingNav focus="vpd" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-white/40 font-sans mb-8 flex-wrap">
@@ -395,19 +395,14 @@ export default function GrowLightCalculator() {
           </div>
 
           {/* Result-aware app CTA */}
-          <div className="mt-7 rounded-2xl border border-landing-green/25 bg-black/40 p-5 sm:p-6 text-center">
-            <h2 className="text-lg sm:text-xl font-bold text-white font-sans">
-              {withinRange ? 'Light on target. Now see how the canopy is taking it.' : 'Light off target? Check your top leaves for stress.'}
-            </h2>
-            <p className="mx-auto mt-2 max-w-2xl text-sm sm:text-base text-white/65 font-sans leading-relaxed">
-              {withinRange
-                ? 'Snap a photo of your canopy in MasterGrowbot AI for a plant health report, and save your light settings in the grow journal so you can repeat a good run.'
-                : 'Snap a photo of your top leaves in MasterGrowbot AI to check for bleaching, stretch or curl, then log the light change in your grow journal.'}
-            </p>
-            <AppPlatformButtons campaign="grow-light-calculator" location="light-calculator-results" className="pt-4" />
-            <p className="mt-3 text-xs text-white/40 font-sans">Free download. Eligible new Pro subscribers can try 3 days free.</p>
-            <WebProInvite location="grow-light-calculator-results" />
-          </div>
+          <VpdAppBand
+            campaign="grow-light-calculator"
+            location="light-calculator-results"
+            title={withinRange ? 'Light on target. Is your humidity keeping up?' : 'Fix the light, then match your humidity to it.'}
+            body="More light means thirstier plants. VPD Calculator AI has this PPFD and DLI tool built in, plus the exact humidity to aim for in every tent."
+            screen="light"
+            screenAlt="Daily light screen in VPD Calculator AI showing a DLI of 15.1"
+          />
         </div>
 
         {/* ── DLI CHART ─────────────────────────────────────────────────── */}
@@ -579,7 +574,7 @@ export default function GrowLightCalculator() {
         </div>
       </div>
       <LandingFooter />
-      <MobileDownloadBar campaign="grow-light-calculator" />
+      <MobileDownloadBar product="vpd" campaign="grow-light-calculator" />
     </div>
   );
 }

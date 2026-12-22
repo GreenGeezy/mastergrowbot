@@ -9,6 +9,7 @@ import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
 import RealReports from '@/components/landing/RealReports';
 import { AppPlatformButtons } from '@/components/landing/cta';
 import WebProInvite from '@/components/web-pro/WebProInvite';
+import { VpdAppCompact } from '@/components/vpd-app/VpdAppParts';
 import { appStoreUrl, playStoreUrl } from '@/components/landing/ctaLinks';
 
 // This tool runs entirely in the visitor's browser. It makes no network or AI calls,
@@ -421,6 +422,8 @@ export default function SymptomChecker() {
             </table>
           </div>
         </section>
+
+        <VpdAppCompact location="symptom-checker" title="Curling or crispy edges? Rule out your humidity." body="VPD Calculator AI shows if your room is too dry and the exact humidity to aim for." />
 
         <div className="space-y-14 mb-16">
           <section>

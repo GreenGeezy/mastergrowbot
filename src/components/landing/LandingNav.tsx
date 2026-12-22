@@ -1,18 +1,66 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { webProLive } from '@/lib/webPro';
 import InfuseKitButton from './InfuseKitButton';
 import { AmazonSmileMark } from './AmazonTrustCta';
+import { VpdAppButton } from '@/components/vpd-app/VpdAppParts';
 
 type NavLink = { label: string; to: string; badge?: string; amazonAccent?: boolean };
 
-// "Edibles" and the InfuseKit header button promote the InfuseKit app.
+// "Edibles" and the InfuseKit header button promote InfuseKit; "VPD App" promotes VPD Calculator AI.
+// Web Pro lives in the Get the App menu, the mobile menu and the footer.
 // The GrowTech store stays reachable through the mobile menu and the footer.
 const navLinksBefore: NavLink[] = [
-  { label: 'Edibles', to: '/edibles', badge: 'New' },
+  { label: 'VPD App', to: '/vpd-app', badge: 'New' },
+  { label: 'Edibles', to: '/edibles' },
   { label: 'App', to: '/' },
 ];
+
+const apps = [
+  { name: 'MasterGrowbot AI', text: 'Photo diagnosis and grow journal', to: '/#download', image: '/images/app-icon.png', cta: 'stores' },
+  { name: 'VPD Calculator AI', text: 'Leaf VPD and the exact humidity fix', to: '/vpd-app', image: '/images/vpd-app/vpd-icon.webp', cta: 'vpd-app', isNew: true },
+  { name: 'InfuseKit', text: 'Edibles recipes and batch estimates', to: '/edibles', image: '/images/infusekit/infusekit-icon.webp', cta: 'infusekit-menu' },
+];
+
+/**
+ * Lets visitors pick the right app instead of sending everyone to one of the three.
+ * It is a link until the page is interactive, so an early click still lands on a download section.
+ */
+function GetAppMenu({ fallbackHref }: { fallbackHref: string }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      root.current?.querySelector<HTMLElement>('[role=button]')?.focus();
+    };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onPointer); document.removeEventListener('keydown', onKey); };
+  }, [open]);
+  return (
+    <div ref={root} className="relative" onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
+      <a href={fallbackHref} role="button" aria-expanded={open} aria-controls="get-app-menu" onClick={(e) => { e.preventDefault(); setOpen(!open); }} onKeyDown={(e) => { if (e.key === ' ') { e.preventDefault(); setOpen(!open); } }} className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-landing-green px-5 py-2.5 text-sm font-black text-black shadow-[0_0_28px_rgba(29,185,84,0.24)] transition hover:-translate-y-0.5 hover:bg-landing-green-glow">
+        Get the App <ChevronDown className={`h-4 w-4 transition ${open ? 'rotate-180' : ''}`} />
+      </a>
+      {open && (
+        <div id="get-app-menu" className="vpa-menu">
+          {apps.map((app) => (
+            <a key={app.name} href={app.to} data-cta-location={`navigation:${app.cta}`} onClick={() => setOpen(false)}>
+              <img src={app.image} alt="" width={52} height={52} />
+              <span><b>{app.name}{app.isNew && <span className="vpa-new">New</span>}</b><small>{app.text}</small></span>
+            </a>
+          ))}
+          {webProLive && <Link to="/pro" className="is-text" data-cta-location="navigation:web-pro" onClick={() => setOpen(false)}>At a computer? Get photo reports with Web Pro</Link>}
+        </div>
+      )}
+    </div>
+  );
+}
 
 // One "Free Tools" menu item holds every tool, so new tools never add a top-level item.
 // Each tool keeps its own descriptive link text on every page.
@@ -29,14 +77,15 @@ const navLinksAfter: NavLink[] = [
   { label: 'Books', to: '/books', amazonAccent: true },
 ];
 
-const desktopLinkClass = 'group inline-flex items-center gap-1.5 text-sm font-medium text-white/62 transition hover:text-white';
+const desktopLinkClass = 'group inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-white/62 transition hover:text-white';
 const mobileLinkClass = 'flex items-center justify-between border-b border-white/[0.08] py-5 text-2xl font-semibold tracking-tight text-white';
 
-export default function LandingNav({ growTechMode = false, onMenuOpenChange }: { growTechMode?: boolean; onMenuOpenChange?: (open: boolean) => void }) {
+/** focus="vpd" puts VPD Calculator AI in the header buttons. Use it on VPD, humidity and light pages. */
+export default function LandingNav({ growTechMode = false, focus, onMenuOpenChange }: { growTechMode?: boolean; focus?: 'vpd'; onMenuOpenChange?: (open: boolean) => void }) {
+  const vpd = focus === 'vpd';
   const [menuOpen, setMenuOpen] = useState(false);
   const changeMenu = (open: boolean) => { setMenuOpen(open); onMenuOpenChange?.(open); };
-  const navAppStoreUrl = '/#download';
-  const mobileNavAppStoreUrl = '/#download';
+  const mobileNavAppStoreUrl = vpd ? '/vpd-app#get-app' : '/#download';
 
   return (
     <nav className="sticky top-0 z-50 border-b border-white/[0.07] bg-black/72 px-4 backdrop-blur-2xl sm:px-6">
@@ -48,12 +97,12 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
 
         <div className="hidden items-center gap-5 lg:flex">
           {navLinksBefore.map((link) => link.badge ? (
-            <Link key={link.to} to={link.to} data-cta-location="navigation:edibles" className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#c8f31d] transition hover:text-white">
+            <Link key={link.to} to={link.to} data-cta-location="navigation:vpd-app-link" className="group inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-[#ceef94] transition hover:text-white">
               {link.label}
-              <span className="rounded-full bg-[#c8f31d] px-1.5 py-0.5 text-[10px] font-black uppercase leading-none tracking-wide text-[#22082a]">{link.badge}</span>
+              <span className="rounded-full bg-[#ceef94] px-1.5 py-1 text-[11px] font-bold leading-none text-[#0b2520]">{link.badge}</span>
             </Link>
           ) : (
-            <Link key={link.to} to={link.to} className={desktopLinkClass}>{link.label}</Link>
+            <Link key={link.to} to={link.to} data-cta-location={link.to === '/edibles' ? 'navigation:edibles' : undefined} className={`${desktopLinkClass}${link.to === '/' ? ' lg:hidden xl:inline-flex' : ''}`}>{link.label}</Link>
           ))}
 
           <div className="group/tools relative">
@@ -87,11 +136,6 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
               <Link key={link.to} to={link.to} className={desktopLinkClass}>{link.label}</Link>
             )
           )}
-          {webProLive && (
-            <Link to="/pro" data-cta-location="navigation:web-pro" className="group inline-flex items-center gap-1.5 text-sm font-semibold text-landing-green transition hover:text-landing-green-glow">
-              Web Pro
-            </Link>
-          )}
         </div>
 
         <div className="hidden items-center gap-3 sm:flex">
@@ -101,16 +145,14 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
             </a>
           ) : (
             <>
-              <InfuseKitButton ctaLocation="navigation:infusekit" />
-              <a href={navAppStoreUrl} data-cta-location="navigation:stores" className="group inline-flex items-center gap-2 rounded-full bg-landing-green px-5 py-2.5 text-sm font-black text-black shadow-[0_0_28px_rgba(29,185,84,0.24)] transition hover:-translate-y-0.5 hover:bg-landing-green-glow">
-                Get the App <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-              </a>
+              {vpd ? <VpdAppButton ctaLocation="navigation:vpd-app-button" className="lg:!hidden xl:!inline-flex" /> : <InfuseKitButton ctaLocation="navigation:infusekit" />}
+              <GetAppMenu fallbackHref={mobileNavAppStoreUrl} />
             </>
           )}
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          {!growTechMode && <InfuseKitButton ctaLocation="mobile-header:infusekit" className="sm:hidden" />}
+          {!growTechMode && (vpd ? <VpdAppButton ctaLocation="mobile-header:vpd-app" className="sm:!hidden" /> : <InfuseKitButton ctaLocation="mobile-header:infusekit" className="sm:hidden" />)}
           <button type="button" onClick={() => changeMenu(true)} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/12 text-white" aria-label="Open navigation menu" aria-expanded={menuOpen}>
             <Menu className="h-5 w-5" />
           </button>
@@ -125,10 +167,10 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
           </div>
           <div className="mt-10 flex flex-col">
             {navLinksBefore.map((link) => (
-              <Link key={link.to} to={link.to} onClick={() => changeMenu(false)} data-cta-location={link.badge ? 'mobile-navigation:edibles' : undefined} className={mobileLinkClass}>
+              <Link key={link.to} to={link.to} onClick={() => changeMenu(false)} data-cta-location={link.badge ? 'mobile-navigation:vpd-app' : link.to === '/edibles' ? 'mobile-navigation:edibles' : undefined} className={mobileLinkClass}>
                 <span className="inline-flex items-center gap-2.5">
-                  <span className={link.badge ? 'text-[#c8f31d]' : undefined}>{link.label}</span>
-                  {link.badge && <span className="rounded-full bg-[#c8f31d] px-2 py-1 text-[11px] font-black uppercase leading-none tracking-wide text-[#22082a]">{link.badge}</span>}
+                  <span className={link.badge ? 'text-[#ceef94]' : undefined}>{link.label}</span>
+                  {link.badge && <span className="rounded-full bg-[#ceef94] px-2 py-1 text-xs font-bold leading-none text-[#0b2520]">{link.badge}</span>}
                 </span>
                 <ArrowRight className="h-5 w-5 text-landing-green" />
               </Link>
@@ -175,7 +217,7 @@ export default function LandingNav({ growTechMode = false, onMenuOpenChange }: {
           {growTechMode ? (
             <Link to="/grow-tech#grow-light" onClick={() => changeMenu(false)} className="mt-10 flex w-full items-center justify-center gap-2 rounded-full bg-landing-green px-6 py-4 text-base font-black text-black">Explore the light <ArrowRight className="h-4 w-4" /></Link>
           ) : (
-            <a href={mobileNavAppStoreUrl} onClick={() => changeMenu(false)} data-cta-location="mobile-navigation:stores" className="mt-10 flex w-full items-center justify-center gap-2 rounded-full bg-landing-green px-6 py-4 text-base font-black text-black">Choose your app store <ArrowRight className="h-4 w-4" /></a>
+            <a href={mobileNavAppStoreUrl} onClick={() => changeMenu(false)} data-cta-location="mobile-navigation:stores" className="mt-10 flex w-full items-center justify-center gap-2 rounded-full bg-landing-green px-6 py-4 text-base font-black text-black">{vpd ? 'Get VPD Calculator AI' : 'Choose your app store'} <ArrowRight className="h-4 w-4" /></a>
           )}
         </div>
       ) : null}

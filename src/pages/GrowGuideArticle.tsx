@@ -23,6 +23,36 @@ import { trackEvent } from '@/lib/analytics';
 import IPMPlaybookSection from '@/components/landing/IPMPlaybookSection';
 import GrowWeekInvite from '@/components/landing/GrowWeekInvite';
 import WebProInvite from '@/components/web-pro/WebProInvite';
+import { VpdAppBand, VpdAppCompact, VpdAppSidebar } from '@/components/vpd-app/VpdAppParts';
+
+/** Readers of these guides came for VPD or humidity numbers, so VPD Calculator AI leads and MasterGrowbot AI is second. */
+const vpdGuides: Record<string, { title: string; body: string; screen: string; screenAlt: string }> = {
+  'cannabis-vpd-guide': { title: 'Skip the math. Get your exact humidity target.', body: 'Type in temperature and humidity. VPD Calculator AI shows leaf VPD, your target zone, and the change that gets you there.', screen: 'dial', screenAlt: 'VPD Calculator AI showing leaf VPD of 1.24 kPa in the flower zone' },
+  'best-vpd-calculator-apps-cannabis': { title: 'Our pick for iPhone: VPD Calculator AI', body: 'We make this one, so try it against the others. It gives you the exact humidity to aim for, tracks each tent, and works offline.', screen: 'dial', screenAlt: 'VPD Calculator AI showing leaf VPD of 1.24 kPa in the flower zone' },
+  'cannabis-vpd-chart-by-growth-stage': { title: 'This chart, on your iPhone, set to your stage', body: 'VPD Calculator AI shades the whole VPD map for the stage you are in. Tap any temperature and humidity to see where it lands.', screen: 'map', screenAlt: 'VPD chart in VPD Calculator AI shaded by temperature and humidity' },
+  'cannabis-vpd-with-co2': { title: 'Running warmer with CO2? Find the humidity to match.', body: 'Enter your new room temperature. VPD Calculator AI gives you the humidity that keeps leaf VPD in your target zone.', screen: 'fix', screenAlt: 'VPD Calculator AI showing the humidity change that brings a room back in zone' },
+  'vpd-for-clones-and-seedlings': { title: 'Keep young plants in their gentler zone', body: 'VPD Calculator AI has a seedling target of 0.4 to 0.8 kPa built in, so you know how humid the dome or tent should be.', screen: 'rooms', screenAlt: 'Several tents compared side by side in VPD Calculator AI' },
+  'cannabis-humidity-guide': { title: 'What should your humidity be right now?', body: 'The right number depends on your temperature. VPD Calculator AI gives you the exact humidity for your room and growth stage.', screen: 'fix', screenAlt: 'VPD Calculator AI showing the humidity change that brings a room back in zone' },
+  'flowering-humidity-chart-cannabis': { title: 'Get the flower humidity for your exact room', body: 'Charts give you a range. VPD Calculator AI turns your temperature into one humidity number to aim for tonight.', screen: 'fix', screenAlt: 'VPD Calculator AI showing the humidity change that brings a room back in zone' },
+  'cannabis-environment-monitor-vs-vpd-calculator': { title: 'Already have a thermometer? Start here.', body: 'Type in the readings you already have. VPD Calculator AI tells you what they mean and what to change, with no extra hardware.', screen: 'dial', screenAlt: 'VPD Calculator AI showing leaf VPD of 1.24 kPa in the flower zone' },
+};
+
+/** Guides where climate or light is part of the answer. MasterGrowbot AI keeps the main buttons. */
+const vpdMentions: Record<string, { title: string; body: string }> = {
+  'cannabis-grow-room-monitor-guide': { title: 'Turn monitor readings into one clear fix', body: 'Type in temperature and humidity to get the exact humidity to aim for.' },
+  'best-cannabis-grow-room-sensors-mold-heat-stress': { title: 'Know what those readings mean for your plants', body: 'Type them in to see leaf VPD and the change to make.' },
+  'cannabis-co2-monitor-guide': { title: 'Raising CO2 and heat? Match your humidity.', body: 'VPD Calculator AI finds the humidity for your new temperature.' },
+  'cannabis-air-quality-monitor-guide': { title: 'Check your humidity against your temperature', body: 'See leaf VPD and the exact humidity to aim for.' },
+  'cannabis-led-grow-lights': { title: 'LEDs run leaves cooler. Your VPD changes too.', body: 'Set your leaf temperature offset, then check PPFD, DLI and VPD in one app.' },
+  'cannabis-light-schedules': { title: 'Changing light hours? Check DLI and humidity.', body: 'PPFD, DLI and VPD in one iPhone app, with a lights-off view.' },
+  'cannabis-botrytis-bud-rot': { title: 'Bud rot starts with damp air. Find your safe number.', body: 'Get the exact humidity to aim for at your temperature, day and night.' },
+  'powdery-mildew-cannabis-treatment': { title: 'Is your air too damp right now?', body: 'Get the exact humidity to aim for at your temperature.' },
+  'cannabis-yield-optimization': { title: 'Is your room in range all week?', body: 'Log each check and see how often you stay in your VPD zone.' },
+  'cannabis-flowering-stage-week-by-week': { title: 'Drop humidity at the right pace', body: 'Get the exact humidity for flower at your temperature.' },
+  'grow-tech-small-cannabis-grow-tents-tools-under-250': { title: 'Small tents swing fast. Check in seconds.', body: 'Get the exact humidity to aim for, even offline.' },
+  'best-grow-room-tools-cannabis-beginners-2026': { title: 'New to VPD? Start with one number.', body: 'Type in two readings and see exactly what to change.' },
+  'cannabis-grow-room-automation-beginners-sensors-before-controllers': { title: 'Know your target before you automate', body: 'Find the humidity setpoint for your temperature and stage.' },
+};
 
 function slugify(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -40,6 +70,8 @@ export default function GrowGuideArticle() {
     return <Navigate to="/grow-guides" replace />;
   }
 
+  const vpdGuide = vpdGuides[guide.slug];
+  const vpdMention = vpdMentions[guide.slug];
   const appStoreUrl = buildAppStoreUrl(guide.slug);
   const playStoreUrl = buildPlayStoreUrl(guide.slug);
   const canonicalUrl = `https://www.mastergrowbot.com/grow-guides/${guide.slug}`;
@@ -168,12 +200,13 @@ export default function GrowGuideArticle() {
         modifiedDate={guide.modifiedDate}
       />
       <Helmet>
+        {vpdGuide && <meta name="apple-itunes-app" content="app-id=6847759501" />}
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
         {faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
       </Helmet>
 
-      <LandingNav />
+      <LandingNav focus={vpdGuide ? 'vpd' : undefined} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Breadcrumb */}
@@ -259,7 +292,9 @@ export default function GrowGuideArticle() {
 
             {/* Inline CTA (within first 300 words) */}
             {isLightingIntent && <aside className="my-6 rounded-xl border border-emerald-300/30 p-5" aria-label="AG1000 package"><img src="/images/grow-tech/ag1000-details-v2/dimming.webp" alt="AG1000 panel and manual dimmer, product graphic" width={240} height={240} loading="lazy" className="mb-4 w-48 rounded-lg"/><p className="font-semibold">ALPHAGROW AG1000 · 100W · 20–100% dimming</p><p className="mt-2">$199 USD once · US shipping included</p><p className="mt-2 text-sm">US plug. Estimated delivery about two weeks from payment. Tent and ventilation sold separately.</p><Link className="mt-4 inline-flex min-h-12 items-center rounded-full bg-emerald-300 px-6 py-3 font-bold text-emerald-950" to={`/grow-tech/checkout/grow-light?utm_source=grow-guide&utm_medium=internal&utm_campaign=november-ag1000&utm_content=${guide.slug}`}>Get the AG1000 for $199 →</Link><Link className="ml-4 inline-block py-3 text-emerald-200 underline" to="/grow-tech#grow-light">View equipment photos</Link></aside>}
-            {guide.slug === 'best-ai-cannabis-growing-apps-2026' ? <GuideAppPreview /> : isLensIntent ? (
+            {guide.slug === 'best-ai-cannabis-growing-apps-2026' ? <GuideAppPreview /> : vpdGuide ? (
+              <div className="mb-10"><VpdAppBand campaign={guide.slug} location="article-inline" {...vpdGuide} /></div>
+            ) : isLensIntent ? (
               <LensOfferLink location={`${guide.slug}:intro`} />
             ) : isEdiblesIntent ? (
               <div className="mb-10 rounded-2xl border border-[#c8f31d]/30 bg-[#c8f31d]/10 p-6 flex flex-col gap-4">
@@ -315,6 +350,7 @@ export default function GrowGuideArticle() {
                   {section.heading}
                 </h2>
                 <GuideContent>{section.bodyHtml ?? section.body ?? ''}</GuideContent>
+                {vpdMention && i === Math.min(1, guide.sections.length - 1) && <div className="mt-8"><VpdAppCompact location="article-mid" {...vpdMention} /></div>}
                 {isLensIntent && /compar|options/i.test(section.heading) && <LensOfferLink location={`${guide.slug}:comparison`} />}
               </motion.section>
             ))}
@@ -340,11 +376,25 @@ export default function GrowGuideArticle() {
             )}
 
             {/* Closing CTA */}
+            {vpdGuide && (
+              <div className="mb-8">
+                <VpdAppBand
+                  campaign={guide.slug}
+                  location="article-closing"
+                  title="Your next reading takes ten seconds."
+                  body="Check the tent, get the fix, and watch your week in zone climb."
+                  screen="week"
+                  screenAlt="Weekly time in zone recap in VPD Calculator AI"
+                />
+              </div>
+            )}
             <div className="mb-12 rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-transparent p-8 text-center space-y-4">
 
               <h2 className="text-2xl sm:text-3xl font-bold text-landing-green font-sans">
                 {isEdiblesIntent
                   ? 'Download InfuseKit: 7-Day Free Trial on Yearly Pro'
+                  : vpdGuide
+                    ? 'Leaves still look wrong? Scan them.'
                   : guide.slug === 'best-ai-cannabis-growing-apps-2026'
                     ? 'Choose your MasterGrowbot AI plan'
                     : 'Download MasterGrowbot AI: Free 3-Day Trial'}
@@ -352,6 +402,8 @@ export default function GrowGuideArticle() {
               <p className="text-white/75 font-sans text-sm sm:text-base max-w-lg mx-auto">
                 {isEdiblesIntent
                   ? 'Track homemade cannabutter and infused oil strength, scan your pantry for custom recipes, and cook with confidence on iPhone.'
+                  : vpdGuide
+                    ? 'MasterGrowbot AI for iPhone and Android checks plant photos for stress, pests and deficiencies, and keeps your grow journal in one place.'
                   : 'Explore MasterGrowbot AI for plant photos, journal notes, and daily tasks. Check your app store for current trial eligibility and subscription terms.'}
               </p>
               {isIpmIntent && (
@@ -384,7 +436,7 @@ export default function GrowGuideArticle() {
                 </div>
               ) : (
                 <>
-                  <AppPlatformButtons campaign={guide.slug} location="article-closing" className="pt-2" />
+                  <AppPlatformButtons campaign={guide.slug} location={vpdGuide ? 'article-closing-mgb' : 'article-closing'} className="pt-2" />
                   <WebProInvite location={`article-closing:${guide.slug}`} />
                 </>
               )}
@@ -414,6 +466,7 @@ export default function GrowGuideArticle() {
           {/* Sticky Sidebar — desktop only */}
           <aside className="hidden lg:block">
             <div className="sticky top-8 space-y-5">
+              {vpdGuide && <VpdAppSidebar campaign={guide.slug} />}
               {isIpmIntent && (
                 <div className="rounded-2xl border border-landing-green/20 bg-landing-green/5 p-5 space-y-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-landing-green font-sans">
@@ -463,7 +516,7 @@ export default function GrowGuideArticle() {
                     Free Dosage Calculator
                   </Link>
                 </div>
-              ) : (
+              ) : vpdGuide ? null : (
                 <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5 space-y-4">
                   <p className="text-xs font-semibold uppercase tracking-wider text-white/70 font-sans">
                     AI Plant Diagnosis
@@ -574,7 +627,7 @@ export default function GrowGuideArticle() {
       <GrowWeekInvite source="grow_guides" content={guide.slug} />
       <LandingFooter />
       <MobileDownloadBar
-        product={isEdiblesIntent ? 'infusekit' : 'mastergrowbot'}
+        product={vpdGuide ? 'vpd' : isEdiblesIntent ? 'infusekit' : 'mastergrowbot'}
         campaign={guide.slug}
       />
     </div>

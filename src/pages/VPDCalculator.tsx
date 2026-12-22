@@ -6,9 +6,9 @@ import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
 import { AmazonBookButton } from '@/components/landing/AmazonBookButton';
-import { AppPlatformButtons } from '@/components/landing/cta';
-import { appStoreUrl, playStoreUrl } from '@/components/landing/ctaLinks';
-import WebProInvite from '@/components/web-pro/WebProInvite';
+import { VPD_APP_PATH, playStoreUrl, vpdAppStoreUrl } from '@/components/landing/ctaLinks';
+import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
+import { VpdAppBand, VpdStoreButton, VpdQr, MasterGrowbotAlternative, VPD_TRIAL_TERMS } from '@/components/vpd-app/VpdAppParts';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -37,7 +37,7 @@ const CHART_TEMPS_F = [68, 70, 72, 74, 76, 78, 80, 82, 84, 86];
 const CHART_RH = [80, 75, 70, 65, 60, 55, 50, 45, 40];
 const nearest = (list: number[], value: number) => list.reduce((a, b) => (Math.abs(b - value) < Math.abs(a - value) ? b : a));
 
-const APP_STORE_URL = appStoreUrl('vpd-calculator');
+const VPD_APP_STORE_URL = vpdAppStoreUrl('vpd-calculator', 'vpd-calculator-text');
 const PLAY_STORE_URL = playStoreUrl('vpd-calculator');
 
 // ─── VPD Math ─────────────────────────────────────────────────────────────────
@@ -105,8 +105,12 @@ const faqItems = [
     text: 'Different calculators use either air VPD or leaf VPD. Air VPD uses only air temperature and humidity. Leaf VPD accounts for the fact that leaf surface temperature differs from air temperature, which changes the vapor pressure calculation. Leaf VPD is more accurate because transpiration happens at the leaf surface, not in the open air. This calculator shows both values.',
   },
   {
+    name: 'Is there a VPD calculator app for iPhone?',
+    text: 'Yes. VPD Calculator AI is our iPhone app for growers who check their room often. It saves every reading, compares tents side by side, shows your week in zone and gives the exact humidity to aim for. It is free to download and needs a subscription: $29.99 per year or $3.99 per week, with a 3-day free trial for eligible new subscribers.',
+  },
+  {
     name: 'Can MasterGrowbot AI help with VPD?',
-    text: 'Yes. MasterGrowbot AI includes VPD tracking in the grow journal and uses AI photo analysis to detect stress symptoms caused by VPD problems before they become serious. Download MasterGrowbot AI free. Eligible new Pro subscribers can try 3 days free, and Premium has no introductory trial.',
+    text: 'Yes. MasterGrowbot AI for iPhone and Android includes VPD tracking in the grow journal and AI photo analysis of visible stress symptoms. Download MasterGrowbot AI free. Eligible new Pro subscribers can try 3 days free, and Premium has no introductory trial.',
   },
 ];
 
@@ -248,12 +252,13 @@ export default function VPDCalculator() {
         canonicalUrl="https://www.mastergrowbot.com/vpd-calculator"
       />
       <Helmet>
+        <meta name="apple-itunes-app" content="app-id=6847759501" />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(webAppSchema)}</script>
       </Helmet>
 
-      <LandingNav />
+      <LandingNav focus="vpd" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
 
@@ -275,16 +280,10 @@ export default function VPDCalculator() {
           <p className="text-base sm:text-lg text-white/60 font-sans max-w-2xl leading-relaxed">
             Use this free VPD calculator to convert temperature, humidity, lighting type, and growth stage into air VPD, leaf VPD, target range, and a clear status.
           </p>
-          <p className="text-sm text-white/40 font-sans">
-            Track VPD over time in your grow journal with{' '}
-            <a href={APP_STORE_URL} data-cta-location="vpd-hero-text:ios" className="text-landing-green hover:underline">
-              MasterGrowbot AI for iOS
-            </a>{' '}
-            or{' '}
-            <a href={PLAY_STORE_URL} data-cta-location="vpd-hero-text:android" className="text-landing-green hover:underline">
-              Android
-            </a>{' '}
-            - eligible new Pro subscribers can try 3 days free. Premium has no introductory trial.
+          <p className="text-sm text-white/65 font-sans">
+            Checking every day?{' '}
+            <Link to={VPD_APP_PATH} data-cta-location="vpd-hero-text:vpd-app-page" className="font-semibold text-landing-green underline underline-offset-4">Get VPD Calculator AI for iPhone</Link>{' '}
+            to save every reading and track each tent. Try it 3 days free if eligible.
           </p>
         </header>
 
@@ -566,21 +565,15 @@ export default function VPDCalculator() {
             </div>
           </div>
           {/* Result-aware app CTA */}
-          <div className="mt-7 rounded-2xl border border-landing-green/25 bg-black/40 p-5 sm:p-6 text-center">
-            <h2 className="text-lg sm:text-xl font-bold text-white font-sans">
-              {withinRange
-                ? 'Your VPD is on target. Keep it there all cycle.'
-                : 'VPD off target? Check how your plant is responding.'}
-            </h2>
-            <p className="mx-auto mt-2 max-w-2xl text-sm sm:text-base text-white/65 font-sans leading-relaxed">
-              {withinRange
-                ? 'Log this reading next to your plant photos in MasterGrowbot AI, so you can repeat the room that gave you your best run.'
-                : 'Snap a leaf photo in MasterGrowbot AI to see whether the stress is already showing, then log the fix in your grow journal.'}
-            </p>
-            <AppPlatformButtons campaign="vpd-calculator" location="vpd-calculator-results" className="pt-4" />
-            <p className="mt-3 text-xs text-white/40 font-sans">Free download. Eligible new Pro subscribers can try 3 days free.</p>
-            <WebProInvite location="vpd-calculator-results" />
-          </div>
+          <VpdAppBand
+            campaign="vpd-calculator"
+            location="vpd-calculator-results"
+            title={withinRange ? `${leafVPD.toFixed(2)} kPa is on target. Will it be tonight?` : `${leafVPD.toFixed(2)} kPa is off target. Make sure your fix holds.`}
+            body={withinRange
+              ? 'Rooms drift when lights go off or the weather turns. VPD Calculator AI logs each check and shows how often your room stays in zone.'
+              : 'VPD Calculator AI logs each check, gives you the exact humidity to aim for, and shows whether your room stays in zone all week.'}
+            points={['Every tent and room side by side', 'Works offline, right in the grow room']}
+          />
         </div>
 
         {/* ── VPD CHART (heatmap) ───────────────────────────────────────── */}
@@ -678,6 +671,15 @@ export default function VPDCalculator() {
             </table>
           </div>
         </section>
+
+        <VpdAppBand
+          campaign="vpd-calculator"
+          location="vpd-chart"
+          title="Take this VPD chart into the tent."
+          body="The app shades the whole map for your growth stage. Tap any temperature and humidity to see what it would do, even without a signal."
+          screen="map"
+          screenAlt="VPD chart in VPD Calculator AI shaded by temperature and humidity"
+        />
 
         {/* ── EDUCATIONAL CONTENT ───────────────────────────────────────── */}
         <div className="space-y-14 mb-16">
@@ -809,10 +811,10 @@ export default function VPDCalculator() {
                 <strong className="text-white">Step 4: Check in the morning and adjust.</strong> VPD shifts throughout the day as your lights warm the space and your plants transpire water into the air. A reading when lights first come on and one when the room reaches peak temperature gives you a useful daily range. Adjust your humidifier, dehumidifier, or intake fan speed based on what you see.
               </p>
               <p>
-                <strong className="text-white">Step 5: Track VPD trends over time.</strong> A single VPD reading is useful. A log of readings across a full grow cycle is how you understand your environment well enough to repeat your best results in the next run. MasterGrowbot AI tracks VPD alongside your full grow journal, nutrient logs, and AI photo diagnosis. Download it free on{' '}
-                <a href={APP_STORE_URL} data-cta-location="vpd-body-text:ios" className="text-landing-green hover:underline">iOS</a>{' '}
-                or{' '}
-                <a href={PLAY_STORE_URL} data-cta-location="vpd-body-text:android" className="text-landing-green hover:underline">Android</a>. Eligible new Pro subscribers can try 3 days free.
+                <strong className="text-white">Step 5: Track VPD trends over time.</strong> A single VPD reading is useful. A log of readings across a full grow cycle is how you understand your environment well enough to repeat your best results in the next run. VPD Calculator AI for{' '}
+                <a href={VPD_APP_STORE_URL} data-product-id="vpd-calculator-ai" data-cta-location="vpd-body-text:vpd-ios" className="text-landing-green hover:underline">iPhone</a>{' '}
+                saves each check and shows your week in zone. On{' '}
+                <a href={PLAY_STORE_URL} data-cta-location="vpd-body-text:android" className="text-landing-green hover:underline">Android</a>, MasterGrowbot AI tracks VPD with your grow journal, nutrient logs and AI photo diagnosis.
               </p>
               <p>
                 For more on growing fundamentals, visit the{' '}
@@ -844,12 +846,17 @@ export default function VPDCalculator() {
         {/* ── CLOSING CTA ───────────────────────────────────────────────── */}
         <div className="mb-12 rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-transparent p-8 text-center space-y-4">
           <h2 className="text-2xl sm:text-3xl font-bold text-landing-green font-sans">
-            Stop Guessing. Start Optimizing.
+            Dial it in once. Keep it there.
           </h2>
-          <p className="text-white/60 font-sans text-sm sm:text-base max-w-lg mx-auto">
-            Download MasterGrowbot AI for VPD tracking, AI plant diagnosis, and a complete digital grow journal. Eligible new Pro subscribers can try 3 days free.
+          <p className="text-white/70 font-sans text-sm sm:text-base max-w-lg mx-auto">
+            Get the exact humidity fix, every tent in one view, and your week in zone with VPD Calculator AI for iPhone.
           </p>
-          <AppPlatformButtons campaign="vpd-calculator" location="vpd-closing" className="pt-2" />
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-5 pt-2 text-left">
+            <VpdStoreButton campaign="vpd-calculator" location="vpd-closing" />
+            <div className="hidden lg:block"><VpdQr size={120} /></div>
+          </div>
+          <p className="mx-auto max-w-lg text-sm text-white/60">{VPD_TRIAL_TERMS}</p>
+          <MasterGrowbotAlternative campaign="vpd-calculator" location="vpd-closing" />
           <div className="mx-auto mt-5 max-w-xl rounded-2xl border border-landing-green/20 bg-black/40 p-5">
             <p className="text-sm text-white/60 font-sans">
               Prevent the pest and disease problems VPD mistakes can make worse.
@@ -872,6 +879,7 @@ export default function VPDCalculator() {
       </div>
 
       <LandingFooter />
+      <MobileDownloadBar product="vpd" campaign="vpd-calculator" />
     </div>
   );
 }

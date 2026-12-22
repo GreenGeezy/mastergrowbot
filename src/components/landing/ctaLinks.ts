@@ -27,3 +27,12 @@ export function playStoreUrl(campaign: string) {
 export function amazonReviewUrl(asin: string) {
   return `https://www.amazon.com/review/create-review?asin=${asin}`;
 }
+
+export const VPD_APP_PATH = '/vpd-app';
+export const VPD_APP_STORE_BASE_URL = 'https://apps.apple.com/us/app/vpd-calculator-ai/id6847759501';
+
+/** App Store link for VPD Calculator AI. `ct` feeds App Store Connect campaigns, which cap the token at 40 characters. */
+export function vpdAppStoreUrl(campaign: string, content = campaign) {
+  const token = `web_${content}`.replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 40);
+  return `${VPD_APP_STORE_BASE_URL}?pt=127859278&ct=${token}&mt=8&utm_source=website&utm_medium=organic&utm_campaign=${campaign}&utm_content=${content.replace(/[^a-zA-Z0-9_-]+/g, '-')}`;
+}

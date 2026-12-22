@@ -15,6 +15,7 @@ export const publicPageLoaders = {
   Books: () => import('@/pages/Books'),
   WebPro: () => import('@/pages/WebPro'),
   Edibles: () => import('@/pages/Edibles'),
+  VpdApp: () => import('@/pages/VpdApp'),
   EdibleRecipeFinder: () => import('@/pages/EdibleRecipeFinder'),
   EdibleDosageCalculator: () => import('@/pages/EdibleDosageCalculator'),
 };
@@ -29,6 +30,7 @@ export const staticPublicRoutes: Record<string, PublicPageKey> = {
     '/cannabis-symptom-checker': 'SymptomChecker',
     '/about': 'About', '/books': 'Books', '/pro': 'WebPro',
     '/edibles': 'Edibles',
+    '/vpd-app': 'VpdApp',
     '/edible-recipe-finder': 'EdibleRecipeFinder',
     '/edible-dosage-calculator': 'EdibleDosageCalculator',
 };

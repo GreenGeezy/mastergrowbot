@@ -8,6 +8,7 @@ import LandingNav from '@/components/landing/LandingNav';
 import LandingFooter from '@/components/landing/LandingFooter';
 import GrowWeekInvite from '@/components/landing/GrowWeekInvite';
 import InfuseKitButton from '@/components/landing/InfuseKitButton';
+import { VpdAppCompact } from '@/components/vpd-app/VpdAppParts';
 import IPMPlaybookSection from '@/components/landing/IPMPlaybookSection';
 import { AppPlatformButtons } from '@/components/landing/cta';
 import { Input } from '@/components/ui/input';
@@ -132,6 +133,7 @@ export default function GrowGuidesHub() {
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
             </div>
           </Link>
+          <VpdAppCompact location="grow-guides" title="VPD Calculator AI: get the exact humidity fix" body="Track every tent and see your week in zone. 3 days free for eligible new subscribers." />
         </div>
       </section>
 

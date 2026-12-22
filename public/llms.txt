@@ -17,11 +17,17 @@ MasterGrowbot AI is a cannabis cultivation assistant for growers who want plant 
 - Grow Guides Hub: https://www.mastergrowbot.com/grow-guides
 - Grow Tech Hardware: https://www.mastergrowbot.com/grow-tech
 - Free VPD Calculator: https://www.mastergrowbot.com/vpd-calculator
+- VPD Calculator AI (iPhone app): https://www.mastergrowbot.com/vpd-app
 - Free Grow Light Calculator (DLI and PPFD): https://www.mastergrowbot.com/grow-light-calculator
 - Free Cannabis Leaf Symptom Checker: https://www.mastergrowbot.com/cannabis-symptom-checker
 - iOS App: https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060
+- VPD Calculator AI on the App Store: https://apps.apple.com/us/app/vpd-calculator-ai/id6847759501
 - Android App: https://play.google.com/store/apps/details?id=com.mastergrowbot.app
 - Master Cannabis IPM Playbook on Amazon: https://a.co/d/07dQFaw0
+
+## VPD Calculator AI (iPhone)
+
+VPD Calculator AI is a separate iPhone app from the makers of MasterGrowbot AI for indoor growers. Growers enter air temperature and relative humidity and see leaf VPD, a target zone by growth stage, and the exact humidity or temperature that brings the space back in range. It also compares multiple tents, recaps the week in zone, exports CSV, includes a PPFD, DLI and lux tool, and offers optional AI insights. Readings stay on the iPhone and no account is needed. It does not read sensors: growers type in their readings. Free to download; a subscription is required: $29.99 per year or $3.99 per week in the US, with a 3-day free trial for eligible new subscribers. It is not available on Android.
 
 ## Grow Tech Products
 

@@ -234,6 +234,10 @@
       "destination": "/seo/edibles.html"
     },
     {
+      "source": "/vpd-app",
+      "destination": "/seo/vpd-app.html"
+    },
+    {
       "source": "/edible-recipe-finder",
       "destination": "/seo/edible-recipe-finder.html"
     },
