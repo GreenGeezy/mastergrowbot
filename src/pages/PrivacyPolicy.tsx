@@ -34,7 +34,7 @@ const PrivacyPolicy = () => {
         </div>
 
         <h1 className="text-4xl font-bold mb-1 text-white tracking-tight">Privacy Policy</h1>
-        <p className="text-white/35 text-sm mb-10">Last Updated: April 17, 2026</p>
+        <p className="text-white/35 text-sm mb-10">Last Updated: December 22, 2026</p>
 
         <div className="space-y-10">
 
@@ -120,8 +120,8 @@ const PrivacyPolicy = () => {
             </p>
             <ul className="list-disc pl-6 space-y-3 text-white/60">
               <li>
-                <strong className="text-white/80">Images for Plant Diagnosis:</strong> Photos you upload are processed by our AI to analyze
-                plant health and provide cultivation recommendations.
+                <strong className="text-white/80">Photos and Videos for Plant Diagnosis:</strong> Photos and videos you upload are sent to an
+                outside AI provider, which analyzes them to assess plant health and provide cultivation recommendations.
               </li>
               <li>
                 <strong className="text-white/80">Voice Audio for Transcription:</strong> When using voice features, audio is captured and
@@ -169,6 +169,10 @@ const PrivacyPolicy = () => {
               <li>
                 <strong className="text-white/80">Service Providers:</strong> Companies that assist us in providing our services,
                 including cloud hosting providers, payment processors, and analytics services.
+              </li>
+              <li>
+                <strong className="text-white/80">AI Providers:</strong> Outside AI companies that process the photos, videos, grow details,
+                and messages you submit, so we can create your reports and answers.
               </li>
               <li>
                 <strong className="text-white/80">Legal Requirements:</strong> When required by law, court order, or governmental regulation.
@@ -335,7 +339,7 @@ const PrivacyPolicy = () => {
                 support@mastergrowbot.com
               </a>
             </p>
-            <p className="mt-4 text-white/35 text-sm">Last Updated: April 17, 2026</p>
+            <p className="mt-4 text-white/35 text-sm">Last Updated: December 22, 2026</p>
           </section>
 
         </div>
