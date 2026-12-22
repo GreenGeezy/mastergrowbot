@@ -19,16 +19,16 @@ test("VPD app page: tracked store links and a working live demo", async ({ page 
   await expect(demo).toContainText("In zone for veg");
 });
 
-test("Get the App offers all three apps and closes with Escape", async ({ page }) => {
+test("All Apps offers all three apps and closes with Escape", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/");
   const menu = page.locator("#get-app-menu");
   // Before the page is interactive the button is a plain link, so try until the menu opens.
   await expect(async () => {
-    if (!(await menu.isVisible())) await page.getByRole("button", { name: "Get the App" }).click();
+    if (!(await menu.isVisible())) await page.getByRole("button", { name: "All Apps" }).click();
     await expect(menu).toBeVisible({ timeout: 500 });
   }).toPass();
-  for (const path of ["/#download", "/vpd-app", "/edibles"]) await expect(menu.locator(`a[href="${path}"]`)).toBeVisible();
+  for (const path of ["https://apps.apple.com/us/app/mastergrowbot-ai", "/vpd-app", "/edibles"]) await expect(menu.locator(`a[href^="${path}"]`)).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(menu).toHaveCount(0);
 });
@@ -42,4 +42,23 @@ for (const [name, userAgent, product] of [["iPhone", IPHONE, "VPD Calculator AI"
     await expect(page.getByRole("complementary", { name: `Download ${product}` })).toBeVisible();
     await context.close();
   });
+}
+
+// The header button must stay a direct store link. When it pointed at a page section, iPhone installs from the site dropped.
+for (const [name, userAgent, width, store] of [
+  ["iPhone", IPHONE, 375, "apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?pt=127859278&ct=web_nav"],
+  ["Android", ANDROID, 375, "play.google.com/store/apps/details?id=com.mastergrowbot.app"],
+  ["desktop", undefined, 1366, "apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?pt=127859278&ct=web_nav"],
+] as const) {
+  for (const path of ["/", "/grow-guides/best-ai-cannabis-growing-apps-2026", "/cannabis-symptom-checker"]) {
+    test(`${name} header button on ${path} opens the store in one tap`, async ({ browser, baseURL }) => {
+      const context = await browser.newContext({ baseURL, viewport: { width, height: 760 }, ...(userAgent ? { userAgent } : {}) });
+      const page = await context.newPage();
+      await page.goto(path);
+      const button = page.locator("nav").getByRole("link", { name: "Try MasterGrowbot AI free" }).filter({ visible: true });
+      await expect(button).toHaveCount(1);
+      await expect.poll(() => button.getAttribute("href")).toContain(store);
+      await context.close();
+    });
+  }
 }

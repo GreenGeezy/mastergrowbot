@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { webProLive } from '@/lib/webPro';
 import InfuseKitButton from './InfuseKitButton';
+import { appStoreUrl, playStoreUrl } from './ctaLinks';
 import { AmazonSmileMark } from './AmazonTrustCta';
 import { VpdAppButton } from '@/components/vpd-app/VpdAppParts';
 
@@ -18,16 +19,37 @@ const navLinksBefore: NavLink[] = [
 ];
 
 const apps = [
-  { name: 'MasterGrowbot AI', text: 'Photo diagnosis and grow journal', to: '/#download', image: '/images/app-icon.png', cta: 'stores' },
+  { name: 'MasterGrowbot AI', text: 'Photo diagnosis and grow journal', to: null, image: '/images/app-icon.png', cta: 'stores' },
   { name: 'VPD Calculator AI', text: 'Leaf VPD and the exact humidity fix', to: '/vpd-app', image: '/images/vpd-app/vpd-icon.webp', cta: 'vpd-app', isNew: true },
   { name: 'InfuseKit', text: 'Edibles recipes and batch estimates', to: '/edibles', image: '/images/infusekit/infusekit-icon.webp', cta: 'infusekit-menu' },
 ];
 
 /**
+ * One tap to the visitor's own store: Google Play on Android, the App Store everywhere else.
+ * Prerendered as the App Store link, so it works before the page is interactive.
+ */
+function useStoreLink(campaign: string) {
+  const [android, setAndroid] = useState(false);
+  useEffect(() => { setAndroid(/Android/i.test(navigator.userAgent)); }, []);
+  return android ? playStoreUrl(campaign) : appStoreUrl(campaign);
+}
+
+/** The main MasterGrowbot AI button. Keep it a direct store link: never point it at a page section. */
+function TryFreeButton({ ctaLocation, className = '' }: { ctaLocation: string; className?: string }) {
+  const href = useStoreLink('nav');
+  return (
+    <a href={href} data-cta-location={ctaLocation} aria-label="Try MasterGrowbot AI free" className={`group items-center justify-center gap-2 whitespace-nowrap rounded-full bg-landing-green font-black text-black shadow-[0_0_28px_rgba(29,185,84,0.24)] transition hover:-translate-y-0.5 hover:bg-landing-green-glow ${className}`}>
+      Try Free <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+    </a>
+  );
+}
+
+/**
  * Lets visitors pick the right app instead of sending everyone to one of the three.
  * It is a link until the page is interactive, so an early click still lands on a download section.
  */
-function GetAppMenu({ fallbackHref }: { fallbackHref: string }) {
+function GetAppMenu({ fallbackHref, secondary = false }: { fallbackHref: string; secondary?: boolean }) {
+  const storeHref = useStoreLink('nav-menu');
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -44,13 +66,13 @@ function GetAppMenu({ fallbackHref }: { fallbackHref: string }) {
   }, [open]);
   return (
     <div ref={root} className="relative" onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
-      <a href={fallbackHref} role="button" aria-expanded={open} aria-controls="get-app-menu" onClick={(e) => { e.preventDefault(); setOpen(!open); }} onKeyDown={(e) => { if (e.key === ' ') { e.preventDefault(); setOpen(!open); } }} className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-landing-green px-5 py-2.5 text-sm font-black text-black shadow-[0_0_28px_rgba(29,185,84,0.24)] transition hover:-translate-y-0.5 hover:bg-landing-green-glow">
-        Get the App <ChevronDown className={`h-4 w-4 transition ${open ? 'rotate-180' : ''}`} />
+      <a href={fallbackHref} role="button" aria-expanded={open} aria-controls="get-app-menu" onClick={(e) => { e.preventDefault(); setOpen(!open); }} onKeyDown={(e) => { if (e.key === ' ') { e.preventDefault(); setOpen(!open); } }} className={secondary ? 'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 px-4 py-2.5 text-sm font-semibold text-white/80 transition hover:border-landing-green/40 hover:text-white' : 'inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-landing-green px-5 py-2.5 text-sm font-black text-black shadow-[0_0_28px_rgba(29,185,84,0.24)] transition hover:-translate-y-0.5 hover:bg-landing-green-glow'}>
+        {secondary ? 'All Apps' : 'Get the App'} <ChevronDown className={`h-4 w-4 transition ${open ? 'rotate-180' : ''}`} />
       </a>
       {open && (
         <div id="get-app-menu" className="vpa-menu">
           {apps.map((app) => (
-            <a key={app.name} href={app.to} data-cta-location={`navigation:${app.cta}`} onClick={() => setOpen(false)}>
+            <a key={app.name} href={app.to ?? storeHref} data-cta-location={`navigation:${app.cta}`} onClick={() => setOpen(false)}>
               <img src={app.image} alt="" width={52} height={52} />
               <span><b>{app.name}{app.isNew && <span className="vpa-new">New</span>}</b><small>{app.text}</small></span>
             </a>
@@ -80,19 +102,23 @@ const navLinksAfter: NavLink[] = [
 const desktopLinkClass = 'group inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-white/62 transition hover:text-white';
 const mobileLinkClass = 'flex items-center justify-between border-b border-white/[0.08] py-5 text-2xl font-semibold tracking-tight text-white';
 
-/** focus="vpd" puts VPD Calculator AI in the header buttons. Use it on VPD, humidity and light pages. */
-export default function LandingNav({ growTechMode = false, focus, onMenuOpenChange }: { growTechMode?: boolean; focus?: 'vpd'; onMenuOpenChange?: (open: boolean) => void }) {
+/**
+ * The header leads with MasterGrowbot AI by default.
+ * focus="vpd" leads with VPD Calculator AI (VPD, humidity and light pages); focus="infusekit" leads with InfuseKit (edibles pages).
+ */
+export default function LandingNav({ growTechMode = false, focus, onMenuOpenChange }: { growTechMode?: boolean; focus?: 'vpd' | 'infusekit'; onMenuOpenChange?: (open: boolean) => void }) {
   const vpd = focus === 'vpd';
+  const infusekit = focus === 'infusekit';
+  const storeHref = useStoreLink('nav-mobile-menu');
   const [menuOpen, setMenuOpen] = useState(false);
   const changeMenu = (open: boolean) => { setMenuOpen(open); onMenuOpenChange?.(open); };
-  const mobileNavAppStoreUrl = vpd ? '/vpd-app#get-app' : '/#download';
 
   return (
     <nav className="sticky top-0 z-50 border-b border-white/[0.07] bg-black/72 px-4 backdrop-blur-2xl sm:px-6">
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-5">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-5 max-[359px]:gap-2">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="MasterGrowbot AI home">
           <img src="/images/app-icon.png" alt="" className="h-9 w-9 rounded-xl shadow-[0_0_24px_rgba(126,34,206,0.32)]" width={36} height={36} />
-          <span className="text-sm font-bold tracking-[-0.01em] text-white font-sans sm:text-base">MasterGrowbot <span className="text-landing-green">AI</span></span>
+          <span className="text-sm font-bold tracking-[-0.01em] text-white font-sans max-[359px]:text-xs sm:text-base">MasterGrowbot <span className="text-landing-green">AI</span></span>
         </Link>
 
         <div className="hidden items-center gap-5 lg:flex">
@@ -145,14 +171,18 @@ export default function LandingNav({ growTechMode = false, focus, onMenuOpenChan
             </a>
           ) : (
             <>
-              {vpd ? <VpdAppButton ctaLocation="navigation:vpd-app-button" className="lg:!hidden xl:!inline-flex" /> : <InfuseKitButton ctaLocation="navigation:infusekit" />}
-              <GetAppMenu fallbackHref={mobileNavAppStoreUrl} />
+              {vpd && <VpdAppButton ctaLocation="navigation:vpd-app-button" className="lg:!hidden xl:!inline-flex" />}
+              {infusekit && <InfuseKitButton ctaLocation="navigation:infusekit" />}
+              <GetAppMenu fallbackHref={vpd ? '/vpd-app#get-app' : '/#download'} secondary={!vpd && !infusekit} />
+              {!vpd && !infusekit && <TryFreeButton ctaLocation="navigation:store" className="inline-flex px-5 py-2.5 text-sm" />}
             </>
           )}
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
-          {!growTechMode && (vpd ? <VpdAppButton ctaLocation="mobile-header:vpd-app" className="sm:!hidden" /> : <InfuseKitButton ctaLocation="mobile-header:infusekit" className="sm:hidden" />)}
+          {!growTechMode && (vpd ? <VpdAppButton ctaLocation="mobile-header:vpd-app" className="sm:!hidden" />
+            : infusekit ? <InfuseKitButton ctaLocation="mobile-header:infusekit" className="sm:hidden" />
+            : <TryFreeButton ctaLocation="mobile-header:store" className="inline-flex h-11 px-3.5 text-sm max-[399px]:[&>svg]:hidden max-[359px]:px-2.5 max-[359px]:text-[13px] sm:hidden" />)}
           <button type="button" onClick={() => changeMenu(true)} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/12 text-white" aria-label="Open navigation menu" aria-expanded={menuOpen}>
             <Menu className="h-5 w-5" />
           </button>
@@ -217,7 +247,7 @@ export default function LandingNav({ growTechMode = false, focus, onMenuOpenChan
           {growTechMode ? (
             <Link to="/grow-tech#grow-light" onClick={() => changeMenu(false)} className="mt-10 flex w-full items-center justify-center gap-2 rounded-full bg-landing-green px-6 py-4 text-base font-black text-black">Explore the light <ArrowRight className="h-4 w-4" /></Link>
           ) : (
-            <a href={mobileNavAppStoreUrl} onClick={() => changeMenu(false)} data-cta-location="mobile-navigation:stores" className="mt-10 flex w-full items-center justify-center gap-2 rounded-full bg-landing-green px-6 py-4 text-base font-black text-black">{vpd ? 'Get VPD Calculator AI' : 'Choose your app store'} <ArrowRight className="h-4 w-4" /></a>
+            <a href={vpd ? '/vpd-app#get-app' : storeHref} onClick={() => changeMenu(false)} data-cta-location="mobile-navigation:stores" className="mt-10 flex w-full items-center justify-center gap-2 rounded-full bg-landing-green px-6 py-4 text-base font-black text-black">{vpd ? 'Get VPD Calculator AI' : 'Try MasterGrowbot AI Free'} <ArrowRight className="h-4 w-4" /></a>
           )}
         </div>
       ) : null}

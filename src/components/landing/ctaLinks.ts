@@ -16,8 +16,10 @@ export const APP_STORE_BASE_URL =
 export const PLAY_STORE_BASE_URL =
   'https://play.google.com/store/apps/details?id=com.mastergrowbot.app';
 
+/** `pt` and `ct` make installs show under Campaigns in App Store Connect. The `ct` token is capped at 40 characters. */
 export function appStoreUrl(campaign: string) {
-  return `${APP_STORE_BASE_URL}?utm_source=website&utm_medium=organic&utm_campaign=${campaign}`;
+  const token = `web_${campaign}`.replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 40);
+  return `${APP_STORE_BASE_URL}?pt=127859278&ct=${token}&mt=8&utm_source=website&utm_medium=organic&utm_campaign=${campaign}`;
 }
 
 export function playStoreUrl(campaign: string) {

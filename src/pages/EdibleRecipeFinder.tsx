@@ -214,7 +214,7 @@ export default function EdibleRecipeFinder() {
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
-      <LandingNav />
+      <LandingNav focus="infusekit" />
 
       <main>
         <section className="ef-hero">
