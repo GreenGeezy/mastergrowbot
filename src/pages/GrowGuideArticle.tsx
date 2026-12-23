@@ -7,6 +7,7 @@ import LensOfferLink from '@/components/grow-tech/LensOfferLink';
 import GuideAppPreview from '@/components/GuideAppPreview';
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
+import NewYearOffer from '@/components/landing/NewYearOffer';
 import LandingFooter from '@/components/landing/LandingFooter';
 import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
 import { AmazonBookButton } from '@/components/landing/AmazonBookButton';
@@ -206,6 +207,7 @@ export default function GrowGuideArticle() {
         {faqSchema && <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>}
       </Helmet>
 
+      {!vpdGuide && !isEdiblesIntent && <NewYearOffer campaign={guide.slug} />}
       <LandingNav focus={vpdGuide ? 'vpd' : undefined} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">

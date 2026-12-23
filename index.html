@@ -28,6 +28,11 @@
         });
       }
 
+      // Reserve room for the New Year offer strip so pages do not jump. Remove with NewYearOffer.tsx after January 31, 2027.
+      try {
+        if (Date.now() < Date.parse('2027-01-31T08:00:00Z') && !/Android/i.test(navigator.userAgent) && localStorage.getItem('mgb-offer-grow2027-closed') !== '1') document.documentElement.classList.add('nyo');
+      } catch (_) {}
+
       // Track CTA clicks
       document.addEventListener('click', function(e) {
         var el = e.target.closest('a[href]');

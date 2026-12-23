@@ -5,6 +5,7 @@ import { ArrowRight, BookOpen, Search, X } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
+import NewYearOffer from '@/components/landing/NewYearOffer';
 import LandingFooter from '@/components/landing/LandingFooter';
 import GrowWeekInvite from '@/components/landing/GrowWeekInvite';
 import InfuseKitButton from '@/components/landing/InfuseKitButton';
@@ -66,6 +67,7 @@ export default function GrowGuidesHub() {
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
+      <NewYearOffer campaign="grow-guides" />
       <LandingNav />
 
       {/* Hero */}

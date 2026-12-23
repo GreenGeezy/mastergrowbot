@@ -10,6 +10,7 @@ import GrowerBenefits from "./GrowerBenefits";
 import MobileDownloadBar from "./MobileDownloadBar";
 import LandingFooter from "./LandingFooter";
 import LandingNav from "./LandingNav";
+import NewYearOffer from "./NewYearOffer";
 import "./premium.css";
 import "./premium-release.css";
 import "./cinematic.css";
@@ -31,6 +32,7 @@ export default function LandingPage() {
 
   return (
     <div className="premium-site cinematic-site min-h-screen text-white overflow-x-hidden">
+      <NewYearOffer campaign="homepage" />
       <LandingNav />
       <main>
         <HeroSection />

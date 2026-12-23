@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, RotateCcw } from 'lucide-react';
 import SEOHead from '@/components/SEOHead';
 import LandingNav from '@/components/landing/LandingNav';
+import NewYearOffer from '@/components/landing/NewYearOffer';
 import LandingFooter from '@/components/landing/LandingFooter';
 import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
 import RealReports from '@/components/landing/RealReports';
@@ -253,6 +254,7 @@ export default function SymptomChecker() {
         <script type="application/ld+json">{JSON.stringify(webAppSchema)}</script>
       </Helmet>
 
+      <NewYearOffer campaign="symptom-checker" />
       <LandingNav />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16">

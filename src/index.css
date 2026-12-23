@@ -408,3 +408,6 @@ html {
     width: 22%;
   }
 }
+
+/* Space for the New Year offer strip. Remove with NewYearOffer.tsx after January 31, 2027. */
+html.nyo .nyo-slot { min-height: 56px; background: #d6ffa8; }
