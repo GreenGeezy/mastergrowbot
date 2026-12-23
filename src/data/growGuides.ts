@@ -304,72 +304,64 @@ export const growGuides: GrowGuide[] = [
 },
 {
   "slug": "growdoc-vs-mastergrowbot-ai",
-  "title": "GrowDoc vs MasterGrowbot AI: Which Cannabis Diagnosis App to Buy?",
-  "h1": "GrowDoc vs MasterGrowbot AI: a reference library or a working grow system",
-  "shortDescription": "GrowDoc is a cannabis symptom library last updated in 2023. MasterGrowbot AI turns a photo into a saved report, a journal entry and follow-up tasks. Compare both, then start a 3-day Pro trial.",
-  "metaTitle": "GrowDoc vs MasterGrowbot AI (2026): Which to Buy?",
-  "metaDescription": "GrowDoc offers a cannabis problem library last updated in 2023. MasterGrowbot AI adds photo reports, a saved journal, tasks and strain profiles. Compare and start your trial.",
+  "title": "GrowDoc vs MasterGrowbot AI: Which Cannabis Diagnosis App Fits You?",
+  "h1": "GrowDoc vs MasterGrowbot AI: quick leaf scans or a full follow-up plan",
+  "shortDescription": "Both apps read cannabis plant photos. GrowDoc focuses on fast leaf scans and an offline problem library. MasterGrowbot AI turns each photo into a saved report, a care plan and re-checks.",
+  "metaTitle": "GrowDoc vs MasterGrowbot AI (2027): Which to Choose?",
+  "metaDescription": "GrowDoc vs MasterGrowbot AI compared on photo diagnosis, grow journal, free use, price and updates. See which cannabis app fits your grow, then try one free.",
   "publishedDate": "2026-10-18T00:00:00Z",
-  "modifiedDate": "2026-11-10T00:00:00Z",
-  "intro": "Buy MasterGrowbot AI if you want a photo check that becomes a saved record, a journal entry and a follow-up task, on a current app with both iPhone and Android support. GrowDoc fits only if you want a static cannabis symptom reference and nothing else, because its store listings were last updated in 2023 and it does not describe a grow journal or a task system.\n\nGrowDoc describes itself as a cannabis plant doctor: photograph a sick plant, get a diagnosis, and read a library of pests, deficiencies, toxicities, pH problems, pathogens and light or spray burn. MasterGrowbot AI describes photo-based plant-health reports with next checks, a journal with notes and saved reports, daily care tasks, strain profiles and short-video analysis on iPhone Premium.\n\nMasterGrowbot publishes this comparison and develops MasterGrowbot AI, so weigh the framing as you read. Store descriptions were reviewed October 18, 2026. This is a software and buying comparison, not an accuracy test.",
+  "modifiedDate": "2026-12-23T00:00:00Z",
+  "intro": "Choose MasterGrowbot AI if you want a plant photo to become a saved report, a care plan and a re-check you can compare a few days later. Choose GrowDoc if you want quick leaf scans, an offline library of plant problems and a lower yearly price.\n\nBoth apps are current. GrowDoc was rebuilt in 2026 and reached version 2.1.1 on December 6. MasterGrowbot AI released version 2.2 on December 23 for iPhone and Android, and it now gives every new grower one free plant check before subscribing.\n\nMasterGrowbot publishes this comparison and develops MasterGrowbot AI, so weigh our view accordingly. Store listings were checked December 23, 2026. This is a feature and buying comparison, not an accuracy test.",
   "sections": [
     {
-      "heading": "The short answer",
-      "bodyHtml": "<p><strong>Buy MasterGrowbot AI</strong> for the working loop: photo report, saved entry, tasks and strain context in one app, updated in October 2026, with Pro at $99.99 per year on iPhone and $59.99 per year on Android.</p><p><strong>Buy MasterGrowbot Premium</strong> if you are on iPhone and want short-video analysis plus 600 strain profiles instead of 300. It is $199 per year.</p><p><strong>GrowDoc is a reference tool, not a record system.</strong> Its symptom catalogue is useful background, but its listings were last updated in 2023, it does not describe a grow journal with stage tracking, and it does not describe task reminders. A subscription bought in 2026 should be judged on what it does now.</p><p><a href=\"https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=growdoc-vs-mastergrowbot-ai\">Start the 3-day Pro trial on the App Store</a> or <a href=\"https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=growdoc-vs-mastergrowbot-ai\">get Android Pro on Google Play</a>.</p>"
+      "heading": "GrowDoc vs MasterGrowbot AI at a glance",
+      "bodyHtml": "<div class=\"overflow-x-auto my-4\"><table class=\"w-full min-w-[720px] border-collapse border border-white/20 text-left text-sm\"><thead><tr><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">What matters</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">MasterGrowbot AI</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">GrowDoc</th></tr></thead><tbody><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Photo diagnosis</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Yes, with a health score and next checks</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Yes, with a match score and step-by-step fixes</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Free use</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">One free plant check, then a 3-day Pro trial for eligible new subscribers</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Free scans and AI messages every day</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Follow-up</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">7-day grow plan that puts each re-check beside the last score</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Treatment tracking with re-check reminders</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Journal</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Notes, photos and saved reports</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Grow diary for watering, feeding and photos</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Daily tasks</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Yes</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Reminders for treatments</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Strain profiles</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">300 with Pro, 600 with iPhone Premium</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Not described</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Video analysis</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">iPhone Premium</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Not described</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Offline problem library</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Not described</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">43 plant problems</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Male or female scanner</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Not described</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Premium</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Platforms</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">iPhone and Android</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">iPhone and Android</td></tr></tbody></table></div>"
     },
     {
-      "heading": "What MasterGrowbot AI includes",
-      "bodyHtml": "<div class=\"overflow-x-auto\"><table><thead><tr><th>Capability</th><th>What it gives you</th></tr></thead><tbody><tr><td>Photo-based plant-health report</td><td>Visible signs and the next checks to make</td></tr><tr><td>Journal with notes and saved reports</td><td>One record per plant, findable weeks later</td></tr><tr><td>Daily care tasks</td><td>The follow-up is written down, not remembered</td></tr><tr><td>Strain library</td><td>300 profiles on Pro, 600 on Premium</td></tr><tr><td>Short-video analysis</td><td>iPhone Premium only</td></tr><tr><td>Platform support</td><td>iOS and Android</td></tr><tr><td>Current release</td><td>Version 2.0.3, updated October 19, 2026</td></tr></tbody></table></div><p>The difference is not a longer list. It is that the report, the record and the task refer to the same plant at the same moment. That is what makes the app useful on the second visit, not just the first.</p><p><a href=\"https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=growdoc-vs-mastergrowbot-ai\">See MasterGrowbot AI on the App Store</a></p>"
+      "heading": "Where MasterGrowbot AI is the better fit",
+      "bodyHtml": "<p>The first photo is rarely the hard part. The hard part is knowing, four days later, whether the plant is actually recovering. MasterGrowbot AI is built around that second look: save a check-in, re-check the same plant, and see its health score beside the last one.</p><p>It also keeps the report, your notes and the next task together, and it adds 300 strain profiles with Pro. On iPhone, Premium can review a short video of the whole plant instead of a single leaf.</p><p><a href=\"https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=growdoc-vs-mastergrowbot-ai\">Try your first plant check free on iPhone</a> or <a href=\"https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=growdoc-vs-mastergrowbot-ai\">get the Android app</a>.</p>"
     },
     {
-      "heading": "What GrowDoc's reference library gets right",
-      "bodyHtml": "<p>GrowDoc is cannabis-specific, not a generic plant identifier. Its US App Store description centers on photographing an unhealthy cannabis plant and getting a diagnosis, backed by a problem reference library that lists pests, nutrient deficiencies and toxicities, pH imbalances, nutrient lock, over- and under-watering, pathogens and viruses, and light or spray burn. It also describes a male and female plant scanner, infographics, videos and a Growers Blog.</p><p>That focus is a genuine strength for a grower who wants a catalogue of symptoms in one place. If your only question is what a particular symptom is called, a structured library is a coherent tool.</p><p>It is also a narrow strength. A reference library explains categories of problems; it does not keep a record of your plant, and it does not build the next task from what you saw. That work still lands on you.</p>"
+      "heading": "Where GrowDoc is the better fit",
+      "bodyHtml": "<p>GrowDoc is a strong choice when you want to scan a leaf often without paying, because its listing includes free scans every day. Its library of 43 plant problems works offline, which helps in a basement or an outdoor plot with no signal.</p><p>It also offers a male or female plant scanner with Premium and short photo games that train you to spot symptoms. If those are the features you would use every week, it may suit you better.</p>"
     },
     {
-      "heading": "The update gap that decides a subscription",
-      "bodyHtml": "<p>GrowDoc's iOS listing reviewed at version 2.0.4 and its Google Play listing were last updated in 2023. An app that has not shipped an update in three years may still run, but the risk sits with you: device compatibility, store billing and support are all unverified for current phones.</p><p>MasterGrowbot AI shipped version 2.0.3 on October 19, 2026, with active iPhone and Android listings. That difference matters more than a feature table, because a subscription is a bet on the next year of the product, not only on the version you download today.</p><p>GrowDoc's listing also states that it is registered in Canada and intended for legal cannabis markets only. Check availability and terms for your country before you rely on it.</p>"
+      "heading": "Price and free trials",
+      "bodyHtml": "<div class=\"overflow-x-auto my-4\"><table class=\"w-full min-w-[720px] border-collapse border border-white/20 text-left text-sm\"><thead><tr><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">Plan</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">US price, checked December 23, 2026</th></tr></thead><tbody><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">GrowDoc Premium</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">$8.99 per month or $27.99 per year on the US App Store. Other price points also appear in the listing, so confirm at checkout.</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">MasterGrowbot AI Pro on iPhone</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">$7.99 per week or $99.99 per year</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">MasterGrowbot AI Pro on Android</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">$6.99 per week or $59.99 per year</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">MasterGrowbot AI Premium on iPhone</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">$12.99 per week, $49.99 per month or $199 per year</td></tr></tbody></table></div><p>GrowDoc costs less per year. MasterGrowbot AI costs more and includes the 7-day plan, daily tasks and strain profiles. If you plan to use either app for a full grow, the yearly plan costs far less than paying weekly. See the <a href=\"/grow-guides/mastergrowbot-ai-pro-vs-premium-plans\">Pro vs Premium breakdown</a> for what each MasterGrowbot tier includes.</p>"
     },
     {
-      "heading": "Price, trial and what you are paying for",
-      "bodyHtml": "<p>GrowDoc is free to download with in-app purchases, and its listings do not publish a plan price in the text reviewed. MasterGrowbot AI publishes every plan in the store and on its plan page.</p><div class=\"overflow-x-auto\"><table><thead><tr><th>Plan</th><th>Published price, checked October 2026</th></tr></thead><tbody><tr><td>GrowDoc</td><td>Free download with in-app purchases; plan prices not published in the listings reviewed</td></tr><tr><td>MasterGrowbot iPhone Pro</td><td>$7.99 per week, $29.99 per month or $99.99 per year</td></tr><tr><td>MasterGrowbot iPhone Premium</td><td>$12.99 per week, $49.99 per month or $199 per year</td></tr><tr><td>MasterGrowbot Android Pro</td><td>$6.99 per week or $59.99 per year</td></tr><tr><td>MasterGrowbot trial</td><td>3-day free trial for eligible new Pro subscribers</td></tr></tbody></table></div><p>A published annual price is easier to budget than an in-app purchase you discover at the paywall. Weekly billing costs far more over a year: $7.99 per week is $415.48 against $99.99 annual, and $6.99 per week is $363.48 against $59.99 annual. Choose annual unless you want a short evaluation.</p><p>Read the <a href=\"/grow-guides/mastergrowbot-ai-pro-vs-premium-plans\">Pro vs Premium breakdown</a> before you choose a tier.</p>"
+      "heading": "How to test both in ten minutes",
+      "bodyHtml": "<p>Pick one plant that worries you. Take a clear photo in white light, with one whole leaf in focus, and run the same photo through both apps. Then ask three questions: did it explain what it saw, did it tell you what to check next, and can you find that result again tomorrow?</p><p>Before you change your feeding, confirm the basics yourself. Check pH, look under the leaves for pests, and note whether the damage is on old or new growth. Our <a href=\"/grow-guides/cannabis-nutrient-deficiency-guide\">cannabis nutrient deficiency guide</a> and free <a href=\"/cannabis-symptom-checker\">symptom checker</a> walk through those steps.</p>"
     },
     {
-      "heading": "Photos are personal: where the record lives",
-      "bodyHtml": "<p>Both apps start from plant photographs, so decide what you are comfortable uploading before you subscribe. MasterGrowbot AI saves reports and journal entries and lets you share through apps you choose. GrowDoc's listing states that it is intended for legal cannabis markets where it is registered, so availability and terms can differ by country.</p><p>Ask each developer the same two questions: can I export my record, and what happens to it if I cancel or delete the app? Test the answer in the first week rather than after a season of entries.</p>"
-    },
-    {
-      "heading": "How this comparison fits the other options",
-      "bodyHtml": "<p>GrowDoc is one option among several cannabis growing apps. If you are still choosing a category, start with the <a href=\"/grow-guides/best-ai-plant-diagnosis-apps-cannabis\">AI plant diagnosis app guide</a> and the <a href=\"/grow-guides/best-ai-cannabis-growing-apps-2026\">best cannabis growing apps</a> overview. For other head-to-head decisions, see <a href=\"/grow-guides/higrade-vs-mastergrowbot-ai\">HiGrade vs MasterGrowbot AI</a>, <a href=\"/grow-guides/grow-buddy-ai-vs-mastergrowbot-ai\">Grow-Buddy AI vs MasterGrowbot AI</a> and <a href=\"/grow-guides/growdiaries-vs-mastergrowbot-ai\">GrowDiaries vs MasterGrowbot AI</a>.</p><p>Those are different products, not interchangeable names. Pick the workflow first, then the app.</p>"
-    },
-    {
-      "heading": "Frequently asked questions",
-      "bodyHtml": "<p><strong>Should I buy GrowDoc or MasterGrowbot AI?</strong> Buy MasterGrowbot AI if you want a current app that turns a photo into a saved report, a journal entry and follow-up tasks. GrowDoc fits only as a static symptom reference, and it is worth checking that it still runs on your phone before paying.</p><p><strong>Does GrowDoc include a grow journal?</strong> The listing reviewed describes photo diagnosis, a problem catalogue, infographics, videos, a male and female scanner and a Growers Blog. It does not describe a full grow journal with stage tracking or task reminders.</p><p><strong>Has GrowDoc been updated recently?</strong> The US App Store listing reviewed at version 2.0.4 and the Google Play listing were last updated in 2023. Confirm device compatibility and the current store offer before relying on it.</p><p><strong>Which app is more accurate?</strong> We cannot say. Both describe AI-assisted diagnosis, the descriptions are developer-supplied, and we did not run a comparative accuracy test. Choose on workflow, records and update history.</p><p><strong>Does MasterGrowbot Premium include the Pro trial?</strong> No. The three-day trial applies to eligible new Pro subscribers, and Premium does not include it.</p><p><strong>Can Android users get video analysis?</strong> Not today. Video analysis is sold with Premium on iPhone, and the Android plan sells photo analysis and journal tools.</p>"
+      "heading": "Other apps worth comparing",
+      "bodyHtml": "<p>Still deciding? See the <a href=\"/grow-guides/best-ai-cannabis-growing-apps-2026\">6 best AI cannabis growing apps</a>, the <a href=\"/grow-guides/best-ai-plant-diagnosis-apps-cannabis\">AI plant diagnosis app guide</a>, <a href=\"/grow-guides/higrade-vs-mastergrowbot-ai\">HiGrade vs MasterGrowbot AI</a> and <a href=\"/grow-guides/grow-buddy-ai-vs-mastergrowbot-ai\">Grow-Buddy AI vs MasterGrowbot AI</a>.</p>"
     }
   ],
   "faqs": [
     {
-      "question": "Should I buy GrowDoc or MasterGrowbot AI?",
-      "answer": "Buy MasterGrowbot AI if you want a current app that turns a photo into a saved report, a journal entry and follow-up tasks. GrowDoc fits only as a static symptom reference, and it is worth checking that it still runs on your phone before paying."
+      "question": "Should I choose GrowDoc or MasterGrowbot AI?",
+      "answer": "Choose MasterGrowbot AI if you want a photo to become a saved report with a care plan, daily tasks and re-checks over the following week. Choose GrowDoc if you mainly want quick leaf scans, an offline library of plant problems and a lower yearly price."
     },
     {
       "question": "Does GrowDoc include a grow journal?",
-      "answer": "The listing reviewed describes photo diagnosis, a problem catalogue, infographics, videos, a male and female scanner and a Growers Blog. It does not describe a full grow journal with stage tracking or task reminders."
+      "answer": "Yes. Its current listing describes a grow diary for watering, feeding and photos, plus treatment tracking with reminders to re-check your plant."
     },
     {
       "question": "Has GrowDoc been updated recently?",
-      "answer": "The US App Store listing reviewed at version 2.0.4 and the Google Play listing were last updated in 2023. Confirm device compatibility and the current store offer before relying on it."
+      "answer": "Yes. Version 2.1.1 reached the US App Store on December 6, 2026, and its listing says the app was rebuilt for home growers."
     },
     {
       "question": "Which app is more accurate?",
-      "answer": "We cannot say. Both describe AI-assisted diagnosis, the descriptions are developer-supplied, and we did not run a comparative accuracy test. Choose on workflow, records and update history."
+      "answer": "We cannot say. Both describe AI photo diagnosis in their own words, and we did not run a comparative accuracy test. Try the same plant photo in both, since each one lets you start free."
     },
     {
-      "question": "Does MasterGrowbot Premium include the Pro trial?",
-      "answer": "No. The three-day trial applies to eligible new Pro subscribers, and Premium does not include it."
+      "question": "Can I try both apps for free?",
+      "answer": "Yes. MasterGrowbot AI gives you one free plant check with a health score and the main finding, and eligible new Pro subscribers can try 3 days free. GrowDoc lists free scans and AI messages every day."
     },
     {
       "question": "Can Android users get video analysis?",
-      "answer": "Not today. Video analysis is sold with Premium on iPhone, and the Android plan sells photo analysis and journal tools."
+      "answer": "Not today. Video analysis is part of MasterGrowbot AI Premium on iPhone. The Android plan covers photo analysis and journal tools."
     }
   ],
   "relatedSlugs": [
@@ -1007,23 +999,77 @@ For more in-depth coverage of specific topics covered in this guide, see the can
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   {
     slug: 'best-cannabis-growing-apps-2026',
-    title: 'The Best Cannabis Growing Apps in 2027: An Honest Comparison',
-    h1: 'The Best Cannabis Growing Apps in 2027: An Honest Comparison',
+    title: 'The 7 Best Cannabis Growing Apps in 2027: An Honest Comparison',
+    h1: 'The 7 Best Cannabis Growing Apps in 2027: An Honest Comparison',
     shortDescription:
-      'Compare the top cannabis growing apps of 2027 on AI features, strain databases, grow tracking, and pricing to find the right tool for your cultivation goals.',
-    metaTitle: 'Best Cannabis Growing Apps 2027 Ranked | MasterGrowbot AI',
+      'Seven cannabis growing apps compared on photo AI, grow journals, reminders, ratings and update history, with a clear pick for each type of grower.',
+    metaTitle: '7 Best Cannabis Growing Apps 2027 | MasterGrowbot AI',
     metaDescription:
-      'Compare five cannabis growing apps on AI photo diagnosis, strain profiles, grow journals and price. MasterGrowbot Pro costs $7.99 a week.',
+      'Compare 7 cannabis growing apps for 2027 on photo AI, journals, reminders and ratings. Find the right one, then try a free plant check.',
     publishedDate: '2026-03-28T00:00:00Z',
-    modifiedDate: "2026-12-18T00:00:00Z",
-    intro: `The right growing app can be the difference between a reactive grower who discovers problems too late and a proactive one who prevents them entirely. Cannabis cultivation involves dozens of variables that interact across a grow cycle lasting months: pH, EC, VPD, feeding schedules, training timing, environmental conditions, pest monitoring, and harvest timing. Managing all of these mentally, without a documented system, is how avoidable problems compound into real losses.
+    modifiedDate: "2026-12-23T00:00:00Z",
+    intro: `The best cannabis growing apps for 2027 are MasterGrowbot AI, Grow with Jane, Grow Guide, GrowDoc, Grow-Buddy AI, Bloombro and bud. MasterGrowbot AI is the pick for growers who want photo checks, a journal and daily tasks in one place. Grow with Jane is strongest for detailed logs, Grow Guide for community, and Bloombro for a free journal.
 
-Growing apps have matured significantly in recent years. The category has evolved from simple grow diaries and reminder tools into platforms that incorporate AI plant diagnosis, strain databases, environmental tracking, and personalized daily task systems. The gap between the best and the rest is now substantial.
+Want to see how it works before you read on? Your first plant check in MasterGrowbot AI is free on [iPhone](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=best-cannabis-growing-apps-2026) and [Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=best-cannabis-growing-apps-2026). Take one photo and see a health score and the main finding before you subscribe.
 
-This comparison covers the five most widely used cannabis growing apps in 2027, evaluated on the features that matter most: AI plant diagnosis capability, strain database quality, grow management tools, cross-platform availability, and value for money.
+MasterGrowbot publishes this guide and develops MasterGrowbot AI, so weigh our view accordingly. Features, ratings and update dates come from each app's public store listing, checked December 23, 2026. We did not run an accuracy test.`,
+    sections: [
+      {
+        heading: "The 7 best cannabis growing apps at a glance",
+        body: `All ratings and update dates come from the US App Store, read on December 23, 2026.`,
+        bodyHtml: `<div class="overflow-x-auto my-4"><table class="w-full min-w-[720px] border-collapse border border-white/20 text-left text-sm"><thead><tr><th class="border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold">App</th><th class="border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold">Best for</th><th class="border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold">Photo AI</th><th class="border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold">Grow journal</th><th class="border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold">Reminders or tasks</th><th class="border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold">US App Store rating</th><th class="border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold">Last updated</th></tr></thead><tbody><tr><td class="border border-white/20 px-3 py-2 align-top text-white/70"><strong>MasterGrowbot AI</strong></td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Photo checks, journal and daily tasks together</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">5.0 (7 ratings)</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Dec 23, 2026</td></tr><tr><td class="border border-white/20 px-3 py-2 align-top text-white/70"><strong>Grow with Jane</strong></td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Detailed logs and public grow diaries</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">AI chat</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">4.1 (340 ratings)</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Nov 17, 2026</td></tr><tr><td class="border border-white/20 px-3 py-2 align-top text-white/70"><strong>Grow Guide</strong></td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Community, tools and time-lapse videos</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">AI chat and Plant Doctor</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Not described</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">4.9 (137 ratings)</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Dec 12, 2026</td></tr><tr><td class="border border-white/20 px-3 py-2 align-top text-white/70"><strong>GrowDoc</strong></td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Leaf scans and a problem library</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Re-check reminders</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">No US ratings shown</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Dec 6, 2026</td></tr><tr><td class="border border-white/20 px-3 py-2 align-top text-white/70"><strong>Grow-Buddy AI</strong></td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Outdoor growers who want weather alerts</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">4.5 (11 ratings)</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Nov 29, 2026</td></tr><tr><td class="border border-white/20 px-3 py-2 align-top text-white/70"><strong>Bloombro</strong></td><td class="border border-white/20 px-3 py-2 align-top text-white/70">A free journal with unlimited plants</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Not described</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">4.6 (17 ratings)</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Dec 6, 2026</td></tr><tr><td class="border border-white/20 px-3 py-2 align-top text-white/70"><strong>bud</strong></td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Simple photo diaries with a community</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Not described</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Yes</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Not described</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">4.6 (1,972 ratings)</td><td class="border border-white/20 px-3 py-2 align-top text-white/70">Jul 27, 2022</td></tr></tbody></table></div>`,
+      },
+      {
+        heading: "1. MasterGrowbot AI: photo checks, journal and daily tasks in one app",
+        body: `MasterGrowbot AI starts with a plant photo. It reviews visible signs of pests, nutrient deficiencies and environmental stress, then returns a plant health report with practical next checks. Your first check is free and shows a health score and the main finding.
 
-Download MasterGrowbot AI and start the 3-day Pro trial if you are a new eligible subscriber before reading any further. Experienced growers consistently point to photo-based AI diagnosis as the feature that delivers the most direct impact on grow outcomes, and it is worth experiencing firsthand rather than reading about.`,
-    sections: [{"heading":"Comparing AI app features","body":"For a focused software checklist covering photo assistance, subscriptions and privacy, read [what to compare in an AI cannabis app](/grow-guides/best-ai-cannabis-growing-apps-2026). For the current MasterGrowbot plan split, see [MasterGrowbot Pro vs Premium plans](/grow-guides/mastergrowbot-ai-pro-vs-premium-plans)."},
+**What Pro adds:** the full care plan, a journal that keeps notes, photos and reports, daily care tasks, and 300 strain profiles. The 7-day grow plan re-checks the same plant and puts each health score beside the last one, so you can see whether a fix is working.
+
+**What Premium adds on iPhone:** short-video analysis and 600 strain profiles in total.
+
+**Price:** iPhone Pro is $7.99 per week or $99.99 per year, and Android Pro is $6.99 per week or $59.99 per year. Eligible new Pro subscribers can try 3 days free. Local prices vary, so check the store before subscribing.
+
+**Keep in mind:** a photo result is a strong starting point, not a lab test. Confirm serious problems in person before you treat the whole room.
+
+Download MasterGrowbot AI for [iPhone](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=best-cannabis-growing-apps-2026) or [Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=best-cannabis-growing-apps-2026).`,
+      },
+      {
+        heading: "2. Grow with Jane: best for detailed logs and sharing",
+        body: `Grow with Jane is an established cannabis grow journal, with 500,000+ downloads shown on Google Play. You can log watering, feeding, transplanting, notes and photos, set reminders, and review charts for each run. Version 3 added public grower profiles and Jane AI for questions.
+
+**Keep in mind:** Pro is what unlocks unlimited plants and environments, high-quality photo backups and more AI use. See [Grow with Jane vs MasterGrowbot AI](/grow-guides/grow-with-jane-vs-mastergrowbot) or the full list of [Grow with Jane alternatives](/grow-guides/grow-with-jane-alternatives).`,
+      },
+      {
+        heading: "3. Grow Guide: best for community and time-lapse videos",
+        body: `Grow Guide combines a grow journal with a community feed, courses, contests and more than 15 grower tools, including VPD, a light meter and a feeding calculator. Its time-lapse maker turns your grow photos into a video. The listing also describes AI chat and an AI Plant Doctor for growing advice.
+
+**Keep in mind:** it is built around sharing, so review the privacy controls first if you want a private grow.`,
+      },
+      {
+        heading: "4. GrowDoc: best for leaf scans and looking up problems",
+        body: `GrowDoc was rebuilt in 2026. Scan a leaf to check for deficiencies, pests and diseases, browse 43 plant problems offline, track treatments, and keep a grow diary with watering, feeding and photos. Free scans are included every day.
+
+**Keep in mind:** unlimited scans and the male or female scanner are part of Premium. See [GrowDoc vs MasterGrowbot AI](/grow-guides/growdoc-vs-mastergrowbot-ai).`,
+      },
+      {
+        heading: "5. Grow-Buddy AI: best for outdoor growers",
+        body: `Grow-Buddy AI offers photo diagnosis, a chat that uses your plant history, a journal and a care calendar. Its weather alerts for frost, heavy rain, hail and heatwaves set it apart for plants that live outside. The free tier includes some AI use.
+
+**Keep in mind:** more AI use, more plants and weather alerts are part of the paid tiers. See [Grow-Buddy AI vs MasterGrowbot AI](/grow-guides/grow-buddy-ai-vs-mastergrowbot-ai).`,
+      },
+      {
+        heading: "6. Bloombro: best free journal",
+        body: `Bloombro is a cannabis grow journal for indoor and outdoor growers. Its listing describes unlimited plants, logs and reminders for free, plus temperature and humidity tracking and a community.
+
+**Keep in mind:** the listing does not describe photo diagnosis, so you will need another way to work out what a sick leaf means.`,
+      },
+      {
+        heading: "7. bud: best for simple photo diaries",
+        body: `bud is a visual diary with a large community and the most US App Store ratings of any app on this list. Grows can be private or public, and its listing says photos are stripped of metadata before they are stored and shared.
+
+**Keep in mind:** its last App Store update was July 2022, so check that it still works well on your phone.`,
+      },
+      {"heading":"Comparing AI app features","body":"For a focused software checklist covering photo assistance, subscriptions and privacy, read [what to compare in an AI cannabis app](/grow-guides/best-ai-cannabis-growing-apps-2026). For the current MasterGrowbot plan split, see [MasterGrowbot Pro vs Premium plans](/grow-guides/mastergrowbot-ai-pro-vs-premium-plans)."},
       {"heading":"Choosing a journal app","body":"For a focused checklist on notes, photos, privacy, and subscription terms, see [how to choose a journal app](/grow-guides/best-cannabis-grow-journal-apps-2026)."},
       {
         heading: 'Why Every Serious Grower Needs a Grow App',
@@ -1039,7 +1085,7 @@ The question for any grower is not whether to use an app. It is which one provid
         heading: 'What to Look for in a Cannabis Growing App',
         body: `Before comparing specific apps, here are the features that have the highest impact on grow outcomes and should guide your evaluation.
 
-AI plant diagnosis: The most valuable feature available in a grow app. Photo-based AI that can identify nutrient deficiencies, pests, diseases, and environmental stress from a leaf photo eliminates the misdiagnosis problem that costs growers weeks of recovery time. Not all AI diagnosis tools are created equal. The quality of the underlying model and the specificity of its cannabis training data determine whether you get a genuinely useful diagnosis or a generic guess.
+AI plant diagnosis: A photo check gives you a likely cause and a list of things to confirm, which is a faster start than searching symptoms one by one. Look for results that explain what they saw and what to check next.
 
 Strain database: Cannabis genetics vary enormously in how they respond to nutrients, training, environmental conditions, and harvest timing. An app with comprehensive strain data can translate your specific genetics into specific guidance rather than generic advice.
 
@@ -1049,179 +1095,33 @@ Daily task system: Prompts that tell you what to do today based on where your pl
 
 Platform availability: iOS-only apps exclude Android users and vice versa. Cross-platform apps serve the full range of growers.
 
-Pricing and value: What the app costs relative to what it delivers. An app that saves you one failed grow is worth a year of subscription fees.`,
+Pricing and value: What the app costs over a full grow, not just per week. Compare the yearly price and check when a trial renews.`,
       },
       {
-        heading: 'Number 1: MasterGrowbot AI - The Most Comprehensive Cannabis Growing App',
-        body: `MasterGrowbot AI is the most feature-complete cannabis growing app available in 2027, built specifically around the requirements of serious cannabis cultivators.
+        heading: "Which cannabis growing app is right for you?",
+        body: `Pick the app that solves the problem you actually have. If your plant looks wrong and you want to know what to check next, start with an app that reads photos: MasterGrowbot AI, GrowDoc or Grow-Buddy AI. If you mostly want a record of each run, Grow with Jane or Bloombro will do that well. If you learn best from other growers, choose Grow Guide.
 
-Core AI diagnosis: MasterGrowbot AI takes a plant photo and reviews visible signs of pests, nutrient deficiencies, and environmental stress. The analysis separates visually similar problems: nitrogen deficiency versus heat stress, iron deficiency versus magnesium deficiency, spider mite stippling versus thrip damage. It returns a plant health report with practical next checks for your current growth stage.
+MasterGrowbot AI is our own app, and we built it for growers who want those jobs connected: the photo, the saved report, the task that follows and the re-check a few days later. [Try your first plant check free on iPhone](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=best-cannabis-growing-apps-2026) or [on Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=best-cannabis-growing-apps-2026).
 
-Strain database: Covers hundreds of strains with cultivation-specific data including typical flowering times, nutrient preferences, known susceptibilities, training recommendations, and expected yield ranges. This transforms generic growing advice into strain-specific guidance.
-
-Harvest window detection: The AI tracks your trichome development observations over time and identifies when you are approaching or within the peak harvest window, combined with strain-specific maturation data. This feature alone has a direct and measurable impact on the quality of the final product.
-
-Daily task system: A personalized daily schedule generated based on your strain, medium, setup, and current growth stage. Tasks include watering prompts, feeding milestones, training reminders, inspection schedules, and harvest preparation steps. This is the feature that converts the app from a reference tool into an active growing partner.
-
-Grow journal: Structured logging across multiple grows, building a documented history that supports improvement over time.
-
-VPD (vapor pressure deficit) tracking: For growers managing climate precisely, VPD monitoring helps optimize transpiration and nutrient uptake across the canopy.
-
-Pricing: The current U.S. App Store description lists Pro at $7.99 per week, $29.99 per month, or $99.99 per year, with a 3-day trial for eligible new Pro subscribers. Premium is $12.99 per week, $49.99 per month, or $199.00 per year and excludes the Pro trial. The app is available on iOS and Android; local and platform prices may differ. Check the store before subscribing.
-
-Best for: All growers who want a single, comprehensive app covering every stage of the grow cycle. Particularly valuable for growers who have struggled with plant problems and want accurate AI diagnosis rather than guesswork.`,
-      },
-      {
-        heading: 'Number 2: Hempie - Best Simple Grow Tracker',
-        body: `Hempie is a cannabis-specific grow tracking app with a clean, accessible interface designed for growers who primarily want a structured diary and reminder system without the complexity of a full cultivation platform.
-
-Strengths: Hempie does grow journaling well. The plant profile system allows you to create entries for individual plants and log observations, waterings, and nutrient applications with minimal friction. Reminders for watering and feeding are configurable and reliable. The interface is approachable for beginners who might find a more comprehensive app overwhelming.
-
-Limitations: Hempie does not offer AI plant diagnosis. If you encounter a problem with your plant, the app cannot help you identify it. There is no strain database with cultivation guidance, no harvest window feature, and no personalized task system that adapts to your specific stage and genetics. For growers who encounter problems (which is every grower eventually), Hempie provides no diagnostic capability.
-
-Best for: Growers who primarily want a simple, structured grow diary and watering reminder app, and who are comfortable handling problem diagnosis independently through other resources.`,
-      },
-      {
-        heading: 'Number 3: PLNTRK - General Plant Tracking with Cannabis Use',
-        body: `PLNTRK is a general plant tracking application that a segment of the cannabis growing community uses for grow journaling and schedule management. It is not cannabis-specific.
-
-Strengths: PLNTRK provides flexible plant profiles, customizable care schedules, and a clean interface that works reasonably well for basic grow tracking. It is free or low-cost, which makes it accessible for growers on a tight budget who want basic tracking without a subscription commitment.
-
-Limitations: As a general plant app, PLNTRK has no cannabis-specific features. There is no AI plant diagnosis for cannabis conditions, no strain database, no harvest window detection, and no grow-stage-aware task system. The app is built around general botanical care rather than the specific requirements of cannabis cultivation, which means users need to configure everything manually and provide their own cultivation knowledge.
-
-Best for: Growers who want free or very low-cost basic plant tracking and are comfortable using the app as a simple scheduler without any cannabis-specific guidance.`,
-      },
-      {
-        heading: 'Number 4: Grow Guide AI - Cannabis Knowledge and AI Chat',
-        body: `Grow Guide AI positions itself as a cannabis growing reference and AI consultation tool, providing general growing knowledge through an AI chat interface.
-
-Strengths: The AI chat functionality allows growers to ask questions about cannabis cultivation and receive text-based guidance. For beginners with specific knowledge questions, this can be a useful reference tool. The content library covers general cultivation topics in reasonable depth.
-
-Limitations: Grow Guide AI is fundamentally a knowledge and consultation tool rather than a grow management platform. It lacks a structured grow journal, no plant-specific tracking or logging, no photo-based AI plant diagnosis (the app cannot analyze a photo of your actual plant), and no strain database. The AI chat provides general advice rather than diagnosis of your specific plant's condition. Without seeing your plant, any guidance is necessarily generic.
-
-Best for: Beginners looking for a general cannabis growing reference and question-answering tool, used alongside a separate grow management system.`,
-      },
-      {
-        heading: 'Number 5: GrowDoc - Cannabis Photo Diagnosis',
-        body: `GrowDoc is a cannabis-specific plant diagnosis app. Its store listings describe it as a "pocket-sized cannabis plant doctor" that uses a photo of a sick cannabis leaf to diagnose problems such as pests, nutrient deficiencies and toxicities, pH imbalances, nutrient lock, over- or under-watering, pathogens, and light or spray burn.
-
-Strengths: GrowDoc is purpose-built for cannabis rather than general houseplants. It adds a male/female plant scanner, a plant health meter, and a scan history, plus a reference catalogue of cannabis problems with organic solutions, images, videos and infographics. Its blog covers environment setup, growing mediums and pest management. It is free to download on iOS and Android with in-app purchases.
-
-Limitations: GrowDoc is a single-purpose diagnostic tool rather than a cultivation platform. There is no grow journal, no strain database, no stage-aware task system and no harvest window feature, so it does not track a grow or tie advice back to a specific plant's history the way MasterGrowbot AI's combined platform does. Its US App Store listing shows version 2.0.4 last updated 15 August 2023, and its Google Play listing was last updated 6 September 2023; the seller states GrowDoc is registered in Canada and intended for legal cannabis markets only.
-
-Best for: Growers who want a dedicated cannabis photo-diagnosis app and already handle journaling and grow tracking elsewhere. It supplements, but does not replace, a full cultivation platform.`,
-      },
-      {
-        heading: 'Feature Comparison: The 5 Best Cannabis Growing Apps',
-        body: 'The following table compares all five apps across the features that matter most for cannabis cultivation.',
-        bodyHtml: `<div style="overflow-x:auto;margin-top:1rem">
-<table style="width:100%;border-collapse:collapse;font-size:0.8125rem;font-family:sans-serif">
-  <thead>
-    <tr style="border-bottom:1px solid rgba(255,255,255,0.12)">
-      <th style="padding:10px 14px;text-align:left;color:rgba(255,255,255,0.4);font-weight:600;white-space:nowrap">Feature</th>
-      <th style="padding:10px 14px;text-align:center;color:#1DB954;font-weight:700">MasterGrowbot AI</th>
-      <th style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.55);font-weight:600">Hempie</th>
-      <th style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.55);font-weight:600">PLNTRK</th>
-      <th style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.55);font-weight:600">Grow Guide AI</th>
-      <th style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.55);font-weight:600">GrowDoc</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
-      <td style="padding:10px 14px;color:rgba(255,255,255,0.7);white-space:nowrap">AI Plant Diagnosis (photo)</td>
-      <td style="padding:10px 14px;text-align:center;color:#1DB954;font-weight:600">Yes - Cannabis-specific</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.5)">Chat only</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.5)">Yes - Cannabis-specific</td>
-    </tr>
-    <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
-      <td style="padding:10px 14px;color:rgba(255,255,255,0.7);white-space:nowrap">Cannabis Strain Database</td>
-      <td style="padding:10px 14px;text-align:center;color:#1DB954;font-weight:600">Yes</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-    </tr>
-    <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
-      <td style="padding:10px 14px;color:rgba(255,255,255,0.7);white-space:nowrap">Grow Journal</td>
-      <td style="padding:10px 14px;text-align:center;color:#1DB954;font-weight:600">Yes</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.6)">Yes</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.6)">Yes</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-    </tr>
-    <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
-      <td style="padding:10px 14px;color:rgba(255,255,255,0.7);white-space:nowrap">Daily Task System</td>
-      <td style="padding:10px 14px;text-align:center;color:#1DB954;font-weight:600">Yes - Personalized</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.5)">Basic reminders</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.5)">Basic reminders</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-    </tr>
-    <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
-      <td style="padding:10px 14px;color:rgba(255,255,255,0.7);white-space:nowrap">Harvest Window Feature</td>
-      <td style="padding:10px 14px;text-align:center;color:#1DB954;font-weight:600">Yes</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.35)">No</td>
-    </tr>
-    <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
-      <td style="padding:10px 14px;color:rgba(255,255,255,0.7);white-space:nowrap">iOS and Android</td>
-      <td style="padding:10px 14px;text-align:center;color:#1DB954;font-weight:600">Both</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.6)">iOS</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.6)">Both</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.6)">Both</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.6)">Both</td>
-    </tr>
-    <tr>
-      <td style="padding:10px 14px;color:rgba(255,255,255,0.7);white-space:nowrap">Pricing</td>
-      <td style="padding:10px 14px;text-align:center;color:#1DB954;font-weight:600">Pro from $7.99/wk; 3-day trial for eligible new subscribers</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.6)">Freemium</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.6)">Free / low cost</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.6)">Subscription</td>
-      <td style="padding:10px 14px;text-align:center;color:rgba(255,255,255,0.6)">Freemium</td>
-    </tr>
-  </tbody>
-</table>
-</div>`,
-      },
-      {
-        heading: 'The Verdict: Why MasterGrowbot AI Leads the Pack',
-        body: `The apps in this comparison serve genuinely different needs. If you want a simple, free diary with reminders, Hempie or PLNTRK will do that adequately. If you want a general cannabis knowledge reference with AI chat, Grow Guide AI fits that specific use case. If you want a standalone cannabis photo-diagnosis app, GrowDoc has a role.
-
-But for growers who want to improve their outcomes, reduce their losses to diagnosable problems, and build a documented system that compounds in value over multiple grow cycles, none of the alternatives come close to MasterGrowbot AI's combination of features.
-
-The critical differentiator is photo-based AI diagnosis trained specifically on cannabis. The ability to photograph a sick leaf and receive an accurate, cannabis-specific diagnosis with a treatment plan is more valuable than any amount of general growing information, because the bottleneck in most growers' outcomes is not what they know in theory. It is what they can accurately diagnose in real time.
-
-Add the strain-specific database, the harvest window detection feature, the personalized daily task system, and the structured grow journal, and MasterGrowbot AI is not competing in the same category as the other apps. It is the only complete cannabis cultivation platform among them.
-
-The $29.99 per month Pro plan pays for itself the first time it correctly identifies a problem early enough to prevent a loss. The free 3-day trial covers Pro features for eligible new subscribers, and Premium video analysis is not part of it. For growers building toward consistently excellent harvests, MasterGrowbot AI is the clear choice.
-
-For more on the specific problems MasterGrowbot AI helps you solve, read the cannabis nutrient deficiency guide, and for a full beginner setup walkthrough, see the complete indoor growing beginner guide at the MasterGrowbot AI grow guides hub.`,
+For more help, read the [cannabis nutrient deficiency guide](/grow-guides/cannabis-nutrient-deficiency-guide) and the [complete indoor growing guide for beginners](/grow-guides/how-to-grow-cannabis-indoors-beginners), or browse all [grow guides](/grow-guides).`,
       },
     ],
     faqs: [
       {
-        question: 'Is there a free cannabis growing app?',
-        answer:
-          'Several apps offer free tiers, including PLNTRK and GrowDoc, but their free features are limited to basic tracking or standalone photo diagnosis. MasterGrowbot AI offers a free 3-day trial for eligible new Pro subscribers that includes Pro features such as plant health analysis and 300 strain profiles. Premium adds video analysis and 300 more strain profiles, and Premium subscriptions do not include the trial. Check the offer shown to your account before subscribing.',
+        question: "Is there a free cannabis growing app?",
+        answer: "Yes. Bloombro lists unlimited plants, logs and reminders for free, Grow with Jane is free to use with a paid Pro plan, and GrowDoc and Grow-Buddy AI include some free AI use. MasterGrowbot AI gives you one free plant check, and eligible new Pro subscribers can try 3 days free.",
       },
       {
-        question: 'Can an app really help me grow better cannabis?',
-        answer:
-          'Yes, meaningfully so. The biggest improvements come from two app features: photo-based AI diagnosis, which catches and correctly identifies plant problems early enough to prevent serious damage, and structured grow tracking, which builds documented history that improves your decisions over multiple cycles. Growers who catch a spider mite infestation in week two of flowering versus week six have dramatically different outcomes. An app that enables early, accurate detection pays for itself on the first prevented loss.',
+        question: "Can an app really help me grow better cannabis?",
+        answer: "An app helps in two practical ways: it gives you a faster starting point when a leaf looks wrong, and it keeps a dated record so you can see what changed and when. It does not replace checking pH, feeding, light and climate yourself.",
       },
       {
-        question: 'What is the best app for cannabis plant diagnosis?',
-        answer:
-          'MasterGrowbot AI is the best app for cannabis plant diagnosis. It uses our proprietary cannabis cultivation AI, trained specifically on cannabis plant health data to identify nutrient deficiencies, pests, diseases, and environmental stress from a photograph, with cannabis-specific precision that general plant diagnosis apps lack. The diagnosis is accompanied by a step-by-step treatment plan matched to your current growth stage and growing medium.',
+        question: "What is the best app for cannabis plant diagnosis?",
+        answer: "MasterGrowbot AI, GrowDoc and Grow-Buddy AI all describe photo diagnosis for cannabis. Choose MasterGrowbot AI if you want the result saved with a care plan and re-checks, or GrowDoc if you want an offline library of plant problems. We have not run a comparative accuracy test.",
       },
       {
-        question: 'How does MasterGrowbot AI compare to other grow apps?',
-        answer:
-          'MasterGrowbot AI is the only app in this comparison that combines photo-based AI plant diagnosis, a comprehensive cannabis strain database, a harvest window detection feature, a personalized daily task system, and a structured grow journal in a single platform. Competing apps either specialize in one feature (basic tracking, general plant diagnosis, or knowledge reference) or serve a different use case entirely. For growers who want a complete cultivation tool rather than a single-feature app, MasterGrowbot AI is in a different category.',
+        question: "How does MasterGrowbot AI compare to other grow apps?",
+        answer: "MasterGrowbot AI connects photo health reports, a grow journal, daily tasks, a 7-day grow plan and strain profiles in one app on iPhone and Android. Community-focused growers may prefer Grow Guide or Grow with Jane, because MasterGrowbot AI is a private workspace rather than a social network.",
       },
     ],
     relatedSlugs: ['cannabis-ph-guide', 'cannabis-nutrient-deficiency-guide', 'how-to-grow-cannabis-indoors-beginners', 'budlabs-vs-mastergrowbot-ai'],
@@ -3689,23 +3589,26 @@ Start your free 7-day trial today and experience data-driven cultivation that ma
   // ─────────────────────────────────────────────────────────────
   {
   "slug": "best-ai-cannabis-growing-apps-2026",
-  "title": "Best AI Cannabis Growing Apps: What to Compare in 2027",
-  "h1": "Best AI Cannabis Growing Apps: What to Compare in 2027",
-  "shortDescription": "Compare AI app features, photo analysis, journals, privacy and subscription terms without relying on unverified rankings or accuracy claims.",
-  "metaTitle": "Best AI Cannabis Growing Apps 2027: Features to Compare",
-  "metaDescription": "Choosing an AI cannabis app? Compare photo analysis, journals, privacy and MasterGrowbot AI's 2027 iOS and Android plan prices before you subscribe.",
+  "title": "6 Best AI Cannabis Growing Apps of 2027, Compared",
+  "h1": "6 Best AI Cannabis Growing Apps of 2027, Compared",
+  "shortDescription": "Six AI cannabis growing apps compared on photo diagnosis, grow journals, reminders, ratings and update history, with a pick for each type of grower.",
+  "metaTitle": "6 Best AI Cannabis Growing Apps 2027 | MasterGrowbot AI",
+  "metaDescription": "Compare 6 AI cannabis growing apps for 2027 on photo diagnosis, journals, reminders and ratings. Find your fit, then try a free plant check.",
   "publishedDate": "2026-04-13T00:00:00Z",
-  "modifiedDate": "2026-12-16T00:00:00Z",
-  "intro": "MasterGrowbot AI is a focused option for growers comparing AI cannabis growing apps in 2027 because it combines photo reports, a grow journal, daily tasks, and 300 to 600 strain profiles on iOS ($99.99/yr Pro) and Android ($59.99/yr Pro). AI cannabis growing apps sell the same three jobs: turning a plant photo into an explanation, keeping observations in one place, and turning the result into a next step you can act on.\n\nBest for: home cannabis growers comparing photo diagnosis, private plant journals, and renewal pricing before committing for the 2027 season. Download MasterGrowbot AI on [iPhone](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=best-ai-cannabis-growing-apps-2026) or [Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=best-ai-cannabis-growing-apps-2026). Eligible new Pro subscribers can try 3 days free. Want fast browser checks first? Open our free [cannabis symptom checker](/cannabis-symptom-checker) or [VPD calculator](/vpd-calculator) from the [MasterGrowbot AI homepage](/).\n\nMasterGrowbot publishes this guide and develops MasterGrowbot AI, so weigh the framing accordingly. We checked our plan details and the public US App Store (v2.1.0, updated November 13, 2026, 5.0 stars across 7 ratings) and Google Play (100+ downloads, updated November 13, 2026) listings on December 16, 2026. We have not run a comparative accuracy test on any app, and this page makes no claim about growing outcomes.",
+  "modifiedDate": "2026-12-23T00:00:00Z",
+  "intro": "The best AI cannabis growing apps for 2027 are MasterGrowbot AI, GrowDoc, Grow-Buddy AI, Grow Guide, Grow with Jane and Hempie. Choose MasterGrowbot AI if you want a plant photo to become a saved report, a care plan and a follow-up you can compare. Choose GrowDoc for quick leaf scans, Grow-Buddy AI for outdoor weather alerts, and Grow Guide or Grow with Jane if community matters most.\n\nYour first plant check in MasterGrowbot AI is free on [iPhone](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=best-ai-cannabis-growing-apps-2026) and [Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=best-ai-cannabis-growing-apps-2026): take one photo and see a health score and the main finding before you subscribe. Eligible new Pro subscribers can then try 3 days free. Prefer to start in the browser? Use the free [cannabis symptom checker](/cannabis-symptom-checker) or [VPD calculator](/vpd-calculator) from [MasterGrowbot AI](/).\n\nMasterGrowbot publishes this guide and develops MasterGrowbot AI, so weigh our view accordingly. Features, ratings and update dates come from each app's public store listing, checked December 23, 2026. We did not run an accuracy test, so this page does not rank apps by accuracy.",
   "sections": [
+    {"heading":"The 6 best AI cannabis growing apps at a glance","body":"Every app below is built for cannabis, uses AI, and has a live listing on both the US App Store and Google Play. Ratings are US App Store figures read on December 23, 2026.","bodyHtml":"<div class=\"overflow-x-auto my-4\"><table class=\"w-full min-w-[720px] border-collapse border border-white/20 text-left text-sm\"><thead><tr><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">App</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">Best for</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">What the AI does</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">Journal and reminders</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">US App Store rating</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">Last updated</th></tr></thead><tbody><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\"><strong>MasterGrowbot AI</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Turning a photo into a saved report and a follow-up plan</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Photo health report, health score, grow guidance and strain guidance; short-video analysis on iPhone Premium</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Journal, saved reports, daily care tasks, 7-day grow plan</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">5.0 (7 ratings)</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Dec 23, 2026</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\"><strong>GrowDoc</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Scanning a leaf and browsing plant problems</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Leaf scan with a match score, plus an AI assistant for questions</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Grow diary, treatment tracking, re-check reminders</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">No US ratings shown</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Dec 6, 2026</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\"><strong>Grow-Buddy AI</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Outdoor growers who want weather alerts</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Photo diagnosis and chat that uses your plant history</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Journal and care calendar with reminders</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">4.5 (11 ratings)</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Nov 29, 2026</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\"><strong>Grow Guide</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Community and time-lapse videos</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">AI Plant Doctor and chat for growing advice</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Grow journal with nutrient and environment tracking</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">4.9 (137 ratings)</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Dec 12, 2026</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\"><strong>Grow with Jane</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Long-term grow logs and sharing</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Jane AI answers questions about plants and techniques</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Detailed logs, reminders, charts</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">4.1 (340 ratings)</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Nov 17, 2026</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\"><strong>Hempie</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Trying a free beta</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Photo analysis and a chat assistant</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Journal and task tracking</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">3.0 (2 ratings)</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Nov 4, 2025</td></tr></tbody></table></div>"},
+    {"heading":"What each AI grow app does best","body":"**MasterGrowbot AI.** Take one photo and you get a health score and the main finding for free, before you subscribe. Pro adds the full care plan, a journal that keeps every report, daily tasks, a 7-day grow plan that compares each re-check with the last one, and 300 strain profiles. iPhone Premium adds short-video analysis and 600 strain profiles. Get it on [iPhone](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=best-ai-cannabis-growing-apps-2026) or [Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=best-ai-cannabis-growing-apps-2026).\n\n**GrowDoc.** Rebuilt in 2026 around leaf scanning. It covers 43 plant problems, and the problem library works offline. Free daily scans are included, and Premium adds unlimited scans and a male or female plant scanner. See [GrowDoc vs MasterGrowbot AI](/grow-guides/growdoc-vs-mastergrowbot-ai).\n\n**Grow-Buddy AI.** Offers photo diagnosis, chat and a care calendar on a free tier, with paid tiers for more AI use. Its weather alerts for frost, hail and heat make the most sense for outdoor plants. See [Grow-Buddy AI vs MasterGrowbot AI](/grow-guides/grow-buddy-ai-vs-mastergrowbot-ai).\n\n**Grow Guide.** The most social option here, with a community feed, courses, contests and a time-lapse maker. Its listing describes AI chat and an AI Plant Doctor for advice.\n\n**Grow with Jane.** An established grow journal that added Jane AI. It is strongest for detailed logs, charts and public grow diaries. See [Grow with Jane vs MasterGrowbot AI](/grow-guides/grow-with-jane-vs-mastergrowbot).\n\n**Hempie.** Describes photo analysis, harvest prediction and a chatbot, and calls itself a free beta. Its last App Store update was November 2025, so check that it runs well on your phone before relying on it."},
+    {"heading":"Which AI grow app should you choose?","bodyHtml":"<div class=\"overflow-x-auto my-4\"><table class=\"w-full min-w-[720px] border-collapse border border-white/20 text-left text-sm\"><thead><tr><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">If you want to</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">Start with</th></tr></thead><tbody><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Check a sick-looking plant right now and keep the result</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">MasterGrowbot AI or GrowDoc</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">See whether a problem is getting better over a week</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">MasterGrowbot AI, for the 7-day plan with a score at each re-check</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Analyze a short plant video</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">MasterGrowbot AI Premium on iPhone</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Get frost and storm warnings outdoors</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Grow-Buddy AI</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Share your grow and talk to other growers</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Grow Guide or Grow with Jane</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Look up problems without a signal</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">GrowDoc</td></tr></tbody></table></div>","body":"If you are still not sure, run the same plant photo through two apps and compare how clearly each one explains what it sees and what to check next."},
     {
-      "heading": "Quick answer: choose by the job, not the AI label",
-      "bodyHtml": "<table><thead><tr><th>Your priority</th><th>What to compare</th><th>What to verify before subscribing</th></tr></thead><tbody><tr><td>Photo-based assistance</td><td>Photo input, explanations and follow-up context</td><td>Whether results explain uncertainty instead of presenting guesses as facts</td></tr><tr><td>A useful journal</td><td>Notes, dated photos and plant-level organization</td><td>Whether you can find earlier observations easily</td></tr><tr><td>Video features</td><td>Video support and plan restrictions</td><td>Whether the feature is included in the plan shown at checkout</td></tr><tr><td>Value for money</td><td>Billing period, renewal price and trial eligibility</td><td>The terms displayed in your own app store account</td></tr><tr><td>Privacy</td><td>Photo handling, account controls and privacy policy</td><td>What you are comfortable uploading and retaining</td></tr></tbody></table>"
+      "heading": "What to check before you subscribe to any grow app",
+      "bodyHtml": "<div class=\"overflow-x-auto my-4\"><table class=\"w-full min-w-[720px] border-collapse border border-white/20 text-left text-sm\"><thead><tr><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">Your priority</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">What to compare</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">What to verify before subscribing</th></tr></thead><tbody><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Photo-based assistance</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Photo input, explanations and follow-up context</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Whether results explain uncertainty instead of presenting guesses as facts</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">A useful journal</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Notes, dated photos and plant-level organization</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Whether you can find earlier observations easily</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Video features</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Video support and plan restrictions</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Whether the feature is included in the plan shown at checkout</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Value for money</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Billing period, renewal price and trial eligibility</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">The terms displayed in your own app store account</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Privacy</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Photo handling, account controls and privacy policy</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">What you are comfortable uploading and retaining</td></tr></tbody></table></div>"
     },
     {
       "heading": "What MasterGrowbot AI includes on iPhone and Android",
-      "body": "The table below reflects MasterGrowbot's plan details and the public US App Store and Google Play listings checked on December 16, 2026 (both listings show version updates on November 13, 2026). Prices and plan names change, and regional stores show different amounts, so treat it as a dated snapshot and confirm the offer on your device before paying.\n\nThe plan split is not the same on both platforms. The iPhone app sells Pro and Premium. The Android app lists a Pro plan only, so features that depend on Premium, including video analysis, stay an iPhone purchase as of this review.\n\nAnnual prices make the tiers easier to compare. Android Pro at $59.99 per year is $40 below iPhone Pro at $99.99 per year for a plan carrying the same name. Weekly billing is the most expensive way to keep either plan: 52 weeks at $7.99 is $415.48 per year on iPhone Pro, and 52 weeks at $6.99 is $363.48 on Android Pro. Paying monthly on iPhone Pro at $29.99 costs $359.88 over 12 months, so the $99.99 annual price saves $259.89 if you keep the subscription for the full year. Premium at $199 per year compares with $675.48 over 52 weekly charges at $12.99.",
-      "bodyHtml": "<div class=\"overflow-x-auto\"><table><thead><tr><th>Plan detail</th><th>iPhone</th><th>Android</th></tr></thead><tbody><tr><td>Plans listed</td><td>Pro and Premium</td><td>Pro only</td></tr><tr><td>Pro price</td><td>$7.99 per week, $29.99 per month or $99.99 per year</td><td>$6.99 per week or $59.99 per year</td></tr><tr><td>Premium price</td><td>$12.99 per week, $49.99 per month or $199 per year</td><td>Not listed</td></tr><tr><td>Introductory trial</td><td>Eligible new Pro subscribers can try 3 days free. Premium does not include an introductory trial.</td><td>Eligible new Pro subscribers can try 3 days free. Check the purchase screen on your device.</td></tr><tr><td>Strain profiles</td><td>300 with Pro, 600 with Premium</td><td>Check the listing for your plan</td></tr><tr><td>Video analysis</td><td>Premium feature</td><td>Not part of the listed Pro plan</td></tr><tr><td>Journal and tasks</td><td>Notes, saved reports and daily care tasks</td><td>Check the listing for your plan</td></tr></tbody></table></div>"
+      "body": "The table below reflects MasterGrowbot's plan details and the public US App Store and Google Play listings checked on December 23, 2026 (both listings show version 2.2). Prices and plan names change, and regional stores show different amounts, so treat it as a dated snapshot and confirm the offer on your device before paying.\n\nThe plan split is not the same on both platforms. The iPhone app sells Pro and Premium. The Android app lists a Pro plan only, so features that depend on Premium, including video analysis, stay an iPhone purchase as of this review.\n\nAnnual prices make the tiers easier to compare. Android Pro at $59.99 per year is $40 below iPhone Pro at $99.99 per year for a plan carrying the same name. Weekly billing is the most expensive way to keep either plan: 52 weeks at $7.99 is $415.48 per year on iPhone Pro, and 52 weeks at $6.99 is $363.48 on Android Pro. Paying monthly on iPhone Pro at $29.99 costs $359.88 over 12 months, so the $99.99 annual price saves $259.89 if you keep the subscription for the full year. Premium at $199 per year compares with $675.48 over 52 weekly charges at $12.99.",
+      "bodyHtml": "<div class=\"overflow-x-auto my-4\"><table class=\"w-full min-w-[720px] border-collapse border border-white/20 text-left text-sm\"><thead><tr><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">Plan detail</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">iPhone</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green font-semibold\">Android</th></tr></thead><tbody><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Plans listed</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Pro and Premium</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Pro only</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Pro price</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">$7.99 per week, $29.99 per month or $99.99 per year</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">$6.99 per week or $59.99 per year</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Premium price</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">$12.99 per week, $49.99 per month or $199 per year</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Not listed</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Introductory trial</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Eligible new Pro subscribers can try 3 days free. Premium does not include an introductory trial.</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Eligible new Pro subscribers can try 3 days free. Check the purchase screen on your device.</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Strain profiles</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">300 with Pro, 600 with Premium</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Check the listing for your plan</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Video analysis</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Premium feature</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Not part of the listed Pro plan</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Journal and tasks</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Notes, saved reports and daily care tasks</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70\">Check the listing for your plan</td></tr></tbody></table></div>"
     },
     {
       "heading": "What MasterGrowbot AI offers",
@@ -3733,13 +3636,14 @@ Start your free 7-day trial today and experience data-driven cultivation that ma
     },
     {
       "heading": "Try the workflow before committing",
-      "body": "Open the store page for your phone, review the current plan, and decide whether the photo and journal workflow fits your needs. [Explore MasterGrowbot AI for iOS](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=best-ai-cannabis-growing-apps-2026) or [see MasterGrowbot AI on Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=best-ai-cannabis-growing-apps-2026). Eligible new Pro subscribers can try 3 days free. During a trial, test one real workflow: photograph a plant, save the report, then find it again a week later.\n\nSources checked December 16, 2026: MasterGrowbot's plan details, the US App Store listing (v2.1.0, updated November 13, 2026, 5.0 stars across 7 ratings), and the Google Play listing (100+ downloads, updated November 13, 2026). Store descriptions and prices are written by the developer and can change. This is MasterGrowbot's own website, so the product discussion is first-party information."
+      "body": "Open the store page for your phone, review the current plan, and decide whether the photo and journal workflow fits your needs. [Explore MasterGrowbot AI for iOS](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=best-ai-cannabis-growing-apps-2026) or [see MasterGrowbot AI on Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=best-ai-cannabis-growing-apps-2026). Eligible new Pro subscribers can try 3 days free. During a trial, test one real workflow: photograph a plant, save the report, then find it again a week later.\n\nSources checked December 23, 2026: the US App Store and Google Play listings for MasterGrowbot AI (version 2.2), GrowDoc, Grow-Buddy AI, Grow Guide, Grow with Jane and Hempie. Store descriptions and prices are written by the developer and can change. This is MasterGrowbot's own website, so the product discussion is first-party information."
     }
   ],
   "faqs": [
+    {"question":"Is there a free AI app for growing cannabis?","answer":"Yes. MasterGrowbot AI gives you one free plant check with a health score and main finding before you subscribe. GrowDoc and Grow-Buddy AI list free daily or limited AI use, Grow with Jane is free to use with a paid Pro plan, and Hempie describes itself as a free beta. Check each listing for current limits."},
     {
       "question": "Which AI cannabis growing app should I choose?",
-      "answer": "Choose by your main software task, such as photo-based assistance or keeping notes and photos. Verify current platform features, privacy and subscription terms. This guide does not claim an independently tested winner."
+      "answer": "Choose MasterGrowbot AI for photo reports that turn into a saved care plan, GrowDoc for quick leaf scans, Grow-Buddy AI for outdoor weather alerts, and Grow Guide or Grow with Jane for community and detailed logs. This guide compares store listings and does not claim an independently tested winner."
     },
     {
       "question": "Does an AI app provide a confirmed plant diagnosis?",
@@ -3751,11 +3655,11 @@ Start your free 7-day trial today and experience data-driven cultivation that ma
     },
     {
       "question": "How much does MasterGrowbot AI cost?",
-      "answer": "Checked December 16, 2026, MasterGrowbot AI lists iPhone Pro at $7.99 per week, $29.99 per month or $99.99 per year, iPhone Premium at $12.99 per week, $49.99 per month or $199 per year, and Android Pro at $6.99 per week or $59.99 per year. The purchase screen on your device is the authority for the amount you will be charged and for renewal terms."
+      "answer": "Checked December 23, 2026, MasterGrowbot AI lists iPhone Pro at $7.99 per week, $29.99 per month or $99.99 per year, iPhone Premium at $12.99 per week, $49.99 per month or $199 per year, and Android Pro at $6.99 per week or $59.99 per year. The purchase screen on your device is the authority for the amount you will be charged and for renewal terms."
     },
     {
       "question": "Do the iPhone and Android plans include the same features?",
-      "answer": "No. The iPhone app lists Pro and Premium, while the Android app lists a Pro plan only as of December 16, 2026. Features tied to Premium on iPhone, including video analysis and the larger strain library, are not listed as part of the Android Pro plan. Check the listing and purchase screen for your device before subscribing for a specific feature."
+      "answer": "No. The iPhone app lists Pro and Premium, while the Android app lists a Pro plan only as of December 23, 2026. Features tied to Premium on iPhone, including video analysis and the larger strain library, are not listed as part of the Android Pro plan. Check the listing and purchase screen for your device before subscribing for a specific feature."
     },
     {
       "question": "Is the 3-day free trial available on Premium?",
