@@ -33,10 +33,31 @@
         if (Date.now() < Date.parse('2027-01-31T08:00:00Z') && !/Android/i.test(navigator.userAgent) && localStorage.getItem('mgb-offer-grow2027-closed') !== '1') document.documentElement.classList.add('nyo');
       } catch (_) {}
 
+      // Send MasterGrowbot App Store clicks to the custom product page that matches the page topic.
+      // The ids come from "Copy Link" in App Store Connect > Custom Product Pages. Other pages use the default listing.
+      var appStorePages = {
+        plant_doctor: {ppid: '56923085-78ff-4d95-b663-640dd8a5c2f1', paths: ['/cannabis-symptom-checker', 'yellow-leaves-on-cannabis-causes-and-fixes', 'brown-spots-on-cannabis-leaves', 'cannabis-leaves-curling-up-or-down', 'light-burn-vs-nutrient-burn-cannabis', 'overwatered-vs-underwatered-cannabis', 'trichomes-vs-mold-cannabis', 'cal-mag-deficiency-cannabis', 'cannabis-nutrient-deficiency-guide', 'cannabis-nutrient-lockout', 'cannabis-botrytis-bud-rot', 'cannabis-root-problems', 'powdery-mildew-cannabis-treatment', 'spider-mites-cannabis-treatment', 'best-ai-plant-diagnosis-apps-cannabis', 'how-to-take-better-cannabis-plant-diagnosis-photos', 'cannabis-plant-identifier-apps-2026', 'growdoc-vs-mastergrowbot-ai', 'picturethis-vs-mastergrowbot-ai']},
+        grow_diary: {ppid: 'a6d3cc93-fec5-42a3-abf6-ddd8650b833a', paths: ['/home-grow-journal', '/cannabis-grow-calendar', 'cannabis-grow-journal', 'best-cannabis-grow-journal-apps-2026', 'best-cannabis-grow-tracking-apps-2026', 'growdiaries-vs-mastergrowbot-ai', 'grow-with-jane-alternatives', 'grow-with-jane-vs-mastergrowbot']}
+      };
+      function matchAppStorePage(el) {
+        var path = window.location.pathname.replace(/\/$/, '');
+        for (var name in appStorePages) {
+          if (appStorePages[name].paths.some(function(p) { return path === (p.charAt(0) === '/' ? p : '/grow-guides/' + p); })) {
+            try {
+              var url = new URL(el.href);
+              if (url.hostname !== 'apps.apple.com' || !/\/id6752221060$/.test(url.pathname)) return undefined;
+              if (!url.searchParams.has('ppid')) { url.searchParams.set('ppid', appStorePages[name].ppid); el.setAttribute('href', url.href); }
+              return name;
+            } catch (_) { return undefined; }
+          }
+        }
+      }
+
       // Track CTA clicks
       document.addEventListener('click', function(e) {
         var el = e.target.closest('a[href]');
         if (!el) return;
+        var appStorePage = matchAppStorePage(el);
         var href = el.getAttribute('href');
         var location = el.getAttribute('data-cta-location') || 'navigation-or-footer';
         var params = {product_id: el.getAttribute('data-product-id') || 'mastergrowbot', link_url: href, location: location, cta_location: location, page_path: window.location.pathname,
@@ -51,6 +72,7 @@
           params.device_category = window.innerWidth < 600 ? 'mobile' : window.innerWidth < 900 ? 'tablet' : 'desktop';
         }
         if (linkHost === 'apps.apple.com') {
+          params.app_store_page = appStorePage || 'default';
           gtag('event', 'ios_app_click', params);
         } else if (linkHost === 'play.google.com') {
           gtag('event', 'android_app_click', params);
