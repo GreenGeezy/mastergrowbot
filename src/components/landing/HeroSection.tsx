@@ -43,12 +43,12 @@ export default function HeroSection() {
       <div className="premium-wrap mg-hero-content">
         <div className="mg-hero-copy">
           <p className="mg-hero-eyebrow"><span className="mg-pulse" aria-hidden="true"/>Your AI master grower, in your pocket</p>
-          <h1 id="hero-title">Know what to check.<br/><em>Grow with confidence.</em></h1>
-          <p className="mg-hero-lede">Snap a photo of your cannabis plant. Get an AI report on what to check next, then keep every observation in one grow journal.</p>
+          <h1 id="hero-title">Catch plant problems <em>before they cost your harvest.</em></h1>
+          <p className="mg-hero-lede">Snap a photo of your cannabis plant to identify pests, disease, deficiencies and harvest timing. Then get a clear action plan built for your grow.</p>
           <AppActions/>
           <ul className="mg-hero-trust" aria-label="Why growers download MasterGrowbot AI">
             <li><span className="mg-stars" aria-hidden="true">{Array.from({length:5},(_,i)=><Star key={i} size={14} fill="currentColor"/>)}</span><strong>5.0</strong>&nbsp;on the App Store</li>
-            <li><Check size={15} aria-hidden="true"/>Free download</li>
+            <li><Check size={15} aria-hidden="true"/>First plant check free</li>
             <li><Check size={15} aria-hidden="true"/>iPhone &amp; Android</li>
           </ul>
           <div className="mg-hero-qr" role="group" aria-labelledby="hero-qr-title">
@@ -59,7 +59,7 @@ export default function HeroSection() {
             </div>
             <p id="hero-qr-title" className="mg-hero-qr-title"><strong>On a computer?</strong> Scan with your phone camera. It opens the right store for your phone.<span className="mg-hero-qr-platforms"><PlatformIcon platform="ios"/>iPhone<PlatformIcon platform="android"/>Android</span></p>
           </div>
-          <p className="mg-hero-terms">Photo analysis and journal tools require a subscription. Your app store shows current prices and trial eligibility.</p>
+          <p className="mg-hero-terms">Your first plant check is free. Full care plans and the grow journal require a subscription. Your app store shows current prices and trial eligibility.</p>
           <WebProInvite location="homepage-hero" align="left" />
         </div>
       </div>

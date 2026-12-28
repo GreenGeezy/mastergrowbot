@@ -18,7 +18,7 @@ export default function Index() {
     <>
       <SEOHead
         title="MasterGrowbot AI: Cannabis Growing App | AI Plant Diagnosis | iOS & Android"
-        description="Keep plant photos, AI observations and your grow journal together with MasterGrowbot AI on iOS and Android. Eligible new Pro subscribers can try 3 days free."
+        description="Find out what's wrong with your cannabis plant from one photo. Your first plant check is free. Grow journal, strain tips and daily tasks on iOS and Android."
         canonicalUrl="https://www.mastergrowbot.com/"
       />
       <Helmet>
