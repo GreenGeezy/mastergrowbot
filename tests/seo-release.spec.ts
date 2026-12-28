@@ -220,7 +220,7 @@ test('AI plant diagnosis guide targets rising diagnosis-app intent', async ({ pa
   await expect(page.locator('article')).toContainText('guidance, not certainty');
 
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(s => JSON.parse(s));
-  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-09-23');
+  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-28');
   for (const href of [
     '/grow-tech',
     '/grow-guides/cannabis-plant-identifier-apps-2026',

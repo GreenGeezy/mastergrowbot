@@ -351,7 +351,7 @@ export default function GrowGuideArticle() {
                 <h2 className="text-xl sm:text-2xl font-bold text-white font-sans mb-4 leading-snug">
                   {section.heading}
                 </h2>
-                <GuideContent>{section.bodyHtml ?? section.body ?? ''}</GuideContent>
+                <GuideContent>{[section.body, section.bodyHtml].filter(Boolean).join('\n\n')}</GuideContent>
                 {vpdMention && i === Math.min(1, guide.sections.length - 1) && <div className="mt-8"><VpdAppCompact location="article-mid" {...vpdMention} /></div>}
                 {isLensIntent && /compar|options/i.test(section.heading) && <LensOfferLink location={`${guide.slug}:comparison`} />}
               </motion.section>
