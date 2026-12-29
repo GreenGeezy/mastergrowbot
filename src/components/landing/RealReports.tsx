@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { AppPlatformButtons } from '@/components/landing/cta';
 
 /**
@@ -91,9 +91,9 @@ export const realReports: Report[] = [
 ];
 
 const scoreTone = (score: number) =>
-  score >= 80 ? { text: 'text-landing-green', ring: 'border-landing-green/40 bg-landing-green/10' }
-  : score >= 60 ? { text: 'text-yellow-400', ring: 'border-yellow-400/40 bg-yellow-400/10' }
-  : { text: 'text-orange-400', ring: 'border-orange-400/40 bg-orange-400/10' };
+  score >= 80 ? { text: 'text-landing-green' }
+  : score >= 60 ? { text: 'text-yellow-400' }
+  : { text: 'text-orange-400' };
 
 interface RealReportsProps {
   campaign: string;
@@ -120,6 +120,17 @@ export default function RealReports({
   const report = list.find((r) => r.key === active) ?? list[0];
   const tone = scoreTone(report.healthScore);
   const Heading = headingLevel;
+
+  // Scan the photo the first time it is seen and each time another photo is chosen.
+  const stage = useRef<HTMLDivElement>(null);
+  const [scanned, setScanned] = useState<string | null>(null);
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setScanned(active); } }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [active]);
 
   return (
     <section className={`px-4 sm:px-6 py-14 sm:py-20 ${className}`} aria-labelledby={`real-reports-${location}`}>
@@ -149,8 +160,9 @@ export default function RealReports({
           </div>
         )}
 
-        <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
+        <div ref={stage} className={`report-stage mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6 ${scanned === report.key ? 'is-scanning' : ''}`}>
           <figure className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
+            <div className="report-photo flex flex-1 flex-col lg:min-h-0">
             <img
               src={report.image}
               alt={report.alt}
@@ -160,6 +172,8 @@ export default function RealReports({
               decoding="async"
               className="aspect-[4/3] w-full flex-1 object-cover lg:aspect-auto lg:min-h-0"
             />
+            <span key={report.key} className="scan-pass" aria-hidden="true"><span className="scan-corners"><i /><i /><i /><i /></span></span>
+            </div>
             <figcaption className="flex items-center gap-2 px-5 py-3.5 text-sm text-white/60 font-sans">
               <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white/70">The photo</span>
               {report.photoNote}
@@ -172,7 +186,8 @@ export default function RealReports({
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-landing-green font-sans">The MasterGrowbot AI report</p>
                 <p className="mt-2 text-xl sm:text-2xl font-bold leading-snug text-white font-sans">{report.diagnosis}</p>
               </div>
-              <div className={`flex h-20 w-20 flex-shrink-0 flex-col items-center justify-center rounded-2xl border ${tone.ring}`}>
+              <div key={report.key} className={`score-ring ${tone.text}`} style={{ '--score': report.healthScore } as CSSProperties}>
+                <svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="39" pathLength={100} /><circle cx="44" cy="44" r="39" pathLength={100} /></svg>
                 <span className={`text-3xl font-bold leading-none font-sans ${tone.text}`}>{report.healthScore}</span>
                 <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider text-white/55 font-sans">Health</span>
               </div>

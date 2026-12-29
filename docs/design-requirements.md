@@ -10,3 +10,11 @@
 - Hero starts with grower POV photo capture, then symptoms, then custom report/help. Preserve the complete narrated v7 video; never substitute a yellow-leaf-only starting state.
 - Keep hero opening text and controls above the fold at standard mobile/desktop viewports. New background face must remain unobstructed; latest background asset is app-background-v3.
 - Mobile motion uses a separately cropped portrait video matching the poster, so switching from poster to playback does not move the face beneath copy.
+
+## 3D and motion (December 29, 2026)
+
+- One 3D cannabis plant is used across the site and always does a job: it grows and is scanned above the homepage download buttons, shows the chosen symptoms in the symptom checker, and matches the current week in the grow calendar. GrowTech has a 3D cutaway of the tent kit. Do not add 3D that is only decoration.
+- Code lives in `src/components/three-d/` (plain WebGL, no 3D library). Scenes load only when near the screen, draw only while visible, lower their resolution on slow devices, and fall back to the still images in `public/images/3d/`.
+- The kit scene must match the real package: 32W light in the 2×2, 100W light and speed controller in the 4×4. Plants are for scale and the "not included" line stays.
+- Outfit is the site typeface because it matches the app. It is self-hosted at `public/fonts/`. Guide body text uses the reader's system font.
+- Shared finish (type, header, card light, scroll motion) is in `src/site-polish.css`. Everything respects reduced motion.

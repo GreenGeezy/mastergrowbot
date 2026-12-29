@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen, Check, Lightbulb, Mail, Truck } from "lucide-react";
 import { alphaGrowKits, alphaGrowTents, canPurchaseGrowTech, planIds, type AlphaGrowVariant } from "@/data/growTechProducts";
 import { trackEvent, trackGrowTechSelectItem } from "@/lib/analytics";
+import KitExplorer from "@/components/three-d/KitExplorer";
 
 function VariantCard({ variants, kicker, title, pitch, ribbon, featured = false }: {
   variants: AlphaGrowVariant[]; kicker: string; title: string; pitch: string; ribbon?: string; featured?: boolean;
@@ -58,6 +59,7 @@ export default function GrowSetupShop() {
         <VariantCard variants={alphaGrowTents} kicker="GROW TENT" title="The grow tent"
           pitch="Already have a light or fan? Start with a light-tight, reflective tent and build around it." />
       </div>
+      <KitExplorer />
       <p className="gs-compare">Not sure which? Start with the <a href="#grow-tent-kit">2×2 kit</a> for your first grow. Already own a light? Grab the <a href="#grow-tent">tent</a> and add the <a href="#grow-light">AG1000</a>.</p>
     </div>
   </section>;

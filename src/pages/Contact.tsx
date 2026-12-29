@@ -6,7 +6,7 @@ import SEOHead from '@/components/SEOHead';
 const FAQS = [
   {
     q: 'What makes MasterGrowbot AI different from other growing apps?',
-    a: 'MasterGrowbot AI is built specifically for cannabis cultivation from the ground up — not a generic plant app adapted for cannabis. It combines AI-powered photo diagnosis, a personalized daily task system, strain-specific grow coaching, VPD tracking, and a full grow journal in one place. The AI is trained on cannabis-specific data so diagnoses are accurate for the unique challenges of cannabis cultivation.',
+    a: 'MasterGrowbot AI is built specifically for cannabis cultivation from the ground up, not a generic plant app adapted for cannabis. It combines AI-powered photo diagnosis, a personalized daily task system, strain-specific grow coaching, VPD tracking, and a full grow journal in one place. The AI is trained on cannabis-specific data so diagnoses are accurate for the unique challenges of cannabis cultivation.',
   },
   {
     q: "What's included in the free 3-day trial?",
@@ -22,7 +22,7 @@ const FAQS = [
   },
   {
     q: 'Can I use MasterGrowbot AI for both indoor and outdoor grows?',
-    a: 'Yes — MasterGrowbot AI is designed for all growing environments including indoor tents, greenhouses, and outdoor plots. Set up your grow profile with your environment details and the AI tailors all recommendations, feeding schedules, and task reminders specifically to your setup.',
+    a: 'Yes. MasterGrowbot AI is designed for all growing environments including indoor tents, greenhouses, and outdoor plots. Set up your grow profile with your environment details and the AI tailors all recommendations, feeding schedules, and task reminders specifically to your setup.',
   },
   {
     q: 'How do I manage or cancel my subscription?',
@@ -34,7 +34,7 @@ export default function Contact() {
   const [state, handleSubmit] = useForm('mrerazdy');
 
   return (
-    <div className="min-h-screen bg-[#0f1117] flex flex-col">
+    <div className="min-h-screen bg-black flex flex-col">
       <SEOHead
         title="Contact & Support | MasterGrowbot AI"
         description="Get support for MasterGrowbot AI. Email support@mastergrowbot.com for help with your iOS or Android cannabis growing app, subscriptions, and account questions."
@@ -58,7 +58,7 @@ export default function Contact() {
             Contact & Support
           </h1>
           <p className="text-white/50 text-base">
-            MasterGrowbot AI — AI Cannabis Cultivation Assistant
+            MasterGrowbot AI, your AI cannabis cultivation assistant
           </p>
           <div className="flex justify-center gap-3 mt-4">
             <a
@@ -79,7 +79,7 @@ export default function Contact() {
         </div>
 
         {/* Primary Email CTA */}
-        <div className="text-center p-8 sm:p-10 bg-[#1a1e26] border border-landing-green/25 rounded-2xl mb-8 shadow-[0_0_40px_rgba(29,185,84,0.05)]">
+        <div className="text-center p-8 sm:p-10 bg-white/[0.045] border border-landing-green/25 rounded-2xl mb-8 shadow-[0_0_40px_rgba(29,185,84,0.05)]">
           <p className="text-white/45 text-sm mb-3">Email us anytime</p>
           <a
             href="mailto:support@mastergrowbot.com"
@@ -94,15 +94,15 @@ export default function Contact() {
 
         {/* Quick info row */}
         <div className="grid grid-cols-3 gap-3 mb-10">
-          <div className="p-4 bg-[#1a1e26] border border-white/[0.06] rounded-xl text-center">
+          <div className="p-4 bg-white/[0.045] border border-white/[0.06] rounded-xl text-center">
             <p className="text-white/35 text-xs mb-1">App</p>
             <p className="text-white text-sm font-semibold">MasterGrowbot AI</p>
           </div>
-          <div className="p-4 bg-[#1a1e26] border border-white/[0.06] rounded-xl text-center">
+          <div className="p-4 bg-white/[0.045] border border-white/[0.06] rounded-xl text-center">
             <p className="text-white/35 text-xs mb-1">Platforms</p>
             <p className="text-white text-sm font-semibold">iOS & Android</p>
           </div>
-          <div className="p-4 bg-[#1a1e26] border border-white/[0.06] rounded-xl text-center">
+          <div className="p-4 bg-white/[0.045] border border-white/[0.06] rounded-xl text-center">
             <p className="text-white/35 text-xs mb-1">Support</p>
             <p className="text-white text-sm font-semibold">Always Here</p>
           </div>
@@ -132,7 +132,7 @@ export default function Contact() {
                   name="name"
                   required
                   placeholder="Your name"
-                  className="w-full px-4 py-3 rounded-xl bg-[#1a1e26] border border-white/10 text-white placeholder-white/25 text-sm focus:outline-none focus:border-landing-green/50 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white/[0.045] border border-white/10 text-white placeholder-white/25 text-sm focus:outline-none focus:border-landing-green/50 transition-colors"
                 />
                 <ValidationError
                   prefix="Name"
@@ -152,7 +152,7 @@ export default function Contact() {
                   name="email"
                   required
                   placeholder="you@example.com"
-                  className="w-full px-4 py-3 rounded-xl bg-[#1a1e26] border border-white/10 text-white placeholder-white/25 text-sm focus:outline-none focus:border-landing-green/50 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white/[0.045] border border-white/10 text-white placeholder-white/25 text-sm focus:outline-none focus:border-landing-green/50 transition-colors"
                 />
                 <ValidationError
                   prefix="Email"
@@ -172,7 +172,7 @@ export default function Contact() {
                   required
                   rows={5}
                   placeholder="Describe your issue or question..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#1a1e26] border border-white/10 text-white placeholder-white/25 text-sm focus:outline-none focus:border-landing-green/50 transition-colors resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-white/[0.045] border border-white/10 text-white placeholder-white/25 text-sm focus:outline-none focus:border-landing-green/50 transition-colors resize-none"
                 />
                 <ValidationError
                   prefix="Message"
@@ -205,7 +205,7 @@ export default function Contact() {
           <h2 className="text-lg font-semibold text-white mb-5">Common Questions</h2>
           <div className="space-y-3">
             {FAQS.map((item, i) => (
-              <div key={i} className="p-5 bg-[#1a1e26] border border-white/[0.06] rounded-xl">
+              <div key={i} className="p-5 bg-white/[0.045] border border-white/[0.06] rounded-xl">
                 <p className="text-white font-medium text-sm mb-2">{item.q}</p>
                 <p className="text-white/50 text-sm leading-relaxed">{item.a}</p>
               </div>
@@ -214,7 +214,7 @@ export default function Contact() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="text-center p-6 bg-[#1a1e26] border border-white/[0.06] rounded-2xl">
+        <div className="text-center p-6 bg-white/[0.045] border border-white/[0.06] rounded-2xl">
           <div className="flex items-center justify-center gap-2 mb-1">
             <img
               src="/images/app-icon.png"

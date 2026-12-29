@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { AppActions } from "./HeroSection";
 import { appStoreUrl, playStoreUrl } from "./ctaLinks";
 import { appFaqs } from "@/data/appFaqs";
+import PlantFinale from "@/components/three-d/PlantFinale";
 import { trackEvent } from "@/lib/analytics";
 import WebProInvite from "@/components/web-pro/WebProInvite";
 
@@ -95,6 +96,7 @@ export default function FeatureSection() {
         id="download"
         className="premium-section premium-wrap premium-final"
       >
+        <PlantFinale />
         <p className="premium-eyebrow">YOUR NEXT GROW STARTS HERE</p>
         <h2>
           Snap a photo.

@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { publicPageLoaders, type InitialPage } from '@/lib/publicRoutes';
 import RouteLoadBoundary from './components/RouteLoadBoundary';
+import SurfaceLight from './components/three-d/SurfaceLight';
 import { captureGrowTechAttribution } from "@/lib/growTechAttribution";
 
 function CampaignCapture() {
@@ -78,6 +79,7 @@ const App = ({ initialPage }: { initialPage?: InitialPage }) => {
   const LensKit = initialPage?.key === 'LensKit' ? initialPage.component : LazyLensKit;
   return (
     <TooltipProvider>
+      <SurfaceLight />
       <Toaster />
       <Sonner />
       <>

@@ -1,7 +1,7 @@
 .premium-site { --mint:#bbf77b; --ink:#080e0c; background:#080e0c; color:#f4f3e9; }
 .premium-site .premium-hero { background:#080e0c; padding-top:150px; }
 .premium-site .premium-hero::before,.premium-site .premium-hero::after { display:none; }
-.premium-site .premium-hero h1 { font-size:clamp(42px,5.3vw,78px); line-height:1.04; letter-spacing:-.065em; }
+.premium-site .premium-hero h1 { font-size:clamp(42px,5.3vw,78px); line-height:1.04; letter-spacing:-.033em; }
 .premium-site .premium-hero h1 em { color:#bbf77b; font-style:normal; }
 .premium-site .premium-button,.gt-shop .gt-button { border-radius:10px; background:#bbf77b; color:#11200d; box-shadow:none; }
 .premium-site .premium-button.secondary { background:transparent; color:#f4f3e9; border:1px solid #ffffff30; }
@@ -20,7 +20,7 @@
 .gt-shop .gt-hero { background:#080e0c; }
 .gt-shop .gt-hero-visual { border-radius:24px; overflow:hidden; border:1px solid #ffffff26; }
 .gt-shop .gt-hero-visual>picture>img { display:block; width:100%; height:100%; min-height:520px; object-fit:cover; }
-.gt-shop .gt-hero-copy h1 { font-size:clamp(42px,5.3vw,76px); letter-spacing:-.065em; }
+.gt-shop .gt-hero-copy h1 { font-size:clamp(42px,5.3vw,76px); letter-spacing:-.033em; }
 .gt-shop .gt-hero-price { padding:20px 0; border-top:1px solid #ffffff20; }
 .gt-shop .gt-light-section { background:#101a15; }
 .gt-shop .gt-assurance { background:#111b15; border-block:1px solid #ffffff16; }

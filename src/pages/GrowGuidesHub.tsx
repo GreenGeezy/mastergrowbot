@@ -184,7 +184,7 @@ export default function GrowGuidesHub() {
                 >
                   <Link
                     to={`/grow-guides/${guide.slug}`}
-                    className="group block h-full rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-transparent hover:border-landing-green/30 hover:from-white/[0.07] transition-all duration-300 p-6 space-y-4"
+                    className="lit group block h-full rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-transparent hover:border-landing-green/30 hover:from-white/[0.07] transition-all duration-300 p-6 space-y-4"
                   >
                     <div className="flex items-start gap-3">
                       <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-landing-green/10 flex items-center justify-center">

@@ -1,11 +1,11 @@
 /* VPD Calculator AI: pine, lime and ivory, taken from the app itself. */
-.vpa-page, .vpa-band, .vpa-side, .vpa-home, .vpa-compact, .vpa-navbtn, .vpa-menu, .vpa-store, .vpa-qr, .vpa-alt { --vp-pine: #06201a; --vp-deep: #041511; --vp-panel: #0b2c24; --vp-lime: #ceef94; --vp-lime-2: #e2fbb4; --vp-ivory: #f7f6ee; --vp-ink: #0b2520; --vp-soft: #b4c9bf; font-family: 'Space Grotesk', system-ui, sans-serif; }
+.vpa-page, .vpa-band, .vpa-side, .vpa-home, .vpa-compact, .vpa-navbtn, .vpa-menu, .vpa-store, .vpa-qr, .vpa-alt { --vp-pine: #06201a; --vp-deep: #041511; --vp-panel: #0b2c24; --vp-lime: #ceef94; --vp-lime-2: #e2fbb4; --vp-ivory: #f7f6ee; --vp-ink: #0b2520; --vp-soft: #b4c9bf; font-family: Outfit, 'Outfit Fallback', system-ui, sans-serif; }
 /* The shared header is see-through; keep it readable over the ivory sections. */
 .vpa-page > nav.sticky { background: rgba(4, 21, 17, .94); }
 .vpa-page { background: var(--vp-deep); color: var(--vp-ivory); overflow-x: clip; }
 .vpa-page em, .vpa-home em { font-style: normal; color: var(--vp-lime) !important; }
 .vpa-wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-.vpa-page h2 { font-size: clamp(32px, 4.3vw, 54px); line-height: 1.06; font-weight: 700; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.vpa-page h2 { font-size: clamp(32px, 4.3vw, 54px); line-height: 1.06; font-weight: 700; letter-spacing: -.018em; margin: 0; text-wrap: balance; }
 
 /* Shared parts */
 .vpa-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; font-weight: 600; color: var(--vp-lime); }
@@ -38,7 +38,7 @@
 .vpa-hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .85; }
 .vpa-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 21, 17, .86) 0%, rgba(4, 21, 17, .55) 48%, rgba(4, 21, 17, .15) 100%), linear-gradient(180deg, transparent 65%, var(--vp-deep) 100%); }
 .vpa-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
-.vpa-page h1 { font-size: clamp(40px, min(5.6vw, 9.4vh), 74px); line-height: 1.02; font-weight: 700; letter-spacing: -.045em; margin: 18px 0 20px; text-wrap: balance; }
+.vpa-page h1 { font-size: clamp(40px, min(5.3vw, 9vh), 70px); line-height: 1.02; font-weight: 700; letter-spacing: -.034em; margin: 18px 0 20px; text-wrap: balance; }
 .vpa-lede { margin: 0; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: #dbe7e0; max-width: 540px; }
 .vpa-hero-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 28px; }
 .vpa-hero-scan { margin-top: 26px; padding-top: 24px; border-top: 1px solid rgba(206, 239, 148, .18); max-width: 470px; }
@@ -51,7 +51,7 @@
 .vpa-halo .is-zone { stroke: var(--vp-lime); animation-delay: 1.2s; animation-duration: .9s; filter: drop-shadow(0 0 14px rgba(206, 239, 148, .8)); }
 .vpa-chip { position: absolute; z-index: 2; padding: 13px 18px; border-radius: 18px; background: rgba(6, 32, 26, .82); border: 1px solid rgba(206, 239, 148, .35); backdrop-filter: blur(16px); box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .8); animation: vpa-rise .7s .5s cubic-bezier(.2, .8, .2, 1) both; }
 .vpa-chip small, .vpa-chip span { display: block; font-size: 13px; color: var(--vp-soft); }
-.vpa-chip b { display: block; font-size: 28px; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.vpa-chip b { display: block; font-size: 28px; line-height: 1.15; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
 .vpa-chip b i { font-style: normal; font-size: 14px; font-weight: 500; letter-spacing: 0; margin-left: 5px; color: var(--vp-soft); }
 .vpa-chip-a { left: 0; top: 17%; min-width: 146px; }
 .vpa-chip-a span { font-weight: 700; color: var(--vp-lime); transition: color .3s; }
@@ -75,12 +75,12 @@
 .vpa-seg button[aria-pressed=true] { background: #fff; color: var(--vp-ink); box-shadow: 0 2px 8px rgba(6, 32, 26, .16); }
 .vpa-page .vpa-seg button:focus-visible, .vpa-page .vpa-move button:focus-visible, .vpa-light a:focus-visible { outline: 3px solid #3c7016; outline-offset: 2px; }
 .vpa-range span { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; font-weight: 600; }
-.vpa-range b { font-size: 26px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.vpa-range b { font-size: 26px; font-weight: 700; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
 .vpa-range input { width: 100%; height: 32px; margin-top: 6px; accent-color: #14463a; cursor: pointer; }
 .vpa-move { margin-top: auto; min-height: 172px; padding: 20px 22px; border-radius: 20px; background: #eef3e2; }
 .vpa-move small { font-size: 14px; font-weight: 600; color: #41584f; }
 .vpa-move p { margin: 6px 0 0; font-size: 16px; line-height: 1.45; }
-.vpa-move p b { display: block; font-size: 26px; letter-spacing: -.03em; line-height: 1.2; }
+.vpa-move p b { display: block; font-size: 26px; letter-spacing: -.015em; line-height: 1.2; }
 .vpa-move button { margin-top: 14px; min-height: 46px; padding: 0 24px; border-radius: 13px; background: #14463a; color: #fff; font-weight: 700; font-size: 16px; transition: transform .15s, background .2s; }
 .vpa-move button:hover { background: #1b5a4a; }
 .vpa-move button:active { transform: scale(.97); }
@@ -101,7 +101,7 @@
 .vpa-dial .vpa-dial-vein { stroke: var(--vp-ink); stroke-width: 1.8; }
 .vpa-dial text { text-anchor: middle; fill: var(--vp-ivory); }
 .vpa-dial-label { font-size: 15px; opacity: .8; }
-.vpa-dial-value { font-size: 58px; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.vpa-dial-value { font-size: 58px; font-weight: 700; letter-spacing: -.022em; font-variant-numeric: tabular-nums; }
 .vpa-demo-cta { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
 .vpa-demo-cta p { margin: 0; font-size: clamp(19px, 2vw, 24px); font-weight: 600; letter-spacing: -.02em; }
 .vpa-light .vpa-store { background: #14463a; color: #fff !important; box-shadow: 0 18px 36px -16px rgba(6, 32, 26, .7); }
@@ -112,7 +112,7 @@
 .vpa-stakes article:first-child { border-radius: 26px 0 0 26px; }
 .vpa-stakes article:last-child { border-radius: 0 26px 26px 0; background: #44290f; }
 .vpa-stakes article.is-in { padding: 46px 34px; border-radius: 26px; background: var(--vp-lime); color: var(--vp-ink); box-shadow: 0 30px 70px -25px rgba(206, 239, 148, .5); z-index: 1; }
-.vpa-stakes b { font-size: 24px; letter-spacing: -.03em; }
+.vpa-stakes b { font-size: 24px; letter-spacing: -.015em; }
 .vpa-stakes .is-in b { font-size: 34px; }
 .vpa-stakes article p { margin: 8px 0 0; font-size: 17px; line-height: 1.5; }
 
@@ -155,7 +155,7 @@
 .vpa-price-card { padding: clamp(26px, 3.4vw, 42px); border-radius: 30px; background: linear-gradient(165deg, #145041, var(--vp-pine) 70%); box-shadow: 0 0 0 1px rgba(206, 239, 148, .3), 0 50px 100px -50px rgba(206, 239, 148, .5); }
 .vpa-price-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
 .vpa-price-main p { margin: 0; font-size: 18px; }
-.vpa-price-main b { font-size: clamp(48px, 5vw, 64px); letter-spacing: -.05em; line-height: 1; }
+.vpa-price-main b { font-size: clamp(48px, 5vw, 64px); letter-spacing: -.025em; line-height: 1; }
 .vpa-price-main span { padding: 7px 14px; border-radius: 999px; background: var(--vp-lime); color: var(--vp-ink); font-size: 14px; font-weight: 700; }
 .vpa-price-sub { margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: #cbdad2; }
 .vpa-price-card .vpa-store { width: 100%; margin-top: 26px; }
@@ -186,7 +186,7 @@
 .vpa-band-copy { padding: 28px 22px; text-align: left; }
 .vpa-brand { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 15px; font-weight: 600; color: var(--vp-lime); }
 .vpa-brand img { border-radius: 10px; }
-.vpa-band .vpa-band-title { margin: 16px 0 0; font-size: 27px; line-height: 1.12; font-weight: 700; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+.vpa-band .vpa-band-title { margin: 16px 0 0; font-size: 27px; line-height: 1.12; font-weight: 700; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
 .vpa-band-body { margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: #dbe7e0; }
 .vpa-band .vpa-store { margin-top: 22px; }
 .vpa-band-buy { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 24px; }
@@ -220,7 +220,7 @@
 
 /* Article sidebar */
 .vpa-side { padding: 22px; border-radius: 22px; background: linear-gradient(170deg, #124538, var(--vp-pine) 65%); box-shadow: 0 0 0 1px rgba(206, 239, 148, .3); color: var(--vp-ivory); }
-.vpa-side-title { margin: 14px 0 16px; font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -.03em; }
+.vpa-side-title { margin: 14px 0 16px; font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; }
 .vpa-side .vpa-qr { flex-direction: column; align-items: flex-start; gap: 10px; }
 .vpa-side .vpa-store { width: 100%; margin-top: 16px; min-height: 56px; }
 .vpa-side .vpa-more { margin-top: 4px; font-size: 15px; }

@@ -12,6 +12,8 @@ import { AppPlatformButtons } from '@/components/landing/cta';
 import WebProInvite from '@/components/web-pro/WebProInvite';
 import { VpdAppCompact } from '@/components/vpd-app/VpdAppParts';
 import { appStoreUrl, playStoreUrl } from '@/components/landing/ctaLinks';
+import PlantStage from '@/components/three-d/PlantStage';
+import type { PlantSymptom } from '@/components/three-d/plantScene';
 
 // This tool runs entirely in the visitor's browser. It makes no network or AI calls,
 // so it costs nothing to run and cannot be abused to spend API credits.
@@ -41,6 +43,12 @@ const SYMPTOMS: { key: Symptom; label: string }[] = [
   { key: 'powder', label: 'White powdery patches' },
   { key: 'specks', label: 'Tiny pale specks or webbing' },
 ];
+
+/** How each choice looks on the 3D plant. */
+const ON_PLANT: Record<Symptom, PlantSymptom> = {
+  interveinal: 'interveinal', yellowAll: 'yellow', spots: 'spots', tips: 'tips', edges: 'edges', curlUp: 'curlup',
+  claw: 'claw', droop: 'droop', bleach: 'pale', purple: 'purple', powder: 'powdery', specks: 'specks',
+};
 
 type Cause = {
   name: string;
@@ -298,6 +306,8 @@ export default function SymptomChecker() {
             </div>
           </div>
 
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-7">
+          <div>
           <div className="mb-7">
             <p className={`${labelClass} mb-3`}>Step 1. Where is the problem?</p>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -335,6 +345,17 @@ export default function SymptomChecker() {
                 </button>
               ))}
             </div>
+          </div>
+
+          </div>
+          <figure className="d3-check order-first lg:order-none lg:self-start">
+            <PlantStage
+              growth={0.5} focus zone={location} symptoms={symptoms.map((s) => ON_PLANT[s])}
+              poster="/images/3d/plant-veg.webp"
+              label={symptoms.length ? `3D cannabis plant showing: ${SYMPTOMS.filter((s) => symptoms.includes(s.key)).map((s) => s.label.toLowerCase()).join(', ')}` : '3D cannabis plant with healthy green leaves'}
+            />
+            <figcaption className="font-sans">{symptoms.length ? 'This is what you picked. Does your plant look like this?' : 'Tap what you see and this plant changes to match.'}</figcaption>
+          </figure>
           </div>
 
           {/* Results */}

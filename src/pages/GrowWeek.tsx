@@ -11,6 +11,7 @@ import {
 } from './growWeek/growWeekData';
 import type { LogEntry, Medium, Plan, Profile, Saved } from './growWeek/growWeekData';
 import { drawPlanCard } from './growWeek/planCard';
+import PlantStage from '@/components/three-d/PlantStage';
 import './growWeek/grow-week.css';
 
 const title = 'Cannabis Grow Calendar, Week by Week | MasterGrowbot AI';
@@ -23,6 +24,13 @@ const faqs = [
 ];
 
 type Mode = 'example' | 'mine';
+/** How far along the 3D plant is for this plan: 0 is a sprout, 1 is ready to harvest. */
+const STAGE_GROWTH: Record<string, [number, number]> = { seedling: [0.07, 0.2], veg: [0.2, 0.5], stretch: [0.5, 0.68], bulk: [0.71, 0.86], ripen: [0.87, 1], dry: [1, 1], cure: [1, 1] };
+function plantGrowth(plan: Plan) {
+  if (plan.beforeStart || !plan.current) return 0.05;
+  const { phase, start, end } = plan.current; const [a, b] = STAGE_GROWTH[phase];
+  return Math.round((a + (b - a) * Math.min(1, (plan.day - start) / Math.max(1, end - start))) * 1000) / 1000;
+}
 const blankEntry = (date: string): LogEntry => ({ date, tempF: '', rh: '', ph: '', note: '' });
 
 export default function GrowWeek() {
@@ -257,6 +265,10 @@ export default function GrowWeek() {
               <h2 id="result-title" className="gw-now-title">{plan.beforeStart ? 'Not sprouted yet' : phase ? <>Week {plan.week}<span>{phase.label}</span></> : 'Past the cure window'}</h2>
               {phase && plan.flowerWeek && ['stretch', 'bulk', 'ripen'].includes(phase.id) && <p className="gw-fw">Flower week {plan.flowerWeek}{p.type === 'photo' ? ` of about ${plan.flowerTotal}` : ''}{p.type === 'auto' ? ' (estimated for autoflowers)' : ''}</p>}
               {plan.warnings.map(w => <p key={w} className="gw-warn">{w}</p>)}
+              {phase && <figure className="d3-week">
+                <PlantStage theme="paper" growth={plantGrowth(plan)} poster="/images/3d/plant-stretch.webp" label={`3D illustration of a cannabis plant in ${phase.label.toLowerCase()}`} />
+                <figcaption>{phase.id === 'dry' || phase.id === 'cure' ? 'A typical plant at harvest' : 'A typical plant at this stage'}</figcaption>
+              </figure>}
             </div>
 
             <Timeline plan={plan} />

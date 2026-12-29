@@ -14,7 +14,7 @@
 .ef-kicker { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ef-lime); }
 .ef-kicker svg { width: 15px; height: 15px; }
 .ef-free { background: var(--ef-lime); color: var(--ef-plum); padding: 3px 9px; border-radius: 999px; font-size: 10.5px; letter-spacing: .08em; }
-.ef-hero h1 { font-size: clamp(36px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -.03em; font-weight: 800; margin: 14px 0 14px; }
+.ef-hero h1 { font-size: clamp(36px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -.015em; font-weight: 800; margin: 14px 0 14px; }
 .ef-lede { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.6; color: rgba(255, 255, 255, .72); max-width: 700px; margin: 0; }
 .ef-hero-proof { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .8); }
 .ef-hero-proof li { display: flex; align-items: center; gap: 7px; }

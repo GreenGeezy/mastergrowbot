@@ -1,0 +1,71 @@
+/* Site-wide finish: one typeface (the one the app itself uses), depth, and motion. Page layouts stay in their own files. */
+@font-face{font-family:"Outfit";src:url("/fonts/outfit-latin.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Arial scaled to Outfit's width so text does not jump when the font arrives. */
+@font-face{font-family:"Outfit Fallback";src:local("Arial"),local("Helvetica Neue"),local("Roboto");size-adjust:98%;ascent-override:102%;descent-override:26%;line-gap-override:0%}
+
+/* Long-form guide text keeps the reader's own system font. */
+.guide-content{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+
+/* ---- Fixes ---- */
+/* The gradient on the homepage headline was cut off after "harvest" on laptops. */
+@media(min-width:768px){.cinematic-site .mg-hero h1 em{width:max-content;max-width:none;padding:.04em .08em .14em 0;margin-bottom:-.14em}}
+@media(min-width:768px) and (max-width:1000px){.cinematic-site .mg-hero h1 em{width:auto}}
+.premium-site .premium-plans article p.plan-badge.plan-badge{color:#11200d;letter-spacing:.05em}
+.premium-site .premium-plans article.premium-plan-featured p.plan-badge.plan-badge{color:#24123f}
+/* One button colour for both stores, everywhere outside the hero. */
+.cinematic-site .premium-actions .premium-button.premium-button:not(.secondary),.cinematic-site .premium-plans .premium-button.premium-button:not(.secondary){color:#0d1f0e;background:linear-gradient(135deg,#d6ffa8 0%,#bbf77b 45%,#8fe39a 100%)}
+.cinematic-site .mg-hero .premium-actions .premium-button.premium-button:not(.secondary){background:linear-gradient(115deg,#b6ffd4,#72e8b4)}
+.cinematic-site .premium-section h2,.cinematic-site .premium-section h2 em,.cinematic-site .app-customer-feedback h2 em{font-weight:650}
+.cinematic-site .premium-section h2 em,.cinematic-site .app-customer-feedback h2 em{color:#bbf77b}
+.ihk-pro-grid{min-width:0}.ihk-pro-copy{min-width:0}
+@media(max-width:1020px){.ihk-pro .ihk-pro-grid{grid-template-columns:minmax(0,1fr)}}
+
+h1:not(#hero-title):not(.vpa-page h1),h2,h3{text-wrap:balance}
+/* The header is written to stay on screen, but a hidden overflow on the page wrapper stopped it.
+   Clip instead: "Try Free" stays in reach on computers. Phones keep their bottom download bar. */
+.min-h-screen.overflow-x-hidden{overflow-x:clip}
+@media(max-width:1023px){.min-h-screen.overflow-x-hidden>nav.sticky{position:relative}}
+@media(min-width:1024px){html{scroll-padding-top:88px}.min-h-screen.overflow-x-hidden .sticky.top-8{top:96px}}
+
+/* ---- Depth on the plain black pages: canopy light from above, fading into a fine dot grid ---- */
+.min-h-screen.bg-black{position:relative;isolation:isolate}
+.min-h-screen.bg-black::before{content:"";position:absolute;inset:0 0 auto;height:min(1100px,100%);z-index:-1;pointer-events:none;
+  background:radial-gradient(58rem 34rem at 50% 1rem,#bbf77b26,transparent 70%),radial-gradient(40rem 30rem at 92% 22rem,#1db9541f,transparent 70%),radial-gradient(#ffffff16 1px,transparent 1.4px) 0 0/26px 26px;
+  -webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+
+/* ---- Cards lit by the pointer, like leaves turning to the lamp ---- */
+.lit{position:relative}
+.lit::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .35s ease;z-index:1;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),#dcffb6,#bbf77b55 45%,transparent 72%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media(hover:hover) and (pointer:fine){.lit:hover::before{opacity:1}
+  .lit-tilt{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .premium-plans .lit-tilt:hover,.lit-tilt:hover{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(6px)}
+}
+
+/* ---- Panels swing up into place as they scroll in. No script; browsers without support show them flat. ---- */
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  @keyframes swing-up{from{rotate:x 15deg;translate:0 40px;scale:.965;opacity:.6}to{rotate:x 0deg;translate:0 0;scale:1;opacity:1}}
+  .premium-plans,.mg-benefits-grid,.release-fit,.gs-grid,.report-stage{perspective:1400px}
+  .premium-plans article,.mg-benefits-grid article,.release-fit article,.gs-grid .gs-card,.report-stage>*{animation:swing-up linear both;animation-timeline:view();animation-range:entry 0% entry 62%;transform-origin:50% 100%}
+}}
+
+/* ---- Real report: the photo is scanned, then the score fills ---- */
+.report-photo{position:relative}
+.scan-pass{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0}
+.scan-pass::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,transparent,#bbf77b0d 40%,#bbf77b4d 98%,#eaffd2);border-bottom:2px solid #e4ffc4;transform:translateY(-100%)}
+.scan-corners i{position:absolute;width:26px;height:26px;border:2px solid #f1ffe2;opacity:.92}
+.scan-corners i:nth-child(1){left:16px;top:16px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}.scan-corners i:nth-child(2){right:16px;top:16px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.scan-corners i:nth-child(3){left:16px;bottom:16px;border-right:0;border-top:0;border-radius:0 0 0 8px}.scan-corners i:nth-child(4){right:16px;bottom:16px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.is-scanning .scan-pass{opacity:1}
+.is-scanning .scan-pass::before{animation:scan-pass 1.7s cubic-bezier(.45,.05,.4,1) both}
+.is-scanning .scan-corners i{animation:scan-lock .5s ease-out both}
+@keyframes scan-pass{from{transform:translateY(-100%)}to{transform:translateY(225%)}}
+@keyframes scan-lock{from{opacity:0;scale:1.5}to{opacity:.92;scale:1}}
+.score-ring{position:relative;display:grid;place-content:center;justify-items:center;width:88px;height:88px;flex:none}
+.score-ring svg{overflow:visible;position:absolute;inset:0;transform:rotate(-90deg)}
+.score-ring circle{fill:none;stroke-width:6}.score-ring circle:first-child{stroke:#ffffff17}
+.score-ring circle:last-child{stroke:currentColor;stroke-linecap:round;stroke-dasharray:var(--score) 100;filter:drop-shadow(0 0 6px currentColor)}
+.is-scanning .score-ring circle:last-child{animation:score-fill 1.3s .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes score-fill{from{stroke-dasharray:0 100}}
+@media(prefers-reduced-motion:reduce){.scan-pass::before{display:none}.is-scanning .scan-corners i,.is-scanning .score-ring circle:last-child{animation:none}.lit-tilt:hover{transform:none!important}}

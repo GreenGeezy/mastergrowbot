@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { publicPageKey, publicPageLoaders } from './lib/publicRoutes';
 import './index.css';
+import './site-polish.css';
 async function startApp() {
   const root = document.getElementById('root');
   if (!root) throw new Error('Missing root element');

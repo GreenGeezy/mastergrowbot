@@ -52,7 +52,7 @@
 .ihk-offer { max-width: 520px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(200, 243, 29, .28); border-radius: 24px; padding: 24px; box-shadow: 0 30px 70px -40px rgba(200, 243, 29, .5); }
 .ihk-offer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .cinematic-site .ihk-pro .ihk-offer-price { display: flex; align-items: baseline; gap: 8px; margin: 0; }
-.ihk-offer-price b { font-size: 44px; font-weight: 900; letter-spacing: -.03em; color: #fff; }
+.ihk-offer-price b { font-size: 44px; font-weight: 900; letter-spacing: -.015em; color: #fff; }
 .ihk-offer-price span { white-space: nowrap; font-size: 14px; color: rgba(255, 255, 255, .65); }
 .ihk-offer-badge { background: var(--ihk-lime); color: var(--ihk-plum); font-size: 12px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
 .cinematic-site .ihk-pro .ihk-offer-note { margin: 6px 0 18px; font-size: 14px; color: rgba(255, 255, 255, .66); }
