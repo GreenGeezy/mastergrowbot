@@ -131,3 +131,32 @@
 .mg-hero-stage>.cinema-scene>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s linear}
 .mg-hero-stage>.cinema-scene.is-live>canvas{opacity:1}
 .mg-hero-stage .cinema-media-label{padding:0;border-radius:50%}.mg-hero-stage .cinema-media-label button{display:grid;place-items:center;width:34px;height:34px;min-height:0;padding:0;border:0;color:#e6efe7;opacity:.75}.mg-hero-stage .cinema-media-label button:hover{opacity:1}
+/* The app's side of the hero story: what it sees, what to do, and the result. */
+.mg-story-layer{position:absolute;inset:0;z-index:3;pointer-events:none}
+.mg-story{position:absolute;right:clamp(16px,2.6vw,52px);top:clamp(330px,calc(100svh - 338px),590px);width:296px;padding:14px 16px 15px;border-radius:20px;background:#07130dd9;border:1px solid #bbf77b3d;box-shadow:0 26px 60px -14px #000c,inset 0 1px 0 #ffffff1a;color:#c9d8cd;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),border-color .5s}
+.mg-story[data-stage=healthy]{opacity:0;transform:translateY(22px) scale(.97)}
+.mg-story[data-stage=problem],.mg-story[data-stage=diagnosis]{border-color:#ffb54a80}
+.mg-story p{margin:0;font-size:13px;line-height:1.4;color:inherit}
+.mg-story .mg-story-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#f4f3e9}
+.mg-story-head img{width:20px;height:20px;border-radius:6px}
+.mg-story-head span{margin-left:auto;font-weight:500;color:#9fb3a5}
+.mg-story-body{display:flex;align-items:center;gap:13px;min-height:66px;margin:11px 0 12px;animation:mg-story-in .5s cubic-bezier(.2,.8,.2,1) both}
+.mg-story-body b{display:block;margin-bottom:2px;font-size:16px;line-height:1.25;font-weight:700;color:#fff}
+.mg-story-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:15px;background:#ffb54a26;color:#ffc062}
+.mg-story-score{position:relative;display:grid;place-items:center;flex:none;width:64px;height:64px}
+.mg-story-score svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.mg-story-score circle{fill:none;stroke:#ffffff1f;stroke-width:4;stroke-linecap:round}.mg-story-score [data-ring]{stroke-dasharray:100;stroke-dashoffset:45;stroke:#ffb54a}
+.mg-story-score{align-content:center}.mg-story-score b{margin:0;font-size:19px;line-height:1;font-variant-numeric:tabular-nums}.mg-story-score small{font-size:9.5px;line-height:1.2;color:#c9d8cd}
+.mg-story-wide{flex:1}
+.mg-story-bar{display:block;height:5px;margin-top:10px;border-radius:9px;background:#ffffff1f;overflow:hidden}.mg-story-bar::after{content:"";display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8fe39a,#d6ffa8);transform-origin:0 50%;animation:mg-story-bar 2.4s linear both}
+.mg-story ul,.mg-story ol{list-style:none;margin:0;padding:0}
+.mg-story ul li{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.55;color:#e6efe7}.mg-story ul svg{flex:none;padding:2px;border-radius:50%;background:#bbf77b;color:#0d1f0e;stroke-width:4}
+.mg-story ul li:nth-child(2) svg{animation:mg-story-tick .4s .7s cubic-bezier(.2,1.6,.4,1) both}.mg-story ul li:nth-child(3) svg{animation:mg-story-tick .4s 1.35s cubic-bezier(.2,1.6,.4,1) both}
+.mg-story ol{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.mg-story ol li{height:3px;border-radius:9px;background:#ffffff24;transition:background .4s}.mg-story ol .is-done{background:#bbf77b}.mg-story ol .is-on{background:#d6ffa8}
+.mg-story-line{position:absolute;left:0;top:0;height:1.5px;transform-origin:0 50%;background:linear-gradient(90deg,#ffc062,#ffc06266);opacity:0;transition:opacity .4s}
+.mg-story-layer[data-stage=diagnosis] .mg-story-line,.mg-story-layer[data-stage=plan] .mg-story-line{opacity:1}
+@keyframes mg-story-in{from{opacity:0;transform:translateY(9px)}}@keyframes mg-story-bar{from{transform:scaleX(0)}}@keyframes mg-story-tick{from{opacity:0;transform:scale(0)}}
+.mg-story-layer.is-clip .mg-story-line{display:none}
+@media(max-width:1000px){.mg-story-line{display:none}.mg-story{top:auto;bottom:96px}}
+@media(min-width:768px) and (max-height:480px){.mg-story-layer{display:none}}
+@media(max-width:767px){.mg-story{right:auto;left:12px;top:12px;bottom:auto;width:238px;padding:10px 12px 11px;border-radius:16px}.mg-story .mg-story-head{font-size:11px}.mg-story-score small{display:none}.mg-story-body{min-height:57px;gap:10px;margin:8px 0 9px}.mg-story-body b{font-size:14px}.mg-story p,.mg-story ul li{font-size:12px}.mg-story-score{width:44px;height:44px}.mg-story-score b{font-size:16px}.mg-story-icon{width:38px;height:38px;border-radius:12px}}

@@ -18,6 +18,13 @@ test('homepage hero moves on a computer and a phone, and can be paused', async (
   }
 });
 
+test('homepage hero tells the whole story, from sick plants to healthy ones', async ({ page }) => {
+  test.setTimeout(60000); await page.setViewportSize({ width: 1366, height: 768 }); await page.goto('/'); const card = page.locator('.mg-story');
+  await expect(card).toHaveAttribute('data-stage', 'diagnosis', { timeout: 25000 }); await expect(card).toContainText('Cal-Mag deficiency'); await expect(card).toContainText('Example'); await expect(card.locator('[data-health]')).toHaveText('55');
+  await expect(card).toHaveAttribute('data-stage', 'plan', { timeout: 8000 }); await expect(card).toContainText('Check and adjust pH');
+  await expect(card).toHaveAttribute('data-stage', 'thriving', { timeout: 12000 }); await expect(card.locator('[data-health]')).toHaveText('95');
+});
+
 test('homepage headline is never cut off', async ({ page }) => {
   await page.goto('/'); await page.evaluate(() => document.fonts.ready);
   await expect(page.locator('#hero-title')).toHaveText('Catch plant problems before they cost your harvest');
