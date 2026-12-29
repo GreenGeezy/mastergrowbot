@@ -48,7 +48,7 @@ export default function HeroSection() {
           <AppActions/>
           <ul className="mg-hero-trust" aria-label="Why growers download MasterGrowbot AI">
             <li><span className="mg-stars" aria-hidden="true">{Array.from({length:5},(_,i)=><Star key={i} size={14} fill="currentColor"/>)}</span><strong>5.0</strong>&nbsp;on the App Store</li>
-            <li><Check size={15} aria-hidden="true"/>First plant check free</li>
+            <li><Check size={15} aria-hidden="true"/>Try it for free</li>
             <li><Check size={15} aria-hidden="true"/>iPhone &amp; Android</li>
           </ul>
           <div className="mg-hero-qr" role="group" aria-labelledby="hero-qr-title">
@@ -59,7 +59,7 @@ export default function HeroSection() {
             </div>
             <p id="hero-qr-title" className="mg-hero-qr-title"><strong>On a computer?</strong> Scan with your phone camera. It opens the right store for your phone.<span className="mg-hero-qr-platforms"><PlatformIcon platform="ios"/>iPhone<PlatformIcon platform="android"/>Android</span></p>
           </div>
-          <p className="mg-hero-terms">Your first plant check is free. Full care plans and the grow journal require a subscription. Your app store shows current prices and trial eligibility.</p>
+          <p className="mg-hero-terms">Try it for free. Some features require a subscription. Your app store shows current prices and terms.</p>
           <WebProInvite location="homepage-hero" align="left" />
         </div>
       </div>
