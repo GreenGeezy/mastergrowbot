@@ -1,4 +1,5 @@
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useParams, useNavigationType, Link, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, ChevronRight, BookOpen } from 'lucide-react';
@@ -71,7 +72,13 @@ function preloadOnIntent(slug: string) {
 
 export default function GrowGuideArticle() {
   const { slug } = useParams<{ slug: string }>();
+  const navigationType = useNavigationType();
   const guide = readGuide(slug ?? '');
+
+  // A followed link opens the guide at its top. Back, refresh and section links keep the reader's place.
+  useEffect(() => {
+    if (navigationType === 'PUSH') window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [slug, navigationType]);
 
   if (!guide) {
     return <Navigate to="/grow-guides" replace />;
