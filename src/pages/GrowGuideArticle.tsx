@@ -19,7 +19,7 @@ import {
   appStoreUrl as buildAppStoreUrl,
   playStoreUrl as buildPlayStoreUrl,
 } from '@/components/landing/ctaLinks';
-import { growGuides, getGuideBySlug } from '@/data/growGuides';
+import { guideSummaries, loadGuide, readGuide } from '@/lib/guideLoader';
 import { trackEvent } from '@/lib/analytics';
 import IPMPlaybookSection from '@/components/landing/IPMPlaybookSection';
 import GrowWeekInvite from '@/components/landing/GrowWeekInvite';
@@ -63,9 +63,15 @@ function hasAnyKeyword(text: string, keywords: string[]) {
   return keywords.some((keyword) => text.includes(keyword));
 }
 
+/** Start downloading a related guide as soon as someone reaches for its link, so it opens without a spinner. */
+function preloadOnIntent(slug: string) {
+  const preload = () => { void loadGuide(slug); };
+  return { onPointerEnter: preload, onFocus: preload };
+}
+
 export default function GrowGuideArticle() {
   const { slug } = useParams<{ slug: string }>();
-  const guide = getGuideBySlug(slug ?? '');
+  const guide = readGuide(slug ?? '');
 
   if (!guide) {
     return <Navigate to="/grow-guides" replace />;
@@ -186,7 +192,7 @@ export default function GrowGuideArticle() {
   };
 
 
-  const relatedGuides = growGuides.filter(
+  const relatedGuides = guideSummaries.filter(
     (g) => g.slug !== guide.slug && (guide.relatedSlugs.includes(g.slug) || guide.relatedSlugs.length === 0)
   ).slice(0, 4);
 
@@ -587,6 +593,7 @@ export default function GrowGuideArticle() {
                     <Link
                       key={related.slug}
                       to={`/grow-guides/${related.slug}`}
+                      {...preloadOnIntent(related.slug)}
                       className="group flex items-start gap-2.5 text-sm text-white/75 hover:text-landing-green transition-colors font-sans"
                     >
                       <BookOpen className="w-3.5 h-3.5 flex-shrink-0 mt-0.5 text-white/65 group-hover:text-landing-green transition-colors" />
@@ -614,6 +621,7 @@ export default function GrowGuideArticle() {
                 >
                   <Link
                     to={`/grow-guides/${related.slug}`}
+                    {...preloadOnIntent(related.slug)}
                     className="group block rounded-2xl border border-white/[0.07] bg-white/[0.03] hover:border-landing-green/30 transition-all duration-300 p-5 space-y-3"
                   >
                     <div className="flex items-center gap-2">

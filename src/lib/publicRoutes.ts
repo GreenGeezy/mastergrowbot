@@ -37,3 +37,13 @@ export const staticPublicRoutes: Record<string, PublicPageKey> = {
 export function publicPageKey(path: string): PublicPageKey | undefined {
   return staticPublicRoutes[path] ?? (/^\/grow-guides\/[a-z0-9-]+$/.test(path) ? 'GrowGuideArticle' : undefined);
 }
+/** Everything the first render of a public page needs, so prerendering and hydration never wait or show a spinner. */
+export async function loadInitialPage(path: string): Promise<InitialPage | undefined> {
+  const key = publicPageKey(path);
+  if (!key) return undefined;
+  const [page] = await Promise.all([
+    publicPageLoaders[key](),
+    key === 'GrowGuideArticle' && import('./guideLoader').then(({ loadGuide }) => loadGuide(path.split('/').pop()!)),
+  ]);
+  return { key, component: page.default };
+}

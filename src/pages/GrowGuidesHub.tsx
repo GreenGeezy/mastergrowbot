@@ -13,7 +13,7 @@ import { VpdAppCompact } from '@/components/vpd-app/VpdAppParts';
 import IPMPlaybookSection from '@/components/landing/IPMPlaybookSection';
 import { AppPlatformButtons } from '@/components/landing/cta';
 import { Input } from '@/components/ui/input';
-import { growGuides } from '@/data/growGuides';
+import { guideSummaries, loadGuideSearchText } from '@/lib/guideLoader';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -24,12 +24,17 @@ const breadcrumbSchema = {
   ],
 };
 
-const newestFirst = [...growGuides].sort(
+const newestFirst = [...guideSummaries].sort(
   (a, b) => new Date(b.modifiedDate).getTime() - new Date(a.modifiedDate).getTime()
 );
 
 export default function GrowGuidesHub() {
   const [searchQuery, setSearchQuery] = useState('');
+  // Full guide text arrives once someone uses the search box. Until then, or if it fails, titles and summaries are searched.
+  const [searchText, setSearchText] = useState<Record<string, string>>();
+  const prepareSearch = () => {
+    if (!searchText) loadGuideSearchText().then(setSearchText, () => setSearchText({}));
+  };
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredGuides = useMemo(() => {
@@ -37,24 +42,10 @@ export default function GrowGuidesHub() {
       return newestFirst;
     }
 
-    return newestFirst.filter((guide) => {
-      const searchableText = [
-        guide.title,
-        guide.h1,
-        guide.shortDescription,
-        guide.metaTitle,
-        guide.metaDescription,
-        guide.intro,
-        guide.slug.replace(/-/g, ' '),
-        ...guide.sections.flatMap((section) => [section.heading, section.body ?? '', section.bodyHtml ?? '']),
-        ...guide.faqs.flatMap((faq) => [faq.question, faq.answer]),
-      ]
-        .join(' ')
-        .toLowerCase();
-
-      return searchableText.includes(normalizedQuery);
-    });
-  }, [normalizedQuery]);
+    return newestFirst.filter((guide) =>
+      (searchText?.[guide.slug] ?? `${guide.title} ${guide.shortDescription}`.toLowerCase()).includes(normalizedQuery)
+    );
+  }, [normalizedQuery, searchText]);
 
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">
@@ -147,7 +138,11 @@ export default function GrowGuidesHub() {
             <Input
               type="search"
               value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
+              onFocus={prepareSearch}
+              onChange={(event) => {
+                prepareSearch();
+                setSearchQuery(event.target.value);
+              }}
               placeholder="Search grow guides by topic, pest, nutrient, VPD, harvest, app, or symptom"
               aria-label="Search grow guides"
               className="h-12 rounded-2xl border-white/[0.08] bg-white/[0.04] pl-11 pr-12 text-white placeholder:text-white/35 focus-visible:ring-landing-green/50 focus-visible:ring-offset-0"
@@ -170,7 +165,7 @@ export default function GrowGuidesHub() {
       <section className="relative z-10 py-8 sm:py-12 px-4 sm:px-6 pb-24">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-xl font-semibold text-white/70 font-sans mb-8">
-            {normalizedQuery ? `Search Results (${filteredGuides.length})` : `All Grow Guides (${growGuides.length})`}
+            {normalizedQuery ? `Search Results (${filteredGuides.length})` : `All Grow Guides (${guideSummaries.length})`}
           </h2>
           {filteredGuides.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -207,7 +202,7 @@ export default function GrowGuidesHub() {
             </div>
           ) : (
             <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] px-6 py-10 text-center">
-              <p className="text-base font-semibold text-white font-sans">No grow guides found</p>
+              <p className="text-base font-semibold text-white font-sans">{searchText ? 'No grow guides found' : 'Searching every guide...'}</p>
               <p className="mt-2 text-sm text-white/50 font-sans">
                 Try searching for VPD, nutrients, pests, harvest, humidity, or grow apps.
               </p>

@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
+import { growGuidesPlugin } from "./scripts/grow-guides-plugin";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode, isSsrBuild }) => ({
@@ -42,6 +43,7 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
   },
   plugins: [
     react(),
+    growGuidesPlugin(),
     mode === 'development' &&
     componentTagger(),
   ].filter(Boolean),
