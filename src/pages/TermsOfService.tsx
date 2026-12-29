@@ -394,7 +394,7 @@ const TermsOfService = () => {
         {/* Bottom CTA */}
         <div className="mt-14 p-6 bg-[#1a1e26] border border-landing-green/20 rounded-2xl text-center">
           <div className="flex items-center justify-center gap-2 mb-1">
-            <img src="/images/app-icon.png" alt="MasterGrowbot AI" className="w-5 h-5 rounded-md" width={20} height={20} />
+            <img src="/images/app-icon-144.webp" alt="MasterGrowbot AI" className="w-5 h-5 rounded-md" width={20} height={20} />
             <span className="text-white text-sm font-semibold">MasterGrowbot AI</span>
           </div>
           <p className="text-white/40 text-xs mb-4">

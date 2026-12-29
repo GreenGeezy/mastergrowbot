@@ -110,7 +110,7 @@ export default function EdiblesCookbookShowcase() {
               Want a Full-Color Cookbook Beside Your Stove?
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
-              Built by Eli Duffy as the physical kitchen companion to InfuseKit. Flip through the inside pages below, grab the Free Kindle Launch Edition (Dec 14 to 16), or order the 7x10 Full-Color Paperback on Amazon.
+              Built by Eli Duffy as the physical kitchen companion to InfuseKit. Flip through the inside pages below, then order the 7x10 Full-Color Paperback or the Kindle edition on Amazon.
             </p>
           </div>
           <Link
@@ -205,7 +205,7 @@ export default function EdiblesCookbookShowcase() {
           <div className="flex flex-col justify-center font-sans">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-[#FFD26A] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-black">
-                Free Kindle Dec 14 to 16
+                Paperback and Kindle
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFA41C]/30 bg-[#FFA41C]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#FFD26A]">
                 <AmazonStars score={5} sizeClass="h-3 w-3" />
@@ -241,7 +241,7 @@ export default function EdiblesCookbookShowcase() {
               />
               <AmazonTrustCta
                 href={CLEAN_EDIBLES_KINDLE_URL}
-                label="Free Kindle (Dec 14 to 16)"
+                label="Kindle on Amazon"
                 bookId="clean-edibles-kindle"
                 location="edibles-bottom-slideshow"
                 variant="outline"

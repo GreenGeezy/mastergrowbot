@@ -27,11 +27,41 @@
 .ik-proof svg { width: 17px; height: 17px; color: var(--ik-lime); flex: none; }
 .ik-proof .ik-star { fill: var(--ik-lime); }
 
-.ik-fan { position: relative; height: clamp(420px, calc(100vh - 170px), 600px); }
-.ik-fan img { position: absolute; top: 50%; width: auto; height: 88%; border-radius: 26px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
-.ik-fan-center { left: 50%; transform: translate(-50%, -50%); height: 100% !important; z-index: 2; }
-.ik-fan-left { left: 12%; transform: translate(-50%, -50%) rotate(-8deg); opacity: .9; }
-.ik-fan-right { left: 88%; transform: translate(-50%, -50%) rotate(8deg); opacity: .9; }
+/* Hero phones: open like a fan, float, and lean toward the pointer. */
+.ik-fan { position: relative; align-self: start; height: clamp(420px, calc(100vh - 170px), 590px); perspective: 1400px; }
+.ik-fan-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--tx, 0) * 9deg)) rotateX(calc(var(--ty, 0) * -6deg)); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.ik-phone { position: absolute; top: 50%; left: 50%; height: 82%; aspect-ratio: 540 / 1174; transform-style: preserve-3d; transform: translate(-50%, -50%) var(--pose); animation: ik-open 1.15s .12s cubic-bezier(.2, .8, .2, 1) both; }
+.ik-phone-center { height: 93%; --pose: translateZ(70px) rotateY(-9deg) rotateX(3deg); --from: translate3d(0, 60px, 0) rotateY(-34deg) rotateX(10deg); z-index: 3; animation-delay: 0s; }
+.ik-phone-left { --pose: translate3d(-70%, 0, -40px) rotateY(20deg) rotateZ(-7deg); --from: translate3d(0, 20px, -80px) rotateY(0deg) rotateZ(0deg); }
+.ik-phone-right { --pose: translate3d(70%, 0, -40px) rotateY(-20deg) rotateZ(7deg); --from: translate3d(0, 20px, -80px) rotateY(0deg) rotateZ(0deg); }
+.ik-phone-body { position: relative; height: 100%; padding: 2.6%; border-radius: 13% / 6%; background: linear-gradient(155deg, #a487ad 0%, #3b2144 18%, #150a1a 58%, #4b2f55 88%, #b79abf 100%); box-shadow: 0 50px 90px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(200, 243, 29, .2), inset 0 1px 2px rgba(255, 255, 255, .35); overflow: hidden; animation: ik-float 7s 1.3s ease-in-out infinite; }
+.ik-phone-left .ik-phone-body { animation-duration: 8.5s; animation-delay: 1.6s; }
+.ik-phone-right .ik-phone-body { animation-duration: 9.5s; animation-delay: 1.9s; }
+.ik-phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 11.5% / 5.4%; background-size: 100% 100%; }
+.ik-phone-body::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .34) 50%, transparent 58%); transform: translateX(-120%); }
+.ik-phone-center .ik-phone-body::after { animation: ik-shine 8s 2.2s ease-in-out infinite; }
+.ik-ring { overflow: visible; position: absolute; left: 50%; top: 50%; width: min(660px, 129%); max-width: none; transform: translate(-50%, -50%) translateZ(-60px); fill: none; stroke-width: 8; stroke-linecap: round; }
+.ik-ring path { stroke: rgba(200, 243, 29, .13); transition: stroke .35s, filter .35s; }
+.ik-ring .is-on { stroke: var(--ik-lime); filter: drop-shadow(0 0 9px rgba(200, 243, 29, .6)); }
+.ik-chip { position: absolute; z-index: 4; padding: 12px 17px; border-radius: 18px; background: rgba(27, 9, 34, .88); border: 1px solid rgba(200, 243, 29, .38); box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .85); animation: ik-rise .7s .6s cubic-bezier(.2, .8, .2, 1) both; }
+.ik-chip small, .ik-chip span { display: block; font-size: 13px; color: rgba(255, 255, 255, .74); }
+.ik-chip span { font-weight: 700; color: var(--ik-lime); }
+.ik-chip b { display: block; font-size: 27px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.ik-chip b i { font-style: normal; font-size: 14px; font-weight: 500; margin-left: 5px; color: rgba(255, 255, 255, .74); }
+.ik-chip-a { left: 0; bottom: 14%; min-width: 142px; --z: 120px; transform: translateZ(var(--z)); }
+.ik-chip-b { right: -2%; bottom: 5%; --z: 120px; transform: translateZ(var(--z)); animation-delay: 1.1s; }
+@keyframes ik-open { from { opacity: 0; transform: translate(-50%, -50%) var(--from); } 30% { opacity: 1; } }
+@keyframes ik-float { 0%, 100% { transform: none; } 50% { transform: translateY(-11px) rotateY(3.5deg) rotateX(-1.5deg); } }
+@keyframes ik-shine { 0%, 62% { transform: translateX(-120%); } 82%, 100% { transform: translateX(120%); } }
+@keyframes ik-rise { from { opacity: 0; transform: translate3d(0, 16px, var(--z)); } }
+/* Computer visitors can install on their phone. */
+.ik-hero-qr { display: flex; align-items: center; gap: 16px; width: max-content; max-width: 100%; margin-top: 22px; padding: 10px 18px 10px 10px; border: 1px solid rgba(200, 243, 29, .28); border-radius: 18px; background: rgba(27, 9, 34, .7); }
+.ik-hero-qr img { display: block; width: 112px; height: 112px; border-radius: 11px; background: #fff; }
+.ik-hero-qr p { margin: 0; max-width: 200px; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, .74); }
+.ik-hero-qr b { display: block; color: #fff; font-size: 15px; }
+@media (max-width: 1023px), (hover: none), (pointer: coarse) { .ik-hero-qr { display: none; } }
+
+.ik-final-qr { text-align: left; margin-bottom: 4px; }
 
 /* Strip */
 .ik-strip { background: var(--ik-lime); color: var(--ik-plum); font-weight: 800; font-size: 14px; }
@@ -114,11 +144,15 @@
   .ik-h1 { font-size: clamp(36px, 10.5vw, 46px); }
   .ik-ctas > * { width: 100%; justify-content: center; }
   .ik-features { grid-template-columns: 1fr; }
-  .ik-fan { height: 380px; }
+  .ik-fan { height: 400px; }
+  .ik-phone-left { --pose: translate3d(-66%, 0, -40px) rotateY(20deg) rotateZ(-7deg); }
+  .ik-phone-right { --pose: translate3d(66%, 0, -40px) rotateY(-20deg) rotateZ(7deg); }
+  .ik-chip { padding: 9px 13px; border-radius: 15px; } .ik-chip b { font-size: 22px; } .ik-chip small, .ik-chip span { font-size: 12px; }
+  .ik-chip-a { left: 0; bottom: 8%; min-width: 118px; } .ik-chip-b { right: 0; bottom: 1%; }
   .ik-screens-head .ik-store-btn { width: 100%; }
   .ik-price-card { padding: 36px 24px 26px; }
 }
-@media (prefers-reduced-motion: reduce) { .ik-store-btn, .ik-screen { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ik-store-btn, .ik-screen { transition: none; } .ik-phone, .ik-phone-body, .ik-phone-body::after, .ik-chip { animation: none !important; } }
 
 /* 30-second promo video */
 .ik-ghost-play { width: 16px; height: 16px; margin-right: 8px; fill: currentColor; }

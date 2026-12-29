@@ -18,3 +18,9 @@
 - The kit scene must match the real package: 32W light in the 2×2, 100W light and speed controller in the 4×4. Plants are for scale and the "not included" line stays.
 - Outfit is the site typeface because it matches the app. It is self-hosted at `public/fonts/`. Guide body text uses the reader's system font.
 - Shared finish (type, header, card light, scroll motion) is in `src/site-polish.css`. Everything respects reduced motion.
+
+### Hero motion
+- The homepage hero is one photo (`/images/cinematic-v2/app-background-v3.webp`) brought to life by `photoScene.ts`. The still image paints first; the canvas shows the same photo with camera depth, moving leaves, light and a scan. The grower is masked out of every effect and must stay untouched. Each crop has a small `-motion.webp` mask (red: sway, green: depth, blue: lamp light); replace it whenever the photo changes.
+- Browsers without 3D play the video clip instead. Pick the clip in code. Never list phone-only `<source media>` files with a React `onError`: skipped sources report errors on computers, which removed the hero video there from November to December 2026.
+- The edibles hero numbers (20 mg batch, 16 pieces, 1.25 mg each) match the app screenshot beside them. Change both together.
+- Dated promotions must be removed or rewritten when they end. `tests/hero-motion.spec.ts` covers hero motion, headline clipping and the expired Kindle offer.

@@ -19,7 +19,7 @@ const navLinksBefore: NavLink[] = [
 ];
 
 const apps = [
-  { name: 'MasterGrowbot AI', text: 'Photo diagnosis and grow journal', to: null, image: '/images/app-icon.png', cta: 'stores' },
+  { name: 'MasterGrowbot AI', text: 'Photo diagnosis and grow journal', to: null, image: '/images/app-icon-144.webp', cta: 'stores' },
   { name: 'VPD Calculator AI', text: 'Leaf VPD and the exact humidity fix', to: '/vpd-app', image: '/images/vpd-app/vpd-icon.webp', cta: 'vpd-app', isNew: true },
   { name: 'InfuseKit', text: 'Edibles recipes and batch estimates', to: '/edibles', image: '/images/infusekit/infusekit-icon.webp', cta: 'infusekit-menu' },
 ];
@@ -117,7 +117,7 @@ export default function LandingNav({ growTechMode = false, focus, onMenuOpenChan
     <nav className="sticky top-0 z-50 border-b border-white/[0.07] bg-black/72 px-4 backdrop-blur-2xl sm:px-6">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-5 max-[359px]:gap-2">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="MasterGrowbot AI home">
-          <img src="/images/app-icon.png" alt="" className="h-9 w-9 rounded-xl shadow-[0_0_24px_rgba(126,34,206,0.32)]" width={36} height={36} />
+          <img src="/images/app-icon-144.webp" alt="" className="h-9 w-9 rounded-xl shadow-[0_0_24px_rgba(126,34,206,0.32)]" width={36} height={36} />
           <span className="text-sm font-bold tracking-[-0.01em] text-white font-sans max-[359px]:text-xs sm:text-base">MasterGrowbot <span className="text-landing-green">AI</span></span>
         </Link>
 

@@ -9,6 +9,7 @@ import MobileDownloadBar from '@/components/landing/MobileDownloadBar';
 import EdiblesCookbookShowcase from '@/components/landing/EdiblesCookbookShowcase';
 import { trackEvent } from '@/lib/analytics';
 import '@/components/landing/premium.css';
+import InfuseFan from '@/components/landing/InfuseFan';
 import '@/components/landing/edibles.css';
 
 const PAGE_URL = 'https://www.mastergrowbot.com/edibles';
@@ -77,7 +78,7 @@ function PromoVideo() {
         controls
         playsInline
         preload="none"
-        poster="/images/infusekit/infusekit-promo-poster.webp"
+        poster="/images/infusekit/infusekit-promo-poster-720.webp"
         width={1080}
         height={1350}
         aria-label="InfuseKit narrated 30 second tour: batch THC and CBD estimates, cannabutter and oil guides, pantry recipe ideas, free on the App Store"
@@ -157,12 +158,12 @@ export default function Edibles() {
                 {['Free to download', 'No account needed', '7-day free Pro trial on yearly'].map((t) => <li key={t}><Check aria-hidden="true" />{t}</li>)}
                 <li><Star aria-hidden="true" className="ik-star" />From the team behind 5-star MasterGrowbot AI</li>
               </ul>
+              <div className="ik-hero-qr">
+                <img src="/images/qr/infusekit-app-download.svg" width={112} height={112} decoding="async" alt="QR code that opens InfuseKit on the App Store" />
+                <p><b>On a computer?</b> Scan with your iPhone camera to download InfuseKit free.</p>
+              </div>
             </div>
-            <div className="ik-fan" aria-label="InfuseKit app screens">
-              <img src="/images/infusekit/infusekit-02-butter-and-oil.webp" alt={screens[1][1]} width={540} height={1174} className="ik-fan-left" decoding="async" />
-              <img src="/images/infusekit/infusekit-03-batch-estimates.webp" alt={screens[2][1]} width={540} height={1174} className="ik-fan-right" decoding="async" />
-              <img src="/images/infusekit/infusekit-01-first-edible.webp" alt={screens[0][1]} width={540} height={1174} className="ik-fan-center" fetchPriority="high" decoding="async" />
-            </div>
+            <InfuseFan alts={{ left: screens[1][1], right: screens[2][1], center: screens[0][1] }} />
           </div>
         </section>
 
@@ -286,7 +287,11 @@ export default function Edibles() {
             <h2 className="ik-h2">Your harvest deserves <span>better than guesswork.</span></h2>
             <p className="ik-sub">Recipes, infusion guides and clear batch estimates in one calm, private app.</p>
             <AppStoreButton location="final" />
-            <p className="ik-hint">On a computer? Search <b>InfuseKit</b> in the App Store on your iPhone, or <a href={INFUSEKIT_SITE} onClick={() => track('final')}>explore the InfuseKit website</a>.</p>
+            <div className="ik-hero-qr ik-final-qr">
+              <img src="/images/qr/infusekit-app-download.svg" width={112} height={112} loading="lazy" decoding="async" alt="QR code that opens InfuseKit on the App Store" />
+              <p><b>On a computer?</b> Scan with your iPhone camera to download InfuseKit free.</p>
+            </div>
+            <p className="ik-hint">Want to see more first? <a href={INFUSEKIT_SITE} onClick={() => track('final')}>Explore the InfuseKit website</a>.</p>
             <p className="ik-legal">For adults 21+ where cannabis is legal. Estimates are based on your inputs, not lab testing. Not medical advice.</p>
           </div>
         </section>

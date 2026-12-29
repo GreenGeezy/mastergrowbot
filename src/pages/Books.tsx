@@ -255,10 +255,10 @@ export default function Books() {
         <div className="relative z-10 border-b border-[#FFD26A]/25 bg-gradient-to-r from-[#13261b] via-[#1c2f1f] to-[#13261b] px-4 py-3 text-center font-sans text-xs sm:text-sm">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-white/90">
             <span className="rounded-full bg-[#FFD26A] px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-black">
-              New Release · Free Kindle Dec 14 to 16
+              New Release
             </span>
             <span>
-              <strong className="text-white">The Clean Cannabis Edibles Cookbook</strong> is live on Amazon in Full-Color 7x10 Paperback ($19.99) and FREE on Kindle through Dec 16.
+              <strong className="text-white">The Clean Cannabis Edibles Cookbook</strong> is live on Amazon in Full-Color 7x10 Paperback ($19.99) and on Kindle.
             </span>
             <a
               href="https://www.amazon.com/dp/B0HVVVR13M"
@@ -266,7 +266,7 @@ export default function Books() {
               rel="noopener noreferrer"
               className="font-bold text-[#FFD26A] underline underline-offset-4 hover:text-[#ffe196]"
             >
-              Claim Free Kindle Copy
+              See Kindle Edition
             </a>
             <span className="text-white/35">·</span>
             <a
@@ -500,7 +500,7 @@ export default function Books() {
                 />
                 <div className="relative overflow-hidden rounded-3xl border border-landing-green/25 bg-black/50 p-3 shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
                   <img
-                    src="/images/ai-strategy/eli-arcview-investor-forum.png"
+                    src="/images/ai-strategy/eli-arcview-investor-forum.webp"
                     alt="Eli Duffy delivering a keynote presentation at the ArcView Investor Forum in Las Vegas"
                     width={960}
                     height={640}
@@ -871,7 +871,7 @@ export default function Books() {
                     rel="noopener noreferrer"
                     className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#FFD26A] px-5 py-2.5 text-sm font-extrabold text-black transition hover:bg-[#ffde8f]"
                   >
-                    <span>Paperback ($19.99) &amp; Free Kindle</span>
+                    <span>Paperback ($19.99) &amp; Kindle</span>
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </a>
                   <a
@@ -1020,7 +1020,7 @@ export default function Books() {
                       />
                       <AmazonTrustCta
                         href={book.kindleUrl}
-                        label={book.id === 'clean-edibles-cookbook' ? 'Kindle ($0.00 Free Dec 14 to 16)' : 'Kindle on Amazon'}
+                        label="Kindle on Amazon"
                         bookId={`${book.id}-kindle`}
                         location="books-grid"
                         variant="outline"

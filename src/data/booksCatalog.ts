@@ -112,7 +112,7 @@ export const CATALOG_BOOKS: CatalogBook[] = [
   },
   {
     id: 'clean-edibles-cookbook',
-    badge: 'New Organic Cookbook · Free Kindle Dec 14 to 16',
+    badge: 'New Organic Cookbook',
     title: 'The Clean Cannabis Edibles Cookbook',
     subtitle: '50 Healthy Organic Recipes, Easy Butter & Oil Infusions, and Foolproof Dosing Math',
     headline: 'Ditch sugar bombs, seed oils, grassy butter, and dosing guesswork.',
@@ -124,12 +124,12 @@ export const CATALOG_BOOKS: CatalogBook[] = [
       '50 whole-food sweet and savory recipes with Master Dietary Quick-Finder Index, macros, and allergen swaps',
       'Conservative 65% dosing tables, printable 21+ safety jar labels, 5 AI pantry-swap prompts, and InfuseKit QR codes',
     ],
-    formatsNote: 'Live now on Amazon in Full-Color 7x10 Paperback ($19.99), Kindle eBook ($0.00 Free Launch Promo Dec 14 to 16), and Kindle Unlimited.',
+    formatsNote: 'Live now on Amazon in Full-Color 7x10 Paperback ($19.99), Kindle eBook, and Kindle Unlimited.',
     primaryUrl: CLEAN_EDIBLES_PAPERBACK_URL,
     kindleUrl: CLEAN_EDIBLES_KINDLE_URL,
     paperbackAsin: 'B0HVYF97MX',
     kindleAsin: 'B0HVVVR13M',
-    reviewPromptNote: 'Grabbed the free Kindle launch edition or Full-Color Paperback? If a recipe or dosing split helped in your kitchen, share a quick honest review on Amazon so other clean-eating cooks know what to expect.',
+    reviewPromptNote: 'Grabbed the Kindle edition or Full-Color Paperback? If a recipe or dosing split helped in your kitchen, share a quick honest review on Amazon so other clean-eating cooks know what to expect.',
     cover: {
       src: '/images/books/clean-cannabis-edibles-cookbook-cover.webp',
       alt: 'The Clean Cannabis Edibles Cookbook cover by Eli Duffy showing organic butter, infused olive oil, avocado toast, dark chocolate bark, and a fresh cannabis leaf',

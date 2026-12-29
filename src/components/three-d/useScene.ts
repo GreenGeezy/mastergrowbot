@@ -5,7 +5,7 @@ export type SceneLike = {
   resize(w: number, h: number, dpr: number): void; dispose(): void;
   yaw: number; yawVel: number; dragging: boolean; spin: boolean;
 };
-type Options<T> = { load: () => Promise<(canvas: HTMLCanvasElement) => T>; onReady?: (scene: T) => void; onFrame?: (scene: T) => void; drag?: boolean };
+type Options<T> = { load: () => Promise<(canvas: HTMLCanvasElement) => T>; onReady?: (scene: T) => void; onFrame?: (scene: T) => void; drag?: boolean; paused?: boolean; /** The device cannot animate this smoothly. */ onSlow?: () => void };
 
 /**
  * Runs a WebGL scene politely: loads it only when it is about to be seen, draws only while on screen,
@@ -29,12 +29,12 @@ export function useScene<T extends SceneLike>(host: RefObject<HTMLElement>, canv
       const gap = now - last, dt = Math.min(0.05, gap / 1000); last = now;
       s.render(now / 1000, dt); opts.current.onFrame?.(s);
       // Average the real frame gap; step the resolution down if this device is struggling.
-      if (gap < 250) { slow += gap; frames++; } if (frames === 45) { const avg = slow / frames; if (avg > 25 && dpr > 0.8) { dpr = Math.max(0.8, dpr * 0.78); size(); } else if (avg > 55) calm = true; slow = 0; frames = 0; }
+      if (gap < 250) { slow += gap; frames++; } if (frames === 45) { const avg = slow / frames; if (avg > 25 && dpr > 0.8) { dpr = Math.max(0.8, dpr * 0.78); size(); } else if (avg > 55) { calm = true; opts.current.onSlow?.(); } slow = 0; frames = 0; }
       if (!calm || s.dragging) run();
     };
     const still = () => { const s = scene.current; if (s) { s.render(0, 1, true); opts.current.onFrame?.(s); } };
-    function run() { if (raf || !visible || document.hidden || !scene.current || dead) return; if (motion.matches || calm) { still(); return; } raf = requestAnimationFrame(frame); }
-    poke.current = () => { if (motion.matches || calm) still(); else run(); };
+    function run() { if (raf || !visible || document.hidden || !scene.current || dead || opts.current.paused) return; if (motion.matches || calm) { still(); return; } raf = requestAnimationFrame(frame); }
+    poke.current = () => { if (motion.matches || calm) still(); else { last = performance.now(); run(); } };
 
     const start = async () => {
       if (loading || dead) return; loading = true;

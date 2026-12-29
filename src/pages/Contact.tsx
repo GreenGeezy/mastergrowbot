@@ -48,7 +48,7 @@ export default function Contact() {
         {/* App Identity */}
         <div className="text-center mb-12">
           <img
-            src="/images/app-icon.png"
+            src="/images/app-icon-144.webp"
             alt="MasterGrowbot AI app icon"
             className="w-16 h-16 rounded-2xl mx-auto mb-4 shadow-lg"
             width={64}
@@ -217,7 +217,7 @@ export default function Contact() {
         <div className="text-center p-6 bg-white/[0.045] border border-white/[0.06] rounded-2xl">
           <div className="flex items-center justify-center gap-2 mb-1">
             <img
-              src="/images/app-icon.png"
+              src="/images/app-icon-144.webp"
               alt="MasterGrowbot AI"
               className="w-5 h-5 rounded-md"
               width={20}

@@ -517,6 +517,10 @@ export default function GrowGuideArticle() {
                   >
                     Free Dosage Calculator
                   </Link>
+                  <div className="flex items-center gap-3 rounded-xl bg-white/[0.05] p-2.5">
+                    <img src="/images/qr/infusekit-app-download.svg" width={92} height={92} loading="lazy" decoding="async" className="h-[92px] w-[92px] shrink-0 rounded-lg bg-white" alt="QR code that opens InfuseKit on the App Store" />
+                    <p className="text-xs leading-relaxed text-white/75 font-sans"><strong className="block text-sm text-white">Reading on a computer?</strong>Scan with your iPhone to get InfuseKit.</p>
+                  </div>
                 </div>
               ) : vpdGuide ? null : (
                 <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5 space-y-4">
@@ -545,6 +549,10 @@ export default function GrowGuideArticle() {
                   >
                     Get instant AI plant diagnosis on Android
                   </a>
+                  <div className="flex items-center gap-3 rounded-xl bg-white/[0.05] p-2.5">
+                    <img src="/images/qr/mastergrowbot-app-download.svg" width={92} height={92} loading="lazy" decoding="async" className="h-[92px] w-[92px] shrink-0 rounded-lg bg-white" alt="QR code to download MasterGrowbot AI. It opens the App Store on iPhone or Google Play on Android." />
+                    <p className="text-xs leading-relaxed text-white/75 font-sans"><strong className="block text-sm text-white">Reading on a computer?</strong>Scan to get the app on your phone.</p>
+                  </div>
                 </div>
               )}
 

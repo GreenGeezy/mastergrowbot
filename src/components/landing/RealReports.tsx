@@ -28,7 +28,7 @@ export const realReports: Report[] = [
   {
     key: 'leaf',
     tab: 'Sick leaf',
-    image: '/images/grow/cannabis-leaf-yellowing-brown-spots.webp',
+    image: '/images/grow/cannabis-leaf-yellowing-brown-spots-900.webp',
     alt: 'Cannabis fan leaf with yellowing between the veins and brown spots, analyzed by MasterGrowbot AI',
     photoNote: 'Yellowing between the veins with brown spots on a fan leaf.',
     diagnosis: 'Calcium and Magnesium Deficiency (Likely Root-Zone pH Lockout)',
@@ -49,7 +49,7 @@ export const realReports: Report[] = [
   {
     key: 'tent',
     tab: 'Flowering plant',
-    image: '/images/grow/flowering-cannabis-plant-led-tent.webp',
+    image: '/images/grow/flowering-cannabis-plant-led-tent-900.webp',
     alt: 'Flowering cannabis plant under an LED light in a grow tent at 78.1F and 52 percent humidity, analyzed by MasterGrowbot AI',
     photoNote: 'A whole plant in flower under LED, with the room at 78.1F and 52% humidity.',
     diagnosis: 'Healthy',
