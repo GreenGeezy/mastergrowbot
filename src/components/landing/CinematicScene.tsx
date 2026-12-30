@@ -30,12 +30,22 @@ export default function CinematicScene({ name, alt }: { name: string; alt: strin
     drag: false, paused, onSlow: () => setClip(cropOf(photo.current!)), onFrame: s => follow(s.frame),
     load: async () => {
       const img = photo.current!; if (matchMedia('(prefers-reduced-motion: reduce)').matches) throw new Error('still');
-      if (!img.complete) await new Promise(r => img.addEventListener('load', r, { once: true })); const crop = cropOf(img);
-      const [{ PhotoScene }, mask, layers, depth] = await Promise.all([import('../three-d/photoScene'), picture(`${DIR}${name}-motion.webp`), picture(`${DIR}${name}-layers.webp`), picture(`${DIR}${name}-depth.webp`), img.decode(), ...SCREENS.map(s => picture(`/images/hero-v5/${s}.webp`))]);
-      return c => { try { return new PhotoScene(c, img, mask, layers, depth, CROPS[crop]); } catch (e) { setClip(crop); throw e; } };
+      const loaded = img.complete ? undefined : new Promise(r => img.addEventListener('load', r, { once: true }));
+      const [{ PhotoScene }, mask, layers, depth] = await Promise.all([import('../three-d/photoScene'), picture(`${DIR}${name}-motion.webp`), picture(`${DIR}${name}-layers.webp`), picture(`${DIR}${name}-depth.webp`), loaded, ...SCREENS.map(s => picture(`/images/hero-v5/${s}.webp`))]);
+      return async c => { const crop = cropOf(img); try { return await PhotoScene.create(c, img, mask, layers, depth, CROPS[crop]); } catch (e) { setClip(crop); throw e; } };
     },
   });
   useEffect(() => { if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__hero = scene; }, [scene]);
+  // The phone is there right away, filming the photo, while the moving scene gets ready behind it.
+  useEffect(() => {
+    const img = photo.current, el = overlay.current, view = phone.current?.querySelector<HTMLCanvasElement>('[data-view]'); if (live || !img || !el || !view) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) setStage('thriving');
+    const place = () => {
+      if (!img.naturalWidth) return; const crop = CROPS[cropOf(img)], k = img.naturalWidth / crop[2], pos = parseFloat(getComputedStyle(img).objectPosition) / 100, fit = Math.max(img.clientWidth / crop[2], img.clientHeight / crop[3]);
+      el.style.setProperty('--door', `${((1026 - crop[0]) * fit + (img.clientWidth - crop[2] * fit) * pos).toFixed(1)}px`); view.getContext('2d')?.drawImage(img, (1036 - crop[0]) * k, 356 * k, 254 * k, 514 * k, 0, 0, view.width, view.height);
+    };
+    place(); img.addEventListener('load', place); window.addEventListener('resize', place); return () => { img.removeEventListener('load', place); window.removeEventListener('resize', place); };
+  }, [live, clip]);
   useEffect(() => { poke.current(); if (paused) video.current?.pause(); else void video.current?.play().catch(() => {}); }, [paused, poke, clip]);
   useEffect(() => {
     const img = photo.current; if (!img || !live) return;
@@ -51,6 +61,6 @@ export default function CinematicScene({ name, alt }: { name: string; alt: strin
       {clip && <video ref={video} key={clip} src={`${CLIPS}${clip}.webm`} muted loop autoPlay playsInline aria-hidden="true" onTimeUpdate={e => { follow({ stage: stageAt(e.currentTarget.currentTime, false) }); }} onError={() => setClip('')} />}
       {(live || clip) && <div className="cinema-media-label"><button type="button" aria-label={paused ? 'Play background motion' : 'Pause background motion'} onClick={() => setPaused(p => !p)}>{paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}</button></div>}
     </div>
-    {(live || clip) && <div ref={overlay} className={`mg-story-layer ${clip ? 'is-clip' : ''}`} data-stage={stage}>{!clip && <><span className="mg-pin is-a" aria-hidden="true"><b>Yellow between the veins</b></span><span className="mg-pin is-b" aria-hidden="true"><b>Brown spots</b></span></>}<HeroPhone ref={phone} stage={stage} clip={Boolean(clip)} /></div>}
+    <div ref={overlay} className={`mg-story-layer ${clip ? 'is-clip' : ''}`} data-stage={stage}>{!clip && <><span className="mg-pin is-a" aria-hidden="true"><b>Yellow between the veins</b></span><span className="mg-pin is-b" aria-hidden="true"><b>Brown spots</b></span></>}<HeroPhone ref={phone} stage={stage} clip={Boolean(clip)} /></div>
   </>;
 }

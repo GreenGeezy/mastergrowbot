@@ -1,5 +1,5 @@
 import { ease, healthAt, stageAt, STORY as S, type Stage } from './heroStory';
-import { PlantCloud, readMap } from './plantCloud';
+import { CLOUD_FS, CLOUD_VS, PlantCloud, readMap } from './plantCloud';
 import type { SceneLike } from './useScene';
 
 /** Which part of the full photo an image shows: x, y, width, height in photo pixels. */
@@ -82,6 +82,12 @@ void main(){
 }`;
 
 const NAMES = ['uRes', 'uSize', 'uOff', 'uCam', 'uEye', 'uCrop', 'uT', 'uAmp', 'uSick', 'uHeal', 'uThrive', 'uScan', 'uMark', 'uHolo', 'uTurn', 'uNight', 'uImg', 'uMask', 'uLayers', 'uMap'] as const;
+type Link = { program: WebGLProgram; fs: WebGLShader };
+/** Starts building a drawing program without waiting for it. */
+const link = (gl: WebGL2RenderingContext, vs: string, fs: string): Link => {
+  const program = gl.createProgram()!; let last!: WebGLShader; for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]] as const) { last = gl.createShader(type)!; gl.shaderSource(last, src); gl.compileShader(last); gl.attachShader(program, last); }
+  gl.linkProgram(program); return { program, fs: last };
+};
 /** The leaves the app points at, in photo pixels. */
 const PINS: [number, number][] = [[1126, 738], [1284, 692]];
 
@@ -93,14 +99,18 @@ export class PhotoScene implements SceneLike {
   private gl: WebGL2RenderingContext; private at: Record<string, WebGLUniformLocation | null> = {}; private tex: WebGLTexture[] = []; private program: WebGLProgram;
   private t = 0; private look = [0, 0]; private aim = [0, 0]; private pos = [0.5, 0.5]; private crop: Crop = [0, 0, 1672, 941];
 
-  constructor(private canvas: HTMLCanvasElement, img: HTMLImageElement, mask: HTMLImageElement, layers: HTMLImageElement, map: HTMLImageElement, crop: Crop) {
+  /** Compiles in the background, so the page stays responsive while the scene gets ready. */
+  static async create(canvas: HTMLCanvasElement, img: HTMLImageElement, mask: HTMLImageElement, layers: HTMLImageElement, map: HTMLImageElement, crop: Crop) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
-    if (!gl) throw new Error('3D unavailable'); this.gl = gl;
-    const make = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const p = this.program = gl.createProgram()!; const fs = make(gl.FRAGMENT_SHADER, FS); gl.attachShader(p, make(gl.VERTEX_SHADER, VS)); gl.attachShader(p, fs); gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(p) || 'link');
+    if (!gl) throw new Error('3D unavailable'); const main = link(gl, VS, FS), cloud = link(gl, CLOUD_VS, CLOUD_FS), ext = gl.getExtension('KHR_parallel_shader_compile');
+    if (ext) for (const { program } of [main, cloud]) while (!gl.isContextLost() && !gl.getProgramParameter(program, ext.COMPLETION_STATUS_KHR)) await new Promise(r => setTimeout(r, 25));
+    return new PhotoScene(canvas, gl, main, cloud, img, mask, layers, map, crop);
+  }
+  private constructor(private canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, main: Link, cloud: Link, img: HTMLImageElement, mask: HTMLImageElement, layers: HTMLImageElement, map: HTMLImageElement, crop: Crop) {
+    this.gl = gl; const p = this.program = main.program;
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(main.fs) || gl.getProgramInfoLog(p) || 'link');
     gl.useProgram(p); NAMES.forEach(k => { this.at[k] = gl.getUniformLocation(p, k); }); gl.uniform1i(this.at.uImg, 0); gl.uniform1i(this.at.uMask, 1); gl.uniform1i(this.at.uLayers, 2); gl.uniform1i(this.at.uMap, 3);
-    this.tex = [this.upload(0, img), this.upload(1, mask), this.upload(2, layers), this.upload(3, map)]; this.cloud = new PlantCloud(gl, readMap(map), readMap(layers, [816, 0, 320, 579]), readMap(img, crop, [1024, 320, 320, 579])); gl.activeTexture(gl.TEXTURE3); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); this.place(img, crop);
+    this.tex = [this.upload(0, img), this.upload(1, mask), this.upload(2, layers), this.upload(3, map)]; this.cloud = new PlantCloud(gl, cloud.program, readMap(map), readMap(layers, [816, 0, 320, 579]), readMap(img, crop, [1024, 320, 320, 579])); gl.activeTexture(gl.TEXTURE3); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); this.place(img, crop);
   }
   private upload(unit: number, src: HTMLImageElement) {
     const gl = this.gl, t = gl.createTexture()!; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);

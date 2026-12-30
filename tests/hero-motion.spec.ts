@@ -36,6 +36,12 @@ test('homepage phone never covers the words or the download buttons', async ({ p
   }
 });
 
+test('homepage headline stays on two lines on every phone, and the phone picture is there before the scene moves', async ({ page }) => {
+  await page.route('**/photoScene*', r => r.abort()); await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/'); await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('.mg-phone')).toBeVisible({ timeout: 10000 });
+  for (const width of [360, 375, 390, 412, 430]) { await page.setViewportSize({ width, height: 800 }); const lines = await page.locator('#hero-title').evaluate(el => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight))); expect(lines, `${width}px`).toBe(2); }
+});
+
 test('homepage headline is never cut off', async ({ page }) => {
   await page.goto('/'); await page.evaluate(() => document.fonts.ready);
   await expect(page.locator('#hero-title')).toHaveText('Spot problems early. Grow with confidence.');

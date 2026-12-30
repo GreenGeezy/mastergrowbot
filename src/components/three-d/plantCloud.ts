@@ -11,7 +11,7 @@ export function readMap(img: HTMLImageElement, from?: Crop, area?: Crop): Pixels
   g.drawImage(img, ...box, 0, 0, W, H); return g.getImageData(0, 0, W, H).data;
 }
 
-const VS = `#version 300 es
+export const CLOUD_VS = `#version 300 es
 precision highp float; layout(location=0) in vec4 aPos; layout(location=1) in vec2 aSeed;
 uniform vec2 uRes,uSize,uOff,uCam; uniform vec4 uCrop,uLook; uniform vec3 uStory; uniform float uZoom,uT,uAmp,uUnit; out vec4 vC;
 void main(){
@@ -28,17 +28,15 @@ void main(){
   vC=vec4(mix(c,vec3(1.),hot*.55),a); gl_PointSize=max(1.4,uUnit*(.95+1.05*d*d+.3*hot+.6*sick)*(1.+.25*lift));
   if(p.x<1031.)vC.a*=smoothstep(1022.,1034.,p.x);
 }`;
-const FS = `#version 300 es
+export const CLOUD_FS = `#version 300 es
 precision mediump float; in vec4 vC; uniform float uKind; out vec4 o;
 void main(){float a=vC.a; if(uKind<.5){vec2 v=gl_PointCoord*2.-1.;a*=smoothstep(1.,.25,dot(v,v));}else a*=.42; o=vec4(vC.rgb*a,a);}`;
 
 /** A 3D copy of the plants made of light: points on the leaf edges and veins, joined into a mesh, placed by the depth map. */
 export class PlantCloud {
-  private program: WebGLProgram; private vao: WebGLVertexArrayObject; private buffers: WebGLBuffer[] = []; private at: Record<string, WebGLUniformLocation | null> = {}; private points = 0; private links = 0;
-  constructor(private gl: WebGL2RenderingContext, map: Pixels, sick: Pixels, good: Pixels) {
-    const make = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const p = this.program = gl.createProgram()!, vs = make(gl.VERTEX_SHADER, VS); gl.attachShader(p, vs); gl.attachShader(p, make(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getShaderInfoLog(vs) || gl.getProgramInfoLog(p) || 'cloud');
+  private vao: WebGLVertexArrayObject; private buffers: WebGLBuffer[] = []; private at: Record<string, WebGLUniformLocation | null> = {}; private points = 0; private links = 0;
+  constructor(private gl: WebGL2RenderingContext, private program: WebGLProgram, map: Pixels, sick: Pixels, good: Pixels) {
+    const p = program; if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'cloud');
     ['uRes', 'uSize', 'uOff', 'uCam', 'uCrop', 'uLook', 'uStory', 'uZoom', 'uT', 'uAmp', 'uUnit', 'uKind'].forEach(k => { this.at[k] = gl.getUniformLocation(p, k); });
     // One point per small cell, on the strongest leaf edge inside it.
     const cell = 3, cols = Math.floor(W / cell), rows = Math.floor(H / cell), index = new Int32Array(cols * rows).fill(-1), data: number[] = [], seeds: number[] = [];

@@ -39,11 +39,11 @@
 @media(min-width:1200px){.cinematic-site .mg-hero h1{font-size:clamp(40px,3.4vw,54px)}.cinematic-site .mg-hero-lede{max-width:480px}.cinematic-site .mg-hero-copy .premium-button{padding:0 17px;font-size:15px;gap:8px}.mg-hero-copy .premium-actions{gap:10px}}
 @media(min-width:1200px) and (max-height:800px){.mg-phone{--w:200px;top:84px}}
 /* Tablets: the phone sits over the shirt, clear of the words, the plants and the face */
-@media(min-width:768px) and (max-width:1300px){.mg-hero-content{padding-inline:36px}}
+@media(min-width:768px) and (max-width:1365px){.cinematic-site .mg-hero-content{width:100%;max-width:none;margin-inline:0;padding-inline:36px}}
 @media(min-width:768px) and (max-width:1199px){.mg-phone{--w:168px;left:auto;right:26px;top:calc(100% - 442px)}.mg-phone-step{margin-top:18px}.mg-phone-step b{font-size:15px}.mg-phone .mg-phone-tilt{transform:rotateY(-14deg) rotateX(3deg)!important}.mg-pin.is-b{display:none}}
-@media(max-width:767px){.mg-hero-stage>.cinema-scene{height:calc(56vh + 38px);min-height:418px;max-height:558px;margin-top:-38px}.mg-hero-eyebrow{display:none}.mg-hero-stage .cinema-media-label{top:50px}.mg-hero-content{margin-top:-172px}
+@media(max-width:767px){.mg-hero-stage>.cinema-scene{height:calc(56vh + 38px);min-height:418px;max-height:558px;margin-top:-38px}.mg-hero-eyebrow{display:none}.mg-hero-stage .cinema-media-label{top:50px}.mg-hero-content{margin-top:-172px}.cinematic-site .mg-hero-content{width:100%;max-width:none;margin-inline:0;padding-inline:20px}
   .mg-phone{--w:clamp(82px,calc((max(56vh,380px) - 202px)/2.17),118px);left:16px;top:10px;perspective:700px}.mg-phone-step{position:absolute;left:4px;top:calc(100% + 12px);width:max-content;margin:0;gap:10px;align-items:baseline}.mg-phone-step ol{display:none}.mg-phone-step b{font-size:16px;white-space:nowrap}
   .mg-pin{display:none}.cinematic-site .mg-hero h1{font-size:clamp(29px,8.7vw,40px);line-height:1.08}.cinematic-site .mg-hero h1 em{display:block}}
 @media(min-width:768px) and (max-height:480px){.mg-story-layer{display:none}}
 @media(prefers-reduced-motion:reduce){.mg-phone *,.mg-pin{animation:none!important;transition:none!important}}
-@media(min-width:1200px) and (max-width:1365px){.mg-phone{--w:178px}.mg-phone-step b{font-size:15px;white-space:nowrap}.mg-hero-content{padding-inline:20px}.cinematic-site .mg-hero h1{font-size:40px}.cinematic-site .mg-hero-lede{max-width:430px}.cinematic-site .mg-hero-copy .premium-button{padding:0 12px;font-size:14px;gap:6px}}
+@media(min-width:1200px) and (max-width:1365px){.mg-phone{--w:178px}.mg-phone-step b{font-size:15px;white-space:nowrap}.cinematic-site .mg-hero-content{padding-inline:36px 0}.cinematic-site .mg-hero h1{font-size:40px}.cinematic-site .mg-hero-lede{max-width:430px}.cinematic-site .mg-hero-copy .premium-button{padding:0 12px;font-size:14px;gap:6px}}

@@ -5,7 +5,7 @@ export type SceneLike = {
   resize(w: number, h: number, dpr: number): void; dispose(): void;
   yaw: number; yawVel: number; dragging: boolean; spin: boolean;
 };
-type Options<T> = { load: () => Promise<(canvas: HTMLCanvasElement) => T>; onReady?: (scene: T) => void; onFrame?: (scene: T) => void; drag?: boolean; paused?: boolean; /** The device cannot animate this smoothly. */ onSlow?: () => void };
+type Options<T> = { load: () => Promise<(canvas: HTMLCanvasElement) => T | Promise<T>>; onReady?: (scene: T) => void; onFrame?: (scene: T) => void; drag?: boolean; paused?: boolean; /** The device cannot animate this smoothly. */ onSlow?: () => void };
 
 /**
  * Runs a WebGL scene politely: loads it only when it is about to be seen, draws only while on screen,
@@ -40,7 +40,7 @@ export function useScene<T extends SceneLike>(host: RefObject<HTMLElement>, canv
       if (loading || dead) return; loading = true;
       try {
         const make = await opts.current.load(); if (dead) return;
-        const s = make(el); scene.current = s; size(); opts.current.onReady?.(s); s.render(0, 1, motion.matches); opts.current.onFrame?.(s); setLive(true); last = performance.now(); run();
+        const s = await make(el); if (dead) { s.dispose(); return; } scene.current = s; size(); opts.current.onReady?.(s); s.render(0, 1, motion.matches); opts.current.onFrame?.(s); setLive(true); last = performance.now(); run();
       } catch { /* the poster image stays */ }
     };
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); void start(); } }, { rootMargin: '500px 0px' });
