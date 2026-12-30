@@ -15,6 +15,7 @@ import "./premium.css";
 import "./premium-release.css";
 import "./cinematic.css";
 import "./hero-v4.css";
+import "./hero-v5.css";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Monitor } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";

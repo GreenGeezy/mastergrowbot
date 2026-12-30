@@ -43,7 +43,7 @@ export default function HeroSection() {
       <div className="premium-wrap mg-hero-content">
         <div className="mg-hero-copy">
           <p className="mg-hero-eyebrow"><span className="mg-pulse" aria-hidden="true"/>Your AI master grower, in your pocket</p>
-          <h1 id="hero-title">Catch plant problems <em>before they cost your harvest</em></h1>
+          <h1 id="hero-title">Spot problems early. <em>Grow with confidence.</em></h1>
           <p className="mg-hero-lede">Snap a photo of your cannabis plant to identify pests, disease, deficiencies and harvest timing. Then get a clear action plan built for your grow.</p>
           <AppActions/>
           <ul className="mg-hero-trust" aria-label="Why growers download MasterGrowbot AI">

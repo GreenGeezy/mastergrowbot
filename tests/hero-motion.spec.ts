@@ -19,15 +19,26 @@ test('homepage hero moves on a computer and a phone, and can be paused', async (
 });
 
 test('homepage hero tells the whole story, from sick plants to healthy ones', async ({ page }) => {
-  test.setTimeout(60000); await page.setViewportSize({ width: 1366, height: 768 }); await page.goto('/'); const card = page.locator('.mg-story');
-  await expect(card).toHaveAttribute('data-stage', 'diagnosis', { timeout: 25000 }); await expect(card).toContainText('Cal-Mag deficiency'); await expect(card).toContainText('Example'); await expect(card.locator('[data-health]')).toHaveText('55');
-  await expect(card).toHaveAttribute('data-stage', 'plan', { timeout: 8000 }); await expect(card).toContainText('Check and adjust pH');
-  await expect(card).toHaveAttribute('data-stage', 'thriving', { timeout: 12000 }); await expect(card.locator('[data-health]')).toHaveText('95');
+  test.setTimeout(60000); await page.setViewportSize({ width: 1366, height: 768 }); await page.goto('/'); const phone = page.locator('.mg-phone'), step = phone.locator('.mg-phone-step');
+  for (const [stage, words, report] of [['scan', 'AI checks your plant', ''], ['diagnosis', 'See what’s wrong', 'sick'], ['plan', 'Get steps to fix it', 'sick'], ['thriving', 'Healthy again', 'healthy']]) {
+    await expect(phone).toHaveAttribute('data-stage', stage, { timeout: 25000 }); await expect(step).toContainText(words); await expect(step).toContainText('Example');
+    if (report) await expect.poll(() => phone.locator(`.is-${report} .mg-phone-page`).evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(300);
+  }
+});
+
+test('homepage phone never covers the words or the download buttons', async ({ page }) => {
+  await page.goto('/'); await page.locator('.mg-phone').waitFor({ timeout: 25000 });
+  for (const [width, height] of [[360, 640], [390, 844], [820, 1180], [1024, 768], [1200, 760], [1280, 720], [1366, 768], [1536, 730], [1440, 900], [1920, 950]]) {
+    await page.setViewportSize({ width, height }); await page.waitForTimeout(400);
+    const clash = await page.evaluate(() => { const p = document.querySelector('.mg-phone')!.getBoundingClientRect(); const words = (el: Element) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+      return ['#hero-title', '.mg-hero-lede', ...['1', '2'].map(n => `.mg-hero .premium-button:nth-child(${n})`)].filter(s => { const el = document.querySelector(s)!, r = s.includes('button') ? el.getBoundingClientRect() : words(el); return r.right > p.left && r.left < p.right && r.bottom > p.top && r.top < p.bottom; }); });
+    expect(clash, `${width}x${height}`).toEqual([]);
+  }
 });
 
 test('homepage headline is never cut off', async ({ page }) => {
   await page.goto('/'); await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('#hero-title')).toHaveText('Catch plant problems before they cost your harvest');
+  await expect(page.locator('#hero-title')).toHaveText('Spot problems early. Grow with confidence.');
   for (const width of [320, 390, 768, 1024, 1280, 1366, 1520, 1920]) {
     await page.setViewportSize({ width, height: 760 });
     const fit = await page.locator('#hero-title em').evaluate(el => { const r = document.createRange(); r.selectNodeContents(el); return { text: r.getBoundingClientRect().right, box: el.getBoundingClientRect().right, page: innerWidth }; });

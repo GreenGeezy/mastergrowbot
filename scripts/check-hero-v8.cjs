@@ -75,7 +75,7 @@ function trackingEntries(page, name) {
         await page.keyboard.press('Enter');
         let events = await trackingEntries(page, `${platform}_app_click`);
         assert.equal(events.length, 1, 'One click event per keyboard activation');
-        assert.equal(events[0].hero_version, 'grow_lab_v10');
+        assert.equal(events[0].hero_version, 'grow_lab_v11');
         assert.equal(events[0].platform, platform);
         assert.equal(events[0].placement, 'homepage_hero');
         await link.locator('svg').first().click();
