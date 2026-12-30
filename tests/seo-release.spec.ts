@@ -16,13 +16,13 @@ test('all guide strings render links without executable HTML', async ({ page }) 
 test('leading AI app guide removes unsupported comparisons and retains conversion paths', async ({ page }) => {
   const path = '/grow-guides/best-ai-cannabis-growing-apps-2026';
   await page.goto(path);
-  await expect(page.getByRole('heading', {level: 1})).toHaveText('Best AI Cannabis Growing Apps: What to Compare in 2027');
+  await expect(page.getByRole('heading', {level: 1})).toHaveText('6 Best AI Cannabis Growing Apps of 2027, Ranked');
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.mastergrowbot.com${path}`);
   await expect(page.locator('article')).not.toContainText(/tested dozens|85-90|3,000|15-20%|most advanced|\$9\.99/);
-  await expect(page.getByRole('heading', {name: 'Quick answer: choose by the job, not the AI label'})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Why MasterGrowbot AI is our #1 AI grow app'})).toBeVisible();
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(s => JSON.parse(s));
-  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-16');
+  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-30');
   expect(schemas.some(s => s['@type'] === 'BreadcrumbList')).toBe(true);
   await expect(page.locator('article a[href^="https://apps.apple.com"]').first()).toBeAttached();
   await expect(page.locator('article a[href^="https://play.google.com"]').first()).toBeAttached();
@@ -146,12 +146,12 @@ test('target has correct content, links, schema and mobile layout', async ({ pag
   await page.setViewportSize({ width: 390, height: 844 });
   const response = await page.goto(target);
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cannabis Grow Journal Apps: How to Choose in 2026');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cannabis Grow Journal Apps: How to Choose in 2027');
   const article = page.locator('article');
   expect(await article.innerText()).not.toMatch(/\[[^\]\n]+\]\([^)\n]+\)|15-25%|78%|23%|After testing|Rated 5 Stars/);
   const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
   const schemas = scripts.map(s => JSON.parse(s));
-  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-09-06');
+  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-30');
   expect(schemas.some(s => s['@type'] === 'BreadcrumbList')).toBe(true);
   expect(await page.locator('meta[name="robots"]').evaluateAll(nodes => nodes.map(n => n.getAttribute('content')).join(' '))).not.toMatch(/noindex/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -184,7 +184,7 @@ test('cultivation software guide has updated checklist, schema date and body CTA
   await expect(page.getByRole('heading', { name: 'Software Selection Checklist Before You Subscribe' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Source Notes and Current Product Pages' })).toBeVisible();
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(s => JSON.parse(s));
-  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-09-08');
+  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-30');
 
   await page.evaluate(() => {
     (window as unknown as { captured: unknown[][] }).captured = [];
@@ -213,14 +213,14 @@ test('AI plant diagnosis guide targets rising diagnosis-app intent', async ({ pa
   await page.goto(diagnosisTarget);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.mastergrowbot.com${diagnosisTarget}`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Best AI Plant Diagnosis Apps for Cannabis Growers');
-  expect(await page.title()).toMatch(/Best AI Plant Diagnosis Apps/);
+  expect(await page.title()).toMatch(/Best AI Cannabis Plant Diagnosis Apps/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /AI plant diagnosis apps for cannabis growers/i);
   await expect(page.getByRole('heading', { name: 'Direct Answer: Best AI Plant Diagnosis App for Cannabis' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'How to Choose an AI Plant Diagnosis App' })).toBeVisible();
   await expect(page.locator('article')).toContainText('guidance, not certainty');
 
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(s => JSON.parse(s));
-  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-28');
+  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-30');
   for (const href of [
     '/grow-tech',
     '/grow-guides/cannabis-plant-identifier-apps-2026',
@@ -257,7 +257,7 @@ test('plant identifier guide targets app-comparison intent with safer claims', a
   await expect(page.locator('article')).not.toContainText(/85|90|95|Gemini 3\.1|tested dozens|treatment protocols/i);
 
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(s => JSON.parse(s));
-  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-21');
+  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-30');
   for (const href of [
     '/grow-guides/best-ai-plant-diagnosis-apps-cannabis',
     '/grow-guides/best-ai-plant-cameras-cannabis-growers-2026',
@@ -291,9 +291,9 @@ test('BudLabs comparison is crawlable, disclosed and tracks mobile store clicks 
   await page.goto(path);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.mastergrowbot.com${path}`);
   await expect(page.locator('article')).toContainText('MasterGrowbot publishes this comparison');
-  await expect(page.locator('article table')).toContainText('Advanced Nutrients');
+  await expect(page.locator('article table').first()).toContainText('Advanced Nutrients');
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(s => JSON.parse(s));
-  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-10-16');
+  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-30');
   expect(schemas.some(s => s['@type'] === 'BreadcrumbList')).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.evaluate(() => {
@@ -321,9 +321,9 @@ test('GrowDoc comparison is crawlable, disclosed and tracks mobile store clicks 
   await page.goto(path);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://www.mastergrowbot.com${path}`);
   await expect(page.locator('article')).toContainText('MasterGrowbot publishes this comparison');
-  await expect(page.locator('article table')).toContainText('Cannabis plant doctor');
+  await expect(page.locator('article table').first()).toContainText('Cannabis plant doctor');
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(s => JSON.parse(s));
-  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-10-18');
+  expect(schemas.find(s => s['@type'] === 'Article')?.dateModified).toContain('2026-12-30');
   expect(schemas.some(s => s['@type'] === 'BreadcrumbList')).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.evaluate(() => {

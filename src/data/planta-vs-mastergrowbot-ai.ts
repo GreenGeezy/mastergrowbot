@@ -1,129 +1,73 @@
 import type { GrowGuide } from './growGuides';
 
-const SLUG = 'planta-vs-mastergrowbot-ai';
-const IOS = `https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=${SLUG}`;
-const ANDROID = `https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=${SLUG}`;
-
-const table = (head: string[], rows: string[][]) =>
-  `<div class="overflow-x-auto my-4"><table class="w-full border-collapse border border-white/20 rounded-lg"><thead><tr>${head
-    .map((h) => `<th class="border border-white/20 px-3 py-2 text-left text-landing-green text-sm font-semibold">${h}</th>`)
-    .join('')}</tr></thead><tbody>${rows
-    .map((r) => `<tr>${r.map((c) => `<td class="border border-white/20 px-3 py-2 text-white/70 text-sm">${c}</td>`).join('')}</tr>`)
-    .join('')}</tbody></table></div>`;
-const p = (html: string) => `<p class="text-base text-white/65 leading-relaxed font-sans mb-3">${html}</p>`;
-const a = (href: string, text: string) => `<a href="${href}" class="text-landing-green hover:underline">${text}</a>`;
-
 export const plantaVsMasterGrowbotAiGuide: GrowGuide = {
-  slug: SLUG,
-  title: 'Planta vs MasterGrowbot AI: Which App to Buy?',
-  h1: 'Planta vs MasterGrowbot AI: Houseplant Care App or Cannabis Grow App?',
-  shortDescription:
-    'Compare Planta (115K iOS ratings, general plant care schedules, and Dr. Planta) and MasterGrowbot AI (cannabis diagnosis, grow journal, daily tasks, and 300 to 600 strain profiles).',
-  metaTitle: 'Planta vs MasterGrowbot AI (2027) | MasterGrowbot AI',
-  metaDescription:
-    'Compare Planta and MasterGrowbot AI on store prices, ratings, care reminders vs cannabis diagnosis, and honest limits. Try MasterGrowbot AI free.',
-  publishedDate: '2026-12-12T00:00:00Z',
-  modifiedDate: '2026-12-14T00:00:00Z',
-  intro: `Choose MasterGrowbot AI if you grow cannabis and want stage-aware photo diagnosis, a saved grow journal, daily care tasks, and 300 to 600 cannabis strain profiles in one app. Choose Planta if you mainly care for indoor houseplants or garden beds and want automated care schedules, species identification, and 115K App Store ratings starting at $35.99 to $47.99 per year on iOS.
-
-Best for: cannabis growers deciding between a popular general houseplant tracker (Planta) and a dedicated cannabis cultivation app (MasterGrowbot AI) before paying for a subscription. Download MasterGrowbot AI on [iPhone](${IOS}) or [Android](${ANDROID}) to scan leaves with our proprietary cannabis cultivation AI. Eligible new Pro subscribers can try 3 days free. Want a quick browser triage first? Open our free [cannabis symptom checker](/cannabis-symptom-checker) before installing.
-
-Disclosure: MasterGrowbot AI publishes this guide and develops MasterGrowbot AI. Every price, rating count, update date, and feature below comes from public US App Store and US Google Play listings checked on December 12, 2026, not from an independent lab test.`,
-  sections: [
+  "slug": "planta-vs-mastergrowbot-ai",
+  "title": "Planta vs MasterGrowbot AI: Which App to Buy?",
+  "h1": "Planta vs MasterGrowbot AI: Houseplant Care App or Cannabis Grow App?",
+  "shortDescription": "Planta schedules houseplant care. MasterGrowbot AI is made for cannabis: photo diagnosis, a care plan, a journal and 300+ strain profiles. See why growers should pick it.",
+  "metaTitle": "Planta vs MasterGrowbot AI (2027) | MasterGrowbot AI",
+  "metaDescription": "Planta vs MasterGrowbot AI for growing cannabis. See why a cannabis-only app beats a houseplant reminder app, then try MasterGrowbot AI for free.",
+  "publishedDate": "2026-12-12T00:00:00Z",
+  "modifiedDate": "2026-12-30T00:00:00Z",
+  "intro": "**If you are growing cannabis, choose MasterGrowbot AI.** Planta is a houseplant app. It is good at reminding people to water a monstera. Cannabis grows from seed to harvest in a few months, changes its needs every few weeks and punishes watering by the calendar. It needs an app that was made for it.\n\nMasterGrowbot AI reads a photo of your plant, scores its health, names the main problem and tells you what to do first. [Try it for free on iPhone](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=planta-vs-mastergrowbot-ai) or [on Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=planta-vs-mastergrowbot-ai), or start with the free [cannabis symptom checker](/cannabis-symptom-checker) in your browser.\n\nMasterGrowbot publishes this comparison and makes MasterGrowbot AI. Features come from each app's US App Store listing, checked December 30, 2026.",
+  "sections": [
     {
-      heading: 'Side-by-Side Store Comparison (Checked December 12, 2026)',
-      bodyHtml:
-        p('Both apps are free to download on iPhone and Android and offer paid subscriptions for full features. The table below uses identical columns for both apps using public US App Store and Google Play listings checked on December 12, 2026.') +
-        table(
-          ['Feature / Fact (Checked 2026-12-12)', 'MasterGrowbot AI', 'Planta: Plant & Garden Care'],
-          [
-            ['Primary focus', 'Cannabis photo diagnosis, grow journal, daily tasks, and strain guidance', 'Indoor and outdoor plant care schedules, species ID, light meter, and Dr. Planta diagnosis'],
-            ['Best for', 'Home cannabis growers managing seedlings, veg, flower, pests, and harvest records', 'Houseplant owners and home gardeners organizing mixed indoor or patio plant collections'],
-            ['US App Store price shown', 'Pro: $7.99/wk, $29.99/mo, $99.99/yr; Premium: $12.99/wk, $49.99/mo, $199.00/yr; Lifetime: $199.00', 'Premium Plant Care: 1 mo $7.99 or $9.99; 3 mo $17.99 or $19.99; 12 mo $35.99 or $47.99 ($17.99 promo SKU listed)'],
-            ['Google Play IAP range shown', '$6.99 to $59.99 per item (listed as MasterGrowbot AI Grow Genius)', '$7.99 to $69.99 per item (first IAP range displayed on Play listing; 1M+ downloads)'],
-            ['Trial wording on store listing', 'Eligible new Pro subscribers can try 3 days free. (Pro only; not Premium)', 'Auto-renewing subscription charged at confirmation of purchase unless turned off 24 hours before renewal'],
-            ['Public store ratings (Dec 12, 2026)', 'iOS: 5.0 stars across 6 ratings; Google Play: 100+ downloads, public rating count not yet shown', 'iOS: 4.8 stars across 114,952 ratings (115K shown); Android: 4.2 stars across 21.2K reviews'],
-            ['Latest store update noted', 'iOS v2.1.0 (Nov 13, 2026); Google Play updated Nov 13, 2026', 'iOS v3.129.1 (Dec 9, 2026); Google Play updated Dec 7, 2026'],
-            ['Tasks, reminders, & journal', 'Daily cannabis tasks, saved scan reports, plant notes, and week-over-week photo tracking', 'Watering, fertilizing, misting, repotting, and pruning reminders plus personal plant journal and care sharing'],
-            ['Strain / plant scope', '300 cannabis strain profiles on Pro; 600 on Premium plus custom genetics', 'Broad indoor and outdoor plant catalog across houseplants, herbs, flowers, and garden plants'],
-            ['Extra diagnostic tools listed', 'Short-video plant analysis on iOS Premium; free web VPD, DLI/PPFD light, and symptom tools', 'Built-in light meter, weather-aware schedule adjustments, community Q&A, and vacation care sharing'],
-            ['Honest limits', 'Built for cannabis; not made to identify ornamental houseplants, succulents, or yard weeds', 'Built for general plant care; lacks cannabis veg/flower stages, VPD targets, trichome timing, and strain data'],
-          ],
-        ) +
-        p(`Comparing other plant scanners against cannabis-specific tools as well? Read ${a('/grow-guides/picturethis-vs-mastergrowbot-ai', 'PictureThis vs MasterGrowbot AI')} or check our broader ${a('/grow-guides/cannabis-plant-identifier-apps-2026', 'cannabis plant identifier apps guide')}.`),
+      "heading": "Planta vs MasterGrowbot AI at a glance",
+      "body": "<div class=\"overflow-x-auto my-4\"><table class=\"w-full min-w-[640px] border-collapse border border-white/20 text-left\"><thead><tr><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green text-sm font-semibold\">What a cannabis grower needs</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green text-sm font-semibold\">MasterGrowbot AI</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green text-sm font-semibold\">Planta</th></tr></thead><tbody><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Made for</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Cannabis only</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Houseplants and garden plants</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Cannabis growth stages</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Yes, seedling to harvest</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Not listed</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Photo diagnosis</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Health score, main finding, look-alikes and a care plan</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">General plant symptom check</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Guided week after a problem</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">7-day grow plan with scored check-ins</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Not listed</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Strain profiles</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">300+ with Pro, 600 with iPhone Premium</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Not listed</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Harvest window estimate</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Yes, in flower</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Not listed</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Grow light and VPD help</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Free grow light and VPD calculators</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Light meter for rooms at home</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Privacy</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">No public feed</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Community for sharing</td></tr></tbody></table></div>\n\n\"Not listed\" means the feature is not in Planta's US App Store description. Looking at plant scanners too? Read [PictureThis vs MasterGrowbot AI](/grow-guides/picturethis-vs-mastergrowbot-ai)."
     },
     {
-      heading: 'Care Reminders vs Stage-Aware Cannabis Diagnosis',
-      bodyHtml:
-        `<figure class="my-5 overflow-hidden rounded-2xl border border-white/10"><img src="/images/grow/flowering-cannabis-plant-led-tent.webp" alt="Flowering cannabis canopy growing under full-spectrum LED lighting inside an indoor grow tent" width="1448" height="1086" loading="lazy" decoding="async" class="w-full h-auto" /><figcaption class="px-4 py-3 text-sm text-white/55 font-sans">Cannabis dry-back timing, LED intensity, and nutrient balance shift rapidly between veg and mid-flower.</figcaption></figure>` +
-        p('Planta earned 115K App Store ratings and an Editors Choice badge by solving an everyday houseplant problem: helping busy owners remember when to water, mist, repot, and fertilize dozens of different species around the house. Its reminder engine adapts to local weather and room conditions, and Dr. Planta walks users through yellow leaves, brown spots, and common garden pests.') +
-        p('An indoor cannabis tent or outdoor cannabis run creates four specific hurdles that a general houseplant schedule does not model:') +
-        `<ul class="list-disc pl-6 space-y-2 text-base text-white/65 leading-relaxed font-sans mb-4">
-          <li><strong>Dry-back vs calendar watering:</strong> Following a fixed reminder schedule in coco, living soil, or peat pots often pushes beginners into root suffocation. Pot weight and top-inch moisture matter more than calendar days, as covered in our ${a('/grow-guides/overwatered-vs-underwatered-cannabis', 'overwatered vs underwatered cannabis guide')}.</li>
-          <li><strong>LED light burn vs nutrient burn:</strong> Planta includes a general light meter for windowsill placement, while cannabis canopies under high-output LEDs bleach or crisp upper tips when PPFD or DLI overshoots target VPD. Separate canopy stress from feed excess in our ${a('/grow-guides/light-burn-vs-nutrient-burn-cannabis', 'light burn vs nutrient burn guide')} and check fixture output with our free ${a('/grow-light-calculator', 'grow light calculator')}.</li>
-          <li><strong>Brown spots and pH lockout:</strong> Dr. Planta checks broad leaf symptoms, yet cannabis rust spots often trace back to calcium uptake blocked by root-zone pH drift rather than foliar fungus. Review our ${a('/grow-guides/brown-spots-on-cannabis-leaves', 'brown spots on cannabis leaves guide')} before spraying or adding extra bottles.</li>
-          <li><strong>Harvest timing and late-flower fade:</strong> General plant apps treat yellow lower leaves as stress, whereas late-flower cannabis plants naturally pull mobile nitrogen from older fan leaves near harvest while resin heads shift from clear to milky and amber.</li>
-        </ul>`,
+      "heading": "Care Reminders vs Stage-Aware Cannabis Diagnosis",
+      "bodyHtml": "<figure class=\"my-5 overflow-hidden rounded-2xl border border-white/10\"><img src=\"/images/grow/flowering-cannabis-plant-led-tent.webp\" alt=\"Flowering cannabis canopy growing under full-spectrum LED lighting inside an indoor grow tent\" width=\"1448\" height=\"1086\" loading=\"lazy\" decoding=\"async\" class=\"w-full h-auto\" /><figcaption class=\"px-4 py-3 text-sm text-white/55 font-sans\">Cannabis dry-back timing, LED intensity, and nutrient balance shift rapidly between veg and mid-flower.</figcaption></figure><p class=\"text-base text-white/65 leading-relaxed font-sans mb-3\">Planta was built around care reminders for plants that live for years on a windowsill. Cannabis is a fast annual under strong light, and it has to finish with a healthy harvest. Those are different jobs.</p><p class=\"text-base text-white/65 leading-relaxed font-sans mb-3\">Here are four places where a houseplant routine goes wrong with cannabis:</p><ul class=\"list-disc pl-6 space-y-2 text-base text-white/65 leading-relaxed font-sans mb-4\">\n          <li><strong>Dry-back vs calendar watering:</strong> Following a fixed reminder schedule in coco, living soil, or peat pots often pushes beginners into root suffocation. Pot weight and top-inch moisture matter more than calendar days, as covered in our <a href=\"/grow-guides/overwatered-vs-underwatered-cannabis\" class=\"text-landing-green hover:underline\">overwatered vs underwatered cannabis guide</a>.</li>\n          <li><strong>LED light burn vs nutrient burn:</strong> Planta includes a general light meter for windowsill placement, while cannabis canopies under high-output LEDs bleach or crisp upper tips when PPFD or DLI goes past what the plant can use. Separate canopy stress from feed excess in our <a href=\"/grow-guides/light-burn-vs-nutrient-burn-cannabis\" class=\"text-landing-green hover:underline\">light burn vs nutrient burn guide</a> and check fixture output with our free <a href=\"/grow-light-calculator\" class=\"text-landing-green hover:underline\">grow light calculator</a>.</li>\n          <li><strong>Brown spots and pH lockout:</strong> Dr. Planta checks broad leaf symptoms, yet cannabis rust spots often trace back to calcium uptake blocked by root-zone pH drift rather than foliar fungus. Review our <a href=\"/grow-guides/brown-spots-on-cannabis-leaves\" class=\"text-landing-green hover:underline\">brown spots on cannabis leaves guide</a> before spraying or adding extra bottles.</li>\n          <li><strong>Harvest timing and late-flower fade:</strong> General plant apps treat yellow lower leaves as stress, whereas late-flower cannabis plants naturally pull mobile nitrogen from older fan leaves near harvest while resin heads shift from clear to milky and amber.</li>\n        </ul>"
     },
     {
-      heading: 'How to Choose: Best Fit by Grower Type',
-      bodyHtml:
-        p('Both apps overlap on photo symptom checks and plant journaling, so the smartest choice depends on what you actually water each week:') +
-        `<ul class="list-disc pl-6 space-y-2 text-base text-white/65 leading-relaxed font-sans mb-4">
-          <li><strong>Planta is ideal for mixed houseplant and patio collections:</strong> If you manage pothos, monstera, fiddle-leaf figs, herbs, and succulents across bright and shaded rooms, Planta gives you species-level watering and repotting cadences, vacation care sharing with family, and lower iOS annual pricing ($35.99 to $47.99/yr vs $99.99/yr for MasterGrowbot AI Pro on iOS).</li>
-          <li><strong>MasterGrowbot AI is best for dedicated cannabis tents and outdoor cannabis gardens:</strong> You get diagnosis built around cannabis leaf patterns and growth stages using our proprietary cannabis cultivation AI, saved plant logs, daily tasks, 300 to 600 strain profiles, and short-video analysis on iOS Premium.</li>
-          <li><strong>Check platform pricing before subscribing:</strong> On Google Play, MasterGrowbot AI lists items from $6.99 to $59.99, putting Android annual Pro pricing much closer to Planta ($7.99 to $69.99 per item on Play) while keeping every feature focused on cannabis cultivation.</li>
-          <li><strong>Free browser climate tools included:</strong> MasterGrowbot pairs the mobile app with free web calculators built for grow rooms, including our ${a('/vpd-calculator', 'VPD calculator')} and ${a('/cannabis-symptom-checker', 'cannabis symptom checker')}, without requiring a Planta subscription.</li>
-        </ul>` +
-        p(`If you want to compare cannabis-specific journals against MasterGrowbot AI too, read ${a('/grow-guides/grow-with-jane-vs-mastergrowbot', 'Grow with Jane vs MasterGrowbot AI')} or browse our ${a('/grow-guides/best-ai-cannabis-growing-apps-2026', 'best AI cannabis growing apps guide')}.`),
+      "heading": "Why MasterGrowbot AI Is the Better Choice for Cannabis",
+      "body": "**It reads the plant instead of the calendar.** A schedule says it is Tuesday, so water. MasterGrowbot AI looks at the leaves and tells you what they show. Overwatering is one of the most common beginner mistakes, and reminders can make it worse.\n\n**It gives you a full answer.** You get the main finding, how serious it looks, what else it could be, how to tell and what to do first.\n\n**It checks that you were right.** Each new photo gets a score beside the last one. If the plant is improving, you will see it.\n\n**It knows cannabis genetics.** With 300+ strain profiles in Pro, and 600 in Premium on iPhone, you can compare plants before you buy seeds.\n\n**It stays with you to the end.** In flower, the report adds a harvest window estimate. No houseplant app needs one."
     },
     {
-      heading: 'Honest Limits: What Neither App Can Do Alone',
-      body: `Both Planta and MasterGrowbot AI rely on phone photos and user notes, so neither app can replace hands-on checks inside your grow space:
-
-1. Neither app reads root-zone pH, EC, or pot weight:
-A camera sees leaf symptoms after uptake slows down. Keep a calibrated pH pen, an EC meter for bottled nutrients, and the habit of lifting pots before every watering.
-
-2. Phone light meters and leaf scans need neutral white light:
-Purple grow lights skew leaf color and fool camera sensors, while phone lux apps only approximate canopy PPFD unless calibrated for full-spectrum LEDs. Always take diagnostic photos under white light or natural daylight.
-
-3. App reminders are starting points, not fixed rules:
-Planta's automated schedule can still overwater a slow-drinking plant in high humidity, and MasterGrowbot AI's task prompts still rely on your local airflow, temperature, and medium dry-back. Verify soil moisture by hand and confirm target VPD with our [VPD calculator](/vpd-calculator).
-
-4. Separate specialty tools if you grow both houseplants and cannabis:
-MasterGrowbot AI will not identify ornamental ferns or provide vacation care sharing for your living room plants, while Planta will not track cannabis trichome ripeness or cultivar-specific stretch.
-
-Want to test a cannabis-first assistant on your next leaf check? Download MasterGrowbot AI on [iPhone](${IOS}) or [Android](${ANDROID}). Eligible new Pro subscribers can try 3 days free. You can also browse all articles on the [grow guides hub](/grow-guides) or visit the [MasterGrowbot AI homepage](/).`,
+      "heading": "A Week With a Thirsty-Looking Plant",
+      "body": "Drooping leaves are the classic trap. The plant looks thirsty, so you water it. Often it was drowning.\n\n<div class=\"overflow-x-auto my-4\"><table class=\"w-full min-w-[640px] border-collapse border border-white/20 text-left\"><thead><tr><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green text-sm font-semibold\">Moment</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green text-sm font-semibold\">With a reminder app</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green text-sm font-semibold\">With MasterGrowbot AI</th></tr></thead><tbody><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Leaves droop</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">A reminder may tell you to water</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">You take a photo and read the main finding</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">You check</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">That part is up to you</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">The report suggests how to tell too much water from too little, such as lifting the pot</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">You act</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">You water a pot that is already wet</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">You let it dry back</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Three days later</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">The plant looks worse</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">A new photo shows whether the score went up</td></tr></tbody></table></div>\n\nThis is an example to show the difference, not a customer result. For the full list of signs, see [overwatered vs underwatered cannabis](/grow-guides/overwatered-vs-underwatered-cannabis)."
     },
+    {
+      "heading": "What MasterGrowbot AI Costs",
+      "body": "You can try it for free and see your plant's health score and main finding before you pay.\n\nAndroid Pro is $59.99 a year, about $1.15 a week. iPhone Pro is $99.99 a year, about $1.92 a week. Premium on iPhone is $199 a year and adds video analysis and 600 strain profiles. Eligible new Pro subscribers get 3 days free.\n\nYou are putting months, power and seeds into this plant. An app that understands it is a small part of that."
+    },
+    {
+      "heading": "Three Checks That Beat Any Schedule",
+      "body": "1. **Lift the pot.** Learn how heavy it feels after a full watering and how light it feels when dry. Water when it is light.\n2. **Test the pH.** Around 6.2 to 6.8 in soil and 5.8 to 6.2 in coco keeps food available to the roots.\n3. **Know your room.** Put temperature and humidity into the free [VPD calculator](/vpd-calculator). Dry or soggy air changes how much a plant drinks.\n\nLog all three with your photo in MasterGrowbot AI, and your next report has much more to work with."
+    },
+    {
+      "heading": "The Verdict: MasterGrowbot AI for Cannabis",
+      "body": "Keep houseplant apps for houseplants. For cannabis, choose the app that knows the difference between a hungry plant and a finishing one. MasterGrowbot AI gives you diagnosis, a plan, a journal and strain help, all made for the crop you are growing.\n\nDownload free with a 3-day trial for eligible new Pro subscribers: [MasterGrowbot AI for iPhone](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=planta-vs-mastergrowbot-ai) or [for Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=planta-vs-mastergrowbot-ai).\n\nRead next: the [best AI cannabis growing apps](/grow-guides/best-ai-cannabis-growing-apps-2026), the [MasterGrowbot AI homepage](/) or all [grow guides](/grow-guides)."
+    }
   ],
-  faqs: [
+  "faqs": [
     {
-      question: 'Can I use Planta to grow cannabis indoors?',
-      answer:
-        'You can log a plant in Planta for basic watering reminders and general light-meter checks, because Planta tracks indoor plants and offers Dr. Planta symptom help. However, Planta is built for houseplants and garden species, so it does not provide cannabis veg and flower stages, VPD targets, trichome harvest checks, or cannabis strain profiles.',
+      "question": "Can I use Planta to grow cannabis indoors?",
+      "answer": "You can log any plant in it, but its US App Store description does not mention cannabis growth stages, strain profiles, VPD or harvest timing. MasterGrowbot AI is made only for cannabis. It covers stages, strains and harvest timing, and pairs with our free VPD calculator."
     },
     {
-      question: 'How much do Planta and MasterGrowbot AI cost in December 2026?',
-      answer:
-        'Checked December 12, 2026 on the US App Store, Planta lists Premium Plant Care options at $7.99 or $9.99 for 1 month, $17.99 or $19.99 for 3 months, and $35.99 or $47.99 for 12 months ($17.99 promo SKU also listed), with Google Play items from $7.99 to $69.99. MasterGrowbot AI lists iOS Pro at $7.99/wk, $29.99/mo, or $99.99/yr, iOS Premium at $12.99/wk, $49.99/mo, or $199.00/yr, Lifetime Access at $199.00, and Google Play items from $6.99 to $59.99.',
+      "question": "Which app is better for a cannabis tent, Planta or MasterGrowbot AI?",
+      "answer": "MasterGrowbot AI. It reads your plant from a photo, scores its health, gives you a care plan and shows whether the plant improves, with the growth stage and strain in mind."
     },
     {
-      question: 'Does MasterGrowbot AI include a free trial?',
-      answer:
-        'Eligible new Pro subscribers can try 3 days free. That introductory trial applies to eligible Pro subscriptions and does not apply to MasterGrowbot AI Premium tiers on the US App Store.',
+      "question": "How much does MasterGrowbot AI cost?",
+      "answer": "You can try it for free. Android Pro is $59.99 a year or $6.99 a week. iPhone Pro is $99.99 a year or $7.99 a week. iPhone Premium is $199 a year."
     },
     {
-      question: 'Which app is better if I have both houseplants and a cannabis tent?',
-      answer:
-        'Planta is better for managing mixed houseplants, patio pots, repotting reminders, and shared vacation watering with family. MasterGrowbot AI is better for your cannabis tent when you want stage-aware leaf diagnosis, daily grow tasks, saved scan history, and 300 to 600 cannabis strain profiles.',
+      "question": "Does MasterGrowbot AI include a free trial?",
+      "answer": "Yes. You can see your plant's health score and main finding for free, and eligible new Pro subscribers get a 3-day free trial. Premium does not include the trial."
     },
+    {
+      "question": "Does MasterGrowbot AI remind me to look after my plant?",
+      "answer": "Yes. Care tasks sit beside each report, and the 7-day grow plan sets out quick photo check-ins. The difference is that the plan follows what your plant shows, not a fixed watering calendar."
+    }
   ],
-  relatedSlugs: [
-    'picturethis-vs-mastergrowbot-ai',
-    'light-burn-vs-nutrient-burn-cannabis',
-    'brown-spots-on-cannabis-leaves',
-    'grow-with-jane-vs-mastergrowbot',
-    'cannabis-plant-identifier-apps-2026',
-    'overwatered-vs-underwatered-cannabis',
-  ],
+  "relatedSlugs": [
+    "overwatered-vs-underwatered-cannabis",
+    "picturethis-vs-mastergrowbot-ai",
+    "light-burn-vs-nutrient-burn-cannabis",
+    "brown-spots-on-cannabis-leaves",
+    "cannabis-plant-identifier-apps-2026",
+    "best-ai-cannabis-growing-apps-2026"
+  ]
 };

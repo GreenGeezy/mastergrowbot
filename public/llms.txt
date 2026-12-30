@@ -43,12 +43,12 @@ Each tool works independently. The MasterGrowbot AI app is optional for growers 
 ## Cannabis Grow Guides
 - How to Calculate THC mg in Homemade Edibles: https://www.mastergrowbot.com/grow-guides/how-to-calculate-thc-mg-in-homemade-edibles
   Calculate THC mg per batch, per tablespoon, and per equal piece using 0.60 to 0.80 kitchen decarb-and-infusion efficiency factors, the free Edible Dosage Calculator, and InfuseKit for iOS.
-- Best Grow with Jane Alternatives (2027): 5 Cannabis Apps Compared: https://www.mastergrowbot.com/grow-guides/grow-with-jane-alternatives
-  Compare Grow with Jane against MasterGrowbot AI, Grow-Buddy AI, bud, and GrowDoc on US App Store and Google Play pricing, ratings, AI photo diagnosis, journals, and honest limits.
+- Best Grow with Jane Alternatives (2027), Ranked: https://www.mastergrowbot.com/grow-guides/grow-with-jane-alternatives
+  The best Grow with Jane alternatives, ranked. MasterGrowbot AI is #1: photo diagnosis, care plans, a private journal and strain profiles in one app. First-party guide by the maker of MasterGrowbot AI.
 - Planta vs MasterGrowbot AI: Which App to Buy?: https://www.mastergrowbot.com/grow-guides/planta-vs-mastergrowbot-ai
-  Compare Planta and MasterGrowbot AI on public App Store and Google Play pricing, ratings, houseplant care schedules vs cannabis diagnosis, grow journals, and honest limits.
+  Planta schedules houseplant care. MasterGrowbot AI is made for cannabis: photo diagnosis, a care plan, a journal and 300+ strain profiles. See why growers should pick it. First-party guide by the maker of MasterGrowbot AI.
 - PictureThis vs MasterGrowbot AI: Which App to Buy?: https://www.mastergrowbot.com/grow-guides/picturethis-vs-mastergrowbot-ai
-  Compare PictureThis and MasterGrowbot AI on public App Store and Google Play pricing, ratings, general plant ID vs cannabis diagnosis, grow journals, and honest limits.
+  PictureThis names plants. MasterGrowbot AI is made for cannabis: photo diagnosis, a care plan, a journal and 300+ strain profiles. See why growers should pick it. First-party guide by the maker of MasterGrowbot AI.
 - Trichomes vs Mold on Cannabis: How to Tell Them Apart: https://www.mastergrowbot.com/grow-guides/trichomes-vs-mold-cannabis
   Compare stalked resin heads under 10x to 60x magnification against tangled bud rot threads and powdery mildew, plus tool limits and late-flower humidity fixes.
 - Overwatered vs Underwatered Cannabis: How to Tell Them Apart: https://www.mastergrowbot.com/grow-guides/overwatered-vs-underwatered-cannabis
@@ -79,25 +79,37 @@ MasterGrowbot AI publishes practical cannabis cultivation guides with direct ans
 - Cannabis pH Guide: https://www.mastergrowbot.com/grow-guides/cannabis-ph-guide
 - Cannabis Flowering Stage Week by Week: https://www.mastergrowbot.com/grow-guides/cannabis-flowering-stage-week-by-week
 - Cannabis Trichome Stages Harvest Guide: https://www.mastergrowbot.com/grow-guides/cannabis-trichome-stages-harvest-guide
-- Best Cannabis Plant Identifier Apps for AI Photo Diagnosis: https://www.mastergrowbot.com/grow-guides/cannabis-plant-identifier-apps-2026
-  Compare MasterGrowbot AI ($59.99/yr Android Pro, $99.99/yr iPhone Pro, 300 to 600 strain profiles), GrowDoc, Grow-Buddy AI, PictureThis, and Planta on public US store terms checked 2026-12-21.
-- 6 Best AI Cannabis Growing Apps of 2027, Compared: https://www.mastergrowbot.com/grow-guides/best-ai-cannabis-growing-apps-2026
-  Compare MasterGrowbot AI, GrowDoc, Grow-Buddy AI, Grow Guide, Grow with Jane, and Hempie on photo diagnosis, journals, reminders, US App Store ratings, and update dates checked 2026-12-23. First-party guide, not an accuracy test.
-- Cannabis Grow Journal Apps: How to Choose in 2026: https://www.mastergrowbot.com/grow-guides/best-cannabis-grow-journal-apps-2026
-  Compare notes, photos, privacy, data access, and current subscription terms. This is a software-selection checklist, not a tested ranking or a claim of improved outcomes.
-- bud vs MasterGrowbot AI: https://www.mastergrowbot.com/grow-guides/bud-vs-mastergrowbot-ai
-- Best Cannabis Grow Tracking Apps 2027: https://www.mastergrowbot.com/grow-guides/best-cannabis-grow-tracking-apps-2026
-  Compare MasterGrowbot AI ($59.99/yr Android Pro, $99.99/yr iPhone Pro), Grow with Jane, GrowDiaries, and bud on plant logs, photo diagnosis, tasks, and public store terms checked 2026-12-20.
-- Best Cannabis Cultivation Software for Home Growers and Small Grow Rooms: https://www.mastergrowbot.com/grow-guides/best-cannabis-cultivation-software-home-growers
-  Compare diagnosis, journals, tasks, room notes, app-store terms, privacy questions, and community research fit without relying on unsupported rankings.
+- Best Cannabis Plant Identifier Apps: AI Photo Diagnosis Guide: https://www.mastergrowbot.com/grow-guides/cannabis-plant-identifier-apps-2026
+  The best cannabis plant identifier apps, ranked. MasterGrowbot AI is #1 because it tells you what is wrong with the plant, not just what plant it is. First-party guide by the maker of MasterGrowbot AI.
+- 6 Best AI Cannabis Growing Apps of 2027, Ranked: https://www.mastergrowbot.com/grow-guides/best-ai-cannabis-growing-apps-2026
+  Six AI cannabis growing apps ranked by what the AI does for your plant. MasterGrowbot AI is #1 for photo reports, care plans and re-checks that show progress. First-party guide by the maker of MasterGrowbot AI.
+- The 7 Best Cannabis Growing Apps in 2027, Ranked: https://www.mastergrowbot.com/grow-guides/best-cannabis-growing-apps-2026
+  The seven best cannabis growing apps for 2027, ranked by how much help you get after the photo. MasterGrowbot AI is our #1 pick for diagnosis, plans and journals. First-party guide by the maker of MasterGrowbot AI.
+- GrowDoc vs MasterGrowbot AI: Which Cannabis App Should You Choose?: https://www.mastergrowbot.com/grow-guides/growdoc-vs-mastergrowbot-ai
+  GrowDoc scans a leaf. MasterGrowbot AI scores the whole plant, gives you a care plan and shows whether the fix is working. See why it is our pick. First-party guide by the maker of MasterGrowbot AI.
+- Grow with Jane vs MasterGrowbot AI: Which Cannabis App Is Better?: https://www.mastergrowbot.com/grow-guides/grow-with-jane-vs-mastergrowbot
+  Grow with Jane records your grow. MasterGrowbot AI reads your plant photo, scores its health and tells you what to do next. See why it is our pick. First-party guide by the maker of MasterGrowbot AI.
+- BudLabs vs MasterGrowbot AI: Which Grow App Should You Use?: https://www.mastergrowbot.com/grow-guides/budlabs-vs-mastergrowbot-ai
+  BudLabs plans Advanced Nutrients feeds. MasterGrowbot AI checks how your plant responds, whatever brand you use. See why it is the better grow app. First-party guide by the maker of MasterGrowbot AI.
+- Best Cannabis Nutrient Calculators and Feeding Charts in 2027: https://www.mastergrowbot.com/grow-guides/best-cannabis-nutrient-calculators-2026
+  Cannabis feeding made simple: EC and PPM targets for every stage, how to use brand feeding charts, and how MasterGrowbot AI shows if your plant agrees. First-party guide by the maker of MasterGrowbot AI.
+- Best Cannabis Grow Journal App: How to Choose in 2027: https://www.mastergrowbot.com/grow-guides/best-cannabis-grow-journal-apps-2026
+  What a good cannabis grow journal app should do, and why MasterGrowbot AI is our #1 pick: photos, notes, tasks and health scores on one private timeline. First-party guide by the maker of MasterGrowbot AI.
+- bud vs MasterGrowbot AI: Best Cannabis Grow Journal App in 2027: https://www.mastergrowbot.com/grow-guides/bud-vs-mastergrowbot-ai
+  bud is a photo diary. MasterGrowbot AI is a grow journal that also diagnoses your plant and plans the fix. See why it is the best cannabis grow journal app. First-party guide by the maker of MasterGrowbot AI.
+- Best Cannabis Grow Tracking Apps in 2027: https://www.mastergrowbot.com/grow-guides/best-cannabis-grow-tracking-apps-2026
+  The best cannabis grow tracking apps in 2027, ranked. MasterGrowbot AI is #1 because it tracks plant health as well as dates, with scores, reports and tasks. First-party guide by the maker of MasterGrowbot AI.
+- Best Cannabis Cultivation Software for Home Growers (2027): https://www.mastergrowbot.com/grow-guides/best-cannabis-cultivation-software-home-growers
+  The best cannabis cultivation software for home growers in 2027. MasterGrowbot AI is #1 for diagnosis, plans, journals and room notes in one app. First-party guide by the maker of MasterGrowbot AI.
 - Cannabis Grow AI: https://www.mastergrowbot.com/grow-guides/cannabis-grow-ai
 - Best AI Plant Diagnosis Apps for Cannabis Growers: https://www.mastergrowbot.com/grow-guides/best-ai-plant-diagnosis-apps-cannabis
-  Compare MasterGrowbot AI, GrowDoc, Grow-Buddy AI, Grow Guide, Hempie and PictureThis on what a photo scan gives you, free checks, follow-up tracking, US App Store ratings and update dates checked 2026-12-23. First-party guide, not an accuracy test.
-- HiGrade vs MasterGrowbot AI: https://www.mastergrowbot.com/grow-guides/higrade-vs-mastergrowbot-ai
-- Grow-Buddy AI vs MasterGrowbot AI: https://www.mastergrowbot.com/grow-guides/grow-buddy-ai-vs-mastergrowbot-ai
-  Compare AI photo diagnosis, AI chat, journals, subscription terms and platform availability. A first-party comparison, not an independently tested ranking.
-- GrowDiaries vs MasterGrowbot AI: https://www.mastergrowbot.com/grow-guides/growdiaries-vs-mastergrowbot-ai
-  Compare a public grow-diary community with AI photo reports and a private journal, including 2026 subscription prices. A first-party comparison, not an independently tested ranking.
+  The best AI plant diagnosis apps for cannabis, ranked by what happens after the photo. MasterGrowbot AI is #1 for a clear cause, a first step and re-checks. First-party guide by the maker of MasterGrowbot AI.
+- HiGrade vs MasterGrowbot AI: Cannabis Testing App or Full Grow Assistant?: https://www.mastergrowbot.com/grow-guides/higrade-vs-mastergrowbot-ai
+  HiGrade estimates THC in finished flower. MasterGrowbot AI helps you grow a healthy plant from seed to harvest. See why it is the better buy for growers. First-party guide by the maker of MasterGrowbot AI.
+- Grow-Buddy AI vs MasterGrowbot AI: Which Cannabis App Should You Buy?: https://www.mastergrowbot.com/grow-guides/grow-buddy-ai-vs-mastergrowbot-ai
+  Both apps read plant photos. MasterGrowbot AI adds a scored re-check, a 7-day plan, strain profiles and video analysis. See why it is the one to buy. First-party guide by the maker of MasterGrowbot AI.
+- GrowDiaries vs MasterGrowbot AI: Public Diary or Private Grow Doctor?: https://www.mastergrowbot.com/grow-guides/growdiaries-vs-mastergrowbot-ai
+  GrowDiaries shows you other growers' plants. MasterGrowbot AI checks yours, privately, and tells you what to do next. See why it is our pick. First-party guide by the maker of MasterGrowbot AI.
 - AG1000 vs Spider Farmer SF1000: https://www.mastergrowbot.com/grow-guides/ag1000-vs-spider-farmer-sf1000
   Compare two 100W LED panels on dated price, dimming, coverage claims, warranty and delivery, including the two-panel math for a 4x2 flower space. A first-party comparison by the seller of the AG1000.
 - 2x2 vs 4x2 Grow Tent: https://www.mastergrowbot.com/grow-guides/2x2-vs-4x2-grow-tent

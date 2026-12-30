@@ -259,9 +259,9 @@ export default function GrowGuideArticle() {
 
             {guide.slug === 'best-ai-cannabis-growing-apps-2026' && (
               <aside className="mb-8 rounded-2xl border border-landing-green/40 bg-landing-green/10 p-5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-landing-green">Meet MasterGrowbot AI · Publisher of this guide</p>
-                <h2 className="mt-2 text-xl font-bold text-white">Turn plant photos into a grow record you can use.</h2>
-                <p className="mt-2 text-sm leading-relaxed text-white/75">Review AI observations, save reports to your journal, and keep your next check-in in context. See the app before choosing a subscription.</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-landing-green">Our #1 pick · Made by the publisher of this guide</p>
+                <h2 className="mt-2 text-xl font-bold text-white">See what is wrong with your plant, and what to do first.</h2>
+                <p className="mt-2 text-sm leading-relaxed text-white/75">Take one photo with MasterGrowbot AI. You see a health score and the main finding for free, and Pro adds the full care plan, the journal and re-checks that show progress.</p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <a href="#app-preview" className="inline-flex min-h-11 items-center rounded-xl bg-landing-green px-5 py-3 text-sm font-bold text-black">See the app & compare plans ↓</a>
                   <a href={appStoreUrl} data-cta-location="article-top:ios" className="inline-flex min-h-11 items-center rounded-xl border border-white/25 px-4 py-3 text-sm font-semibold text-white">iPhone App Store</a>

@@ -1,126 +1,73 @@
 import type { GrowGuide } from './growGuides';
 
-const SLUG = 'picturethis-vs-mastergrowbot-ai';
-const IOS = `https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=${SLUG}`;
-const ANDROID = `https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=${SLUG}`;
-
-const table = (head: string[], rows: string[][]) =>
-  `<div class="overflow-x-auto my-4"><table class="w-full border-collapse border border-white/20 rounded-lg"><thead><tr>${head
-    .map((h) => `<th class="border border-white/20 px-3 py-2 text-left text-landing-green text-sm font-semibold">${h}</th>`)
-    .join('')}</tr></thead><tbody>${rows
-    .map((r) => `<tr>${r.map((c) => `<td class="border border-white/20 px-3 py-2 text-white/70 text-sm">${c}</td>`).join('')}</tr>`)
-    .join('')}</tbody></table></div>`;
-const p = (html: string) => `<p class="text-base text-white/65 leading-relaxed font-sans mb-3">${html}</p>`;
-const a = (href: string, text: string) => `<a href="${href}" class="text-landing-green hover:underline">${text}</a>`;
-
 export const pictureThisVsMasterGrowbotAiGuide: GrowGuide = {
-  slug: SLUG,
-  title: 'PictureThis vs MasterGrowbot AI: Which App to Buy?',
-  h1: 'PictureThis vs MasterGrowbot AI: General Plant Identifier or Cannabis Grow App?',
-  shortDescription:
-    'Compare PictureThis (400,000+ general plant species) and MasterGrowbot AI (cannabis-specific diagnosis, grow journal, tasks, and 300 to 600 strain profiles) using live store facts.',
-  metaTitle: 'PictureThis vs MasterGrowbot AI (2027) | MasterGrowbot AI',
-  metaDescription:
-    'Compare PictureThis and MasterGrowbot AI on pricing, store ratings, cannabis diagnosis depth, grow journals, and honest limits. Try MasterGrowbot AI.',
-  publishedDate: '2026-12-07T00:00:00Z',
-  modifiedDate: '2026-12-14T00:00:00Z',
-  intro: `Choose MasterGrowbot AI if you grow cannabis indoors or outdoors and need stage-aware leaf diagnosis, a saved grow journal, daily care tasks, and 300 to 600 cannabis strain profiles in one app. Choose PictureThis if you want a broad botanical identifier covering more than 400,000 houseplants, trees, flowers, and garden weeds at a lower annual price ($39.99 per year on iOS).
-
-Best for: home cannabis growers comparing a general plant scanner against a dedicated cultivation tool before subscribing. Download [MasterGrowbot AI](${IOS}) on [iPhone](${IOS}) or [Android](${ANDROID}) to test photo diagnosis with our proprietary cannabis cultivation AI. Eligible new Pro subscribers can try 3 days free. Need a quick browser check first? Run our free [cannabis symptom checker](/cannabis-symptom-checker) before installing anything.
-
-Disclosure: MasterGrowbot AI publishes this comparison and builds MasterGrowbot AI. Every price, rating count, and feature below comes from public US App Store and Google Play listings checked on December 7, 2026, not from a controlled laboratory accuracy trial.`,
-  sections: [
+  "slug": "picturethis-vs-mastergrowbot-ai",
+  "title": "PictureThis vs MasterGrowbot AI: Which App to Buy?",
+  "h1": "PictureThis vs MasterGrowbot AI: General Plant Identifier or Cannabis Grow App?",
+  "shortDescription": "PictureThis names plants. MasterGrowbot AI is made for cannabis: photo diagnosis, a care plan, a journal and 300+ strain profiles. See why growers should pick it.",
+  "metaTitle": "PictureThis vs MasterGrowbot AI (2027) | MasterGrowbot AI",
+  "metaDescription": "PictureThis vs MasterGrowbot AI for growing cannabis. See why a cannabis-only plant doctor beats a general plant identifier, then try it for free.",
+  "publishedDate": "2026-12-07T00:00:00Z",
+  "modifiedDate": "2026-12-30T00:00:00Z",
+  "intro": "**If you are growing cannabis, choose MasterGrowbot AI.** PictureThis is made to answer \"what plant is this?\" You already know what plant it is. You need to know why the leaves are turning, what to do tonight and whether it worked. MasterGrowbot AI is built only for that.\n\nTake a photo and you get a health score, the main finding and what to do first, from our proprietary cannabis cultivation AI. [Try it for free on iPhone](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=picturethis-vs-mastergrowbot-ai) or [on Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=picturethis-vs-mastergrowbot-ai), or start in your browser with the free [cannabis symptom checker](/cannabis-symptom-checker).\n\nMasterGrowbot publishes this comparison and makes MasterGrowbot AI. Features come from each app's US App Store listing, checked December 30, 2026.",
+  "sections": [
     {
-      heading: 'Side-by-Side Store Comparison (Checked December 7, 2026)',
-      bodyHtml:
-        p('Both apps are free to download on iPhone and Android and rely on paid subscriptions for full features. The table below uses identical columns for both products based on public App Store and Google Play listings reviewed on December 7, 2026.') +
-        table(
-          ['Feature / Fact (Checked 2026-12-07)', 'MasterGrowbot AI', 'PictureThis - Plant Identifier'],
-          [
-            ['Primary focus', 'Cannabis cultivation diagnosis, grow journal, daily tasks, and strain guidance', 'General plant identification across 400,000+ species, garden care, and disease checks'],
-            ['Best for', 'Home cannabis growers managing veg, flower, pests, deficiencies, and harvest records', 'Houseplant owners, landscapers, and outdoor gardeners identifying unknown flora'],
-            ['US App Store price shown', 'Pro: $7.99/wk, $29.99/mo, $99.99/yr; Premium: $12.99/wk, $49.99/mo, $199.00/yr', 'PictureThis Pro: $3.99, $7.99, $39.99 listed; Family Plan: $49.99'],
-            ['Google Play IAP range shown', '$6.99 to $59.99 per item (Android Pro listed at $6.99/wk or $59.99/yr)', '$1.99 to $49.99 per item across regional plans'],
-            ['Trial wording on store listing', 'Eligible new Pro subscribers can try 3 days free. (Pro only; not Premium)', 'Listing notes free trial periods, if offered, forfeit unused time upon purchase'],
-            ['Public store ratings (Dec 7, 2026)', 'Newer niche cannabis app; US store pages do not yet display a large public rating pool', 'iOS: 4.8 stars across 1,125,203 ratings; Android: 4.6 stars across 812,630 reviews'],
-            ['Latest store update noted', 'iOS v1.3 live; Google Play updated November 13, 2026', 'iOS v5.78.0; Google Play updated November 24, 2026'],
-            ['Cannabis-specific journal & tasks', 'Included: saved reports, plant notes, daily tasks, and week-long photo trend tracking', 'Plant collection wishlist and watering/care reminders for general houseplants'],
-            ['Strain / species database', '300 cannabis strain profiles on Pro; 600 total on Premium plus custom genetics', '400,000+ general plant, tree, flower, weed, and succulent species'],
-            ['Extra diagnostic tools listed', 'Short-video plant analysis on iOS Premium; free web VPD and symptom tools', 'In-app light exposure meter, pet/child toxic plant alerts, and 24/7 expert chat'],
-            ['Honest limits', 'Not built to identify ornamental houseplants, yard weeds, or toxic wild mushrooms', 'Not built around cannabis grow stages, VPD targets, trichome timing, or strain genetics'],
-          ],
-        ) +
-        p(`If you want to compare additional cannabis-focused tools side by side, check our ${a('/grow-guides/cannabis-plant-identifier-apps-2026', 'cannabis plant identifier apps guide')} or review ${a('/grow-guides/growdoc-vs-mastergrowbot-ai', 'GrowDoc vs MasterGrowbot AI')}.`),
+      "heading": "PictureThis vs MasterGrowbot AI at a glance",
+      "body": "<div class=\"overflow-x-auto my-4\"><table class=\"w-full min-w-[640px] border-collapse border border-white/20 text-left\"><thead><tr><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green text-sm font-semibold\">What a cannabis grower needs</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green text-sm font-semibold\">MasterGrowbot AI</th><th class=\"border border-white/20 px-3 py-2 text-left align-top text-landing-green text-sm font-semibold\">PictureThis</th></tr></thead><tbody><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Made for</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Cannabis only</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Houseplants, trees, flowers and garden weeds</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Cannabis growth stages</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Yes, seedling to harvest</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Not listed</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Photo diagnosis</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Health score, main finding, look-alikes and a care plan</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">General plant disease check</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Shows if the plant is recovering</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Yes, scores sit side by side</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Not listed</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Strain profiles</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">300+ with Pro, 600 with iPhone Premium</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Not listed</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Harvest window estimate</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Yes, in flower</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Not listed</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Grow journal</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Photos, notes, reports and tasks per plant</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Plant collection and wishlist</td></tr><tr><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">VPD and grow light tools</td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\"><strong class=\"text-white\">Free on this site</strong></td><td class=\"border border-white/20 px-3 py-2 align-top text-white/70 text-sm\">Sunlight meter for houseplants</td></tr></tbody></table></div>\n\n\"Not listed\" means the feature is not in the PictureThis US App Store description. Comparing scanners? See the [cannabis plant identifier apps guide](/grow-guides/cannabis-plant-identifier-apps-2026)."
     },
     {
-      heading: 'Why General Plant Identifiers Struggle With Cannabis Grow Problems',
-      bodyHtml:
-        `<figure class="my-5 overflow-hidden rounded-2xl border border-white/10"><img src="/images/grow/cannabis-leaf-yellowing-brown-spots.webp" alt="Cannabis fan leaves showing early yellowing and brown spotting photographed in white light for MasterGrowbot AI diagnosis" width="1448" height="1086" loading="lazy" decoding="async" class="w-full h-auto" /><figcaption class="px-4 py-3 text-sm text-white/55 font-sans">Cannabis nutrient mobility, pH lockout, and late-flower fade often look similar to fungal leaf disease in general garden apps.</figcaption></figure>` +
-        p('PictureThis is built to answer a broad botanical question across 400,000+ species: what plant is this, and what common garden pest or fungus might be affecting it? That breadth is powerful for identifying backyard weeds, houseplants, and toxic shrubs around pets.') +
-        p('Home cannabis tents create a very different diagnostic problem. You already know the species. The real decision is separating look-alike stresses that require opposite fixes:') +
-        `<ul class="list-disc pl-6 space-y-2 text-base text-white/65 leading-relaxed font-sans mb-4">
-          <li><strong>Nutrient lockout vs deficiency:</strong> Adding extra bottled fertilizer to a plant with root-zone pH drift burns leaf tips faster instead of greening up pale leaves. See our ${a('/grow-guides/cannabis-root-zone-monitoring-soil-moisture-ph-temperature-fertility', 'cannabis root zone monitoring guide')} and ${a('/grow-guides/best-cannabis-nutrient-calculators-2026', 'cannabis nutrient calculator guide')} to check feed balance first.</li>
-          <li><strong>Vegetative stretch vs late-flower fade:</strong> Lower yellowing in week 3 of veg signals nitrogen hunger or wet roots, while gentle yellowing in week 8 of flower can be normal senescence.</li>
-          <li><strong>Resin frost vs fungal spores:</strong> Late-flower calyxes covered in capitate-stalked trichomes are easy for non-cannabis tools to misread, whereas growers need clear checks for powdery mildew and bud rot. Compare structural clues in our ${a('/grow-guides/trichomes-vs-mold-cannabis', 'trichomes vs mold cannabis guide')}.</li>
-          <li><strong>Hydro and coco vs living soil:</strong> Feeding intervals, runoff EC, and dry-back timing change completely by medium, as detailed in our ${a('/grow-guides/hydro-vs-soil-cannabis', 'hydro vs soil cannabis guide')}.</li>
-        </ul>`,
+      "heading": "Why General Plant Identifiers Struggle With Cannabis Grow Problems",
+      "bodyHtml": "<figure class=\"my-5 overflow-hidden rounded-2xl border border-white/10\"><img src=\"/images/grow/cannabis-leaf-yellowing-brown-spots.webp\" alt=\"Cannabis fan leaves showing early yellowing and brown spotting photographed in white light for MasterGrowbot AI diagnosis\" width=\"1448\" height=\"1086\" loading=\"lazy\" decoding=\"async\" class=\"w-full h-auto\" /><figcaption class=\"px-4 py-3 text-sm text-white/55 font-sans\">Cannabis nutrient mobility, pH lockout, and late-flower fade often look similar to fungal leaf disease in general garden apps.</figcaption></figure><p class=\"text-base text-white/65 leading-relaxed font-sans mb-3\">PictureThis covers more than 400,000 species, from roses to roadside weeds. Covering that much ground means general answers, and cannabis is one of the least general plants you can grow.</p><p class=\"text-base text-white/65 leading-relaxed font-sans mb-3\">In a tent, the hard part is telling apart problems that look the same and need opposite fixes:</p><ul class=\"list-disc pl-6 space-y-2 text-base text-white/65 leading-relaxed font-sans mb-4\">\n          <li><strong>Nutrient lockout vs deficiency:</strong> Adding extra bottled fertilizer to a plant with root-zone pH drift burns leaf tips faster instead of greening up pale leaves. See our <a href=\"/grow-guides/cannabis-root-zone-monitoring-soil-moisture-ph-temperature-fertility\" class=\"text-landing-green hover:underline\">cannabis root zone monitoring guide</a> and <a href=\"/grow-guides/best-cannabis-nutrient-calculators-2026\" class=\"text-landing-green hover:underline\">cannabis nutrient calculator guide</a> to check feed balance first.</li>\n          <li><strong>Vegetative stretch vs late-flower fade:</strong> Lower yellowing in week 3 of veg signals nitrogen hunger or wet roots, while gentle yellowing in week 8 of flower can be normal senescence.</li>\n          <li><strong>Resin frost vs fungal spores:</strong> Late-flower calyxes covered in capitate-stalked trichomes are easy for non-cannabis tools to misread, whereas growers need clear checks for powdery mildew and bud rot. Compare structural clues in our <a href=\"/grow-guides/trichomes-vs-mold-cannabis\" class=\"text-landing-green hover:underline\">trichomes vs mold cannabis guide</a>.</li>\n          <li><strong>Hydro and coco vs living soil:</strong> Feeding intervals, runoff EC, and dry-back timing change completely by medium, as detailed in our <a href=\"/grow-guides/hydro-vs-soil-cannabis\" class=\"text-landing-green hover:underline\">hydro vs soil cannabis guide</a>.</li>\n        </ul>"
     },
     {
-      heading: 'Where PictureThis Wins and Where MasterGrowbot AI Wins',
-      bodyHtml:
-        p('No single app fits every type of grower. Use the fit rules below to pick the right tool for what actually sits in your home or garden:') +
-        `<ul class="list-disc pl-6 space-y-2 text-base text-white/65 leading-relaxed font-sans mb-4">
-          <li><strong>PictureThis is the better buy for mixed home gardens:</strong> If you spend most of your time caring for monstera, tomatoes, yard trees, succulents, or outdoor flower beds, PictureThis gives you fast species lookup across 400,000+ plants, pet toxicity alerts, weed identification, a built-in light meter, and 24/7 botanist chat for $39.99 per year on iOS.</li>
-          <li><strong>MasterGrowbot AI is the better buy for cannabis tents and outdoor cannabis runs:</strong> You get photo-based cannabis stress reports with ordered next checks, saved journal logs with plant notes, daily task reminders, 300 to 600 cannabis strain profiles, and short-video analysis on iOS Premium.</li>
-          <li><strong>Pricing math depends on your platform:</strong> On Google Play, MasterGrowbot AI Pro is listed at $59.99 per year ($6.99 per week), which puts it close to PictureThis Family ($49.99) while adding cannabis-specific records. On iPhone, MasterGrowbot AI Pro costs $99.99 per year, so PictureThis is $60 cheaper annually if you only want occasional general plant lookups.</li>
-          <li><strong>Free companion web calculators:</strong> MasterGrowbot pairs the mobile app with free browser tools that PictureThis does not offer for indoor tent climate, including our ${a('/vpd-calculator', 'VPD calculator')} and ${a('/cannabis-symptom-checker', 'cannabis symptom checker')}.</li>
-        </ul>` +
-        p(`Already comparing cannabis-specific logbooks too? Read ${a('/grow-guides/grow-with-jane-vs-mastergrowbot', 'Grow with Jane vs MasterGrowbot AI')} to see how dedicated grow trackers compare on daily workflow.`),
+      "heading": "Why MasterGrowbot AI Is the Better Choice for Cannabis",
+      "body": "**It knows what stage your plant is in.** Yellow lower leaves in week three of veg are a warning. In week eight of flower they are often normal. MasterGrowbot AI reads the photo with the growth stage in mind.\n\n**It gives you the next step.** The report puts the main finding first, then what else it could be, how to tell and what to do. You are not left with a general tip like \"check watering\".\n\n**It follows the plant.** The 7-day grow plan scores each photo check-in beside the last, so you can see recovery instead of hoping for it.\n\n**It knows your strain.** Pro has 300+ strain profiles, Premium on iPhone has 600, and you can add your own genetics.\n\n**It helps at the finish.** When your plant is in flower, the report includes a harvest window estimate. A general plant app has no reason to think about trichomes."
     },
     {
-      heading: 'Honest Limits: What Neither App Can Replace',
-      body: `Both PictureThis and MasterGrowbot AI rely on camera images and user-provided context, so clear limits apply to any photo-based diagnosis:
-
-1. White-light photos matter more than app branding:
-Purple or pink blurple LEDs and blurry close-ups hide early yellow chlorosis, spider mite stippling, and powdery mildew hyphae. Turn off purple grow lights and shoot in neutral white light before scanning with either app.
-
-2. Cameras cannot measure root-zone pH, EC, or hidden stem rot:
-An image shows leaf symptoms after root stress has already started. Neither app replaces a calibrated pH pen, an EC meter, or physically parting a dense cola to inspect for soft brown botrytis near the main stem.
-
-3. Photo checks are triage tools, not laboratory certification:
-PictureThis's public listing states over 98 percent species identification accuracy for plant species matching, while cannabis stress diagnosis always depends on environment data, watering history, and feeding notes. Use MasterGrowbot AI to organize your photos, run structured check-ins, and log recovery day by day, then verify root moisture and climate readings in your tent.
-
-Ready to test a cannabis-first workflow on your own plants? Download MasterGrowbot AI on [iPhone](${IOS}) or [Android](${ANDROID}). Eligible new Pro subscribers can try 3 days free. You can also explore our full [cannabis grow guides hub](/grow-guides) or return to the [MasterGrowbot AI homepage](/).`,
+      "heading": "One Leaf, Two Very Different Answers",
+      "body": "Imagine a fan leaf with rusty brown spots in early flower.\n\nA general plant app looks for a common garden disease. On a rose, spots often do mean a fungus, so spraying would be a fair guess. On cannabis, rusty spots often trace back to calcium that the roots cannot take up because the pH has drifted. Spray that plant with a fungicide and you have wasted a week, and put chemicals on flower you plan to use.\n\nMasterGrowbot AI starts from cannabis, so the first check it points you to is the one that matters: the root zone. Then a second photo shows whether new leaves come in clean. Our [brown spots on cannabis leaves guide](/grow-guides/brown-spots-on-cannabis-leaves) covers the other causes."
     },
+    {
+      "heading": "What MasterGrowbot AI Costs",
+      "body": "You can try it for free and see your plant's health score and main finding before you pay.\n\nAndroid Pro is $59.99 a year, about $1.15 a week. iPhone Pro is $99.99 a year, about $1.92 a week. Premium on iPhone is $199 a year and adds video analysis and 600 strain profiles. Eligible new Pro subscribers get 3 days free.\n\nA general plant app is cheap until it sends you the wrong way with a plant you have spent three months growing. For one crop, the app built for that crop is the better value."
+    },
+    {
+      "heading": "Three Tips for a Better Cannabis Photo",
+      "body": "1. **Use white light.** Pink and purple grow lights hide early yellowing, mites and mildew. Switch them off or step into daylight.\n2. **Take the plant, then the leaf, then the underside.** Position tells you as much as color does.\n3. **Add your readings.** pH, watering, temperature and humidity help separate problems that look alike. Get your room number from the free [VPD calculator](/vpd-calculator).\n\nAlways confirm in the pot before a big change. A photo shows the leaf, and the roots tell the rest of the story."
+    },
+    {
+      "heading": "The Verdict: MasterGrowbot AI for Cannabis",
+      "body": "Use a cannabis app for a cannabis plant. MasterGrowbot AI gives you the diagnosis, the plan, the journal and the strain help in one place, and every part of it was made for the plant in your tent.\n\nDownload free with a 3-day trial for eligible new Pro subscribers: [MasterGrowbot AI for iPhone](https://apps.apple.com/us/app/mastergrowbot-ai-grow-cannabis/id6752221060?utm_source=website&utm_medium=organic&utm_campaign=picturethis-vs-mastergrowbot-ai) or [for Android](https://play.google.com/store/apps/details?id=com.mastergrowbot.app&utm_source=website&utm_medium=organic&utm_campaign=picturethis-vs-mastergrowbot-ai).\n\nRead next: the [best AI plant diagnosis apps for cannabis](/grow-guides/best-ai-plant-diagnosis-apps-cannabis), [Planta vs MasterGrowbot AI](/grow-guides/planta-vs-mastergrowbot-ai), the [MasterGrowbot AI homepage](/) or all [grow guides](/grow-guides)."
+    }
   ],
-  faqs: [
+  "faqs": [
     {
-      question: 'Can PictureThis identify cannabis plants and diagnose cannabis deficiencies?',
-      answer:
-        'PictureThis identifies more than 400,000 plant species and offers general disease diagnosis for garden and houseplants, so it can recognize Cannabis sativa as a species and flag broad leaf issues. However, its public store listing does not include cannabis growth stages, VPD guidance, strain profiles, or a seed-to-harvest grow journal.',
+      "question": "Can PictureThis diagnose cannabis problems?",
+      "answer": "It offers a general plant disease check. Its US App Store description does not mention cannabis growth stages, strain profiles, VPD or harvest timing. MasterGrowbot AI is made only for cannabis. It covers stages, strains and harvest timing, and pairs with our free VPD calculator."
     },
     {
-      question: 'How much do PictureThis and MasterGrowbot AI cost in 2026?',
-      answer:
-        'Checked December 7, 2026 on the US App Store, PictureThis lists Pro options at $3.99, $7.99, and $39.99 plus a $49.99 Family Plan, and Google Play shows $1.99 to $49.99 per item. MasterGrowbot AI lists iOS Pro at $7.99 weekly, $29.99 monthly, or $99.99 yearly, iOS Premium at $12.99 weekly, $49.99 monthly, or $199.00 yearly, and Google Play items from $6.99 to $59.99.',
+      "question": "Which app is better for growing cannabis, PictureThis or MasterGrowbot AI?",
+      "answer": "MasterGrowbot AI. It reads your plant with the growth stage in mind, gives you a health score and a care plan, and shows whether the plant improves at each check-in."
     },
     {
-      question: 'Does MasterGrowbot AI offer a free trial?',
-      answer:
-        'Eligible new Pro subscribers can try 3 days free. The introductory trial applies to eligible Pro plans and does not apply to MasterGrowbot AI Premium tiers on the US App Store.',
+      "question": "How much does MasterGrowbot AI cost?",
+      "answer": "You can try it for free. Android Pro is $59.99 a year or $6.99 a week. iPhone Pro is $99.99 a year or $7.99 a week. iPhone Premium is $199 a year."
     },
     {
-      question: 'Which app is better if I grow both houseplants and cannabis?',
-      answer:
-        'If you mainly want to identify unknown yard weeds, houseplants, or toxic plants around pets, PictureThis fits that job better. If you want cannabis-specific photo reports, daily care tasks, saved grow logs, and 300 to 600 strain profiles, MasterGrowbot AI is built for that workflow.',
+      "question": "Does MasterGrowbot AI offer a free trial?",
+      "answer": "Yes. You can see your plant's health score and main finding for free, and eligible new Pro subscribers get a 3-day free trial. Premium does not include the trial."
     },
+    {
+      "question": "Is MasterGrowbot AI good for first-time cannabis growers?",
+      "answer": "Yes. Answer three quick questions and it builds a first-grow plan that starts with choosing a strain. Then each photo tells you how your plant is doing and what to do first."
+    }
   ],
-  relatedSlugs: [
-    'trichomes-vs-mold-cannabis',
-    'best-cannabis-nutrient-calculators-2026',
-    'hydro-vs-soil-cannabis',
-    'cannabis-root-zone-monitoring-soil-moisture-ph-temperature-fertility',
-    'cannabis-plant-identifier-apps-2026',
-    'growdoc-vs-mastergrowbot-ai',
-  ],
+  "relatedSlugs": [
+    "brown-spots-on-cannabis-leaves",
+    "trichomes-vs-mold-cannabis",
+    "hydro-vs-soil-cannabis",
+    "cannabis-root-zone-monitoring-soil-moisture-ph-temperature-fertility",
+    "cannabis-plant-identifier-apps-2026",
+    "best-ai-plant-diagnosis-apps-cannabis"
+  ]
 };
