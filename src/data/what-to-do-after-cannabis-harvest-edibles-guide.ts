@@ -143,6 +143,8 @@ Follow these four post-harvest storage habits every single time:
     'best-apps-for-making-cannabis-edibles-at-home',
     'how-to-cure-cannabis',
     'cannabis-harvest-timing-trichomes',
+    'how-to-calculate-thc-mg-in-homemade-edibles',
+    'cannabutter-vs-cannabis-coconut-oil-edibles',
     'cannabis-trichome-stages-harvest-guide',
   ],
 };

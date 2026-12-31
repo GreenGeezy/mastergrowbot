@@ -215,6 +215,8 @@ Disclosure: MasterGrowbot AI publishes this guide and develops InfuseKit: Edible
     'what-to-do-after-cannabis-harvest-edibles-guide',
     'how-to-cure-cannabis',
     'cannabis-harvest-timing-trichomes',
+    'how-to-calculate-thc-mg-in-homemade-edibles',
+    'cannabutter-vs-cannabis-coconut-oil-edibles',
     'best-ai-cannabis-growing-apps-2026',
   ],
 };

@@ -146,6 +146,7 @@ If a pot stays soggy, smells foul, or shows slimy brown roots in hydro, pathogen
     'cannabis-watering-schedule-guide',
     'cannabis-leaves-curling-up-or-down',
     'cannabis-root-problems',
+    'cannabis-root-zone-monitoring-soil-moisture-ph-temperature-fertility',
     'yellow-leaves-on-cannabis-causes-and-fixes',
     'cannabis-vpd-guide',
   ],

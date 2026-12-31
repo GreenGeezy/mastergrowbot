@@ -547,15 +547,15 @@
     },
     {
       "source": "/privacy-policy",
-      "destination": "/client.html"
+      "destination": "/seo/privacy-policy.html"
     },
     {
       "source": "/terms-of-service",
-      "destination": "/client.html"
+      "destination": "/seo/terms-of-service.html"
     },
     {
       "source": "/contact",
-      "destination": "/client.html"
+      "destination": "/seo/contact.html"
     },
     {
       "source": "/whop-embed-test",

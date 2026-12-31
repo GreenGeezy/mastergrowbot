@@ -199,9 +199,11 @@ export default function GrowGuideArticle() {
   };
 
 
-  const relatedGuides = guideSummaries.filter(
-    (g) => g.slug !== guide.slug && (guide.relatedSlugs.includes(g.slug) || guide.relatedSlugs.length === 0)
-  ).slice(0, 4);
+  // Show the guide's own related list, in the order it was written, so guides far down the hub list get links too.
+  const relatedGuides = (guide.relatedSlugs.length
+    ? guide.relatedSlugs.flatMap((slug) => guideSummaries.find((g) => g.slug === slug) ?? [])
+    : guideSummaries
+  ).filter((g) => g.slug !== guide.slug).slice(0, 6);
 
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">

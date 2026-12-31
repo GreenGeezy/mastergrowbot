@@ -545,6 +545,7 @@ Use MasterGrowbot AI's daily task system to stay on top of your watering schedul
       'spider-mites-cannabis-treatment',
       'cannabis-harvest-timing-trichomes',
       'how-to-grow-cannabis-indoors-beginners',
+      'best-cannabis-nutrient-calculators-2026',
       'best-cannabis-growing-apps-2026',
     ],
   },
@@ -816,7 +817,7 @@ For a complete overview of pest identification that might be affecting your tric
           'Yes. MasterGrowbot AI includes a harvest window feature that tracks your trichome observations over the flowering period and identifies when your plant is approaching or within the peak harvest window based on your logged data and the strain profile in the app database. The plant scan feature can also analyze photos of your trichomes and bud development, providing an assessment of ripeness. Download MasterGrowbot AI free for a 3-day trial on iOS or Android.',
       },
     ],
-    relatedSlugs: ['cannabis-nutrient-deficiency-guide', 'spider-mites-cannabis-treatment'],
+    relatedSlugs: ['cannabis-nutrient-deficiency-guide', 'spider-mites-cannabis-treatment', 'cannabis-flushing-guide', 'cannabis-flowering-stage-week-by-week', 'best-cannabis-trichome-camera-lens-options-harvest-timing'],
   },
 
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -1007,6 +1008,9 @@ For more in-depth coverage of specific topics covered in this guide, see the can
       'cannabis-nutrient-deficiency-guide',
       'cannabis-harvest-timing-trichomes',
       'spider-mites-cannabis-treatment',
+      'outdoor-cannabis-growing-guide-beginners',
+      'cannabis-seed-germination-methods',
+      'grow-tent-setup-cost-under-400',
       'weed-growing-tips-beginners',
     ],
   },
@@ -1096,6 +1100,7 @@ For more in-depth coverage of specific topics covered in this guide, see the can
       "best-ai-cannabis-growing-apps-2026",
       "best-ai-plant-diagnosis-apps-cannabis",
       "cannabis-nutrient-deficiency-guide",
+      "best-cannabis-cultivation-software-home-growers",
       "how-to-grow-cannabis-indoors-beginners",
       "cannabis-ph-guide"
     ]
@@ -1369,7 +1374,7 @@ MasterGrowbot AI's grow journal makes recording these data points simple, and th
           'Most tap water in North America and Europe is between pH 7.0 and 8.5, which is too alkaline for cannabis. Always test and adjust tap water before use. You will typically need pH Down to bring it into the target range. The amount required depends on your tap water alkalinity. If your tap water is very hard (high mineral content), consider using a reverse osmosis filter and building your nutrient solution from a clean baseline.',
       },
     ],
-    relatedSlugs: ['cannabis-nutrient-deficiency-guide', 'how-to-grow-cannabis-indoors-beginners', 'powdery-mildew-cannabis-treatment'],
+    relatedSlugs: ['cannabis-nutrient-deficiency-guide', 'how-to-grow-cannabis-indoors-beginners', 'powdery-mildew-cannabis-treatment', 'hydro-vs-soil-cannabis'],
   },
 
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -1629,7 +1634,7 @@ Mistake 5: Expecting photoperiod yields. Autoflowers are valued for their speed 
           'The nutrient types needed are the same, but autoflowers are generally more sensitive to overfeeding and respond better to lighter concentrations, particularly in the seedling and early vegetative stages. Start at 25 to 50% of manufacturer-recommended doses and increase gradually. Do not transplant autoflowers - the transplant stress is disproportionately damaging given their compressed timeline.',
       },
     ],
-    relatedSlugs: ['how-to-grow-cannabis-indoors-beginners', 'cannabis-harvest-timing-trichomes', 'cannabis-training-techniques'],
+    relatedSlugs: ['how-to-grow-cannabis-indoors-beginners', 'cannabis-harvest-timing-trichomes', 'cannabis-training-techniques', 'cannabis-flowering-stage-week-by-week', 'weed-growing-tips-beginners', 'outdoor-cannabis-growing-guide-beginners', 'cannabis-seed-germination-methods'],
   },
 
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -1883,7 +1888,7 @@ Develop feeding routines that include periodic flushing even when plants appear 
       answer: "Yes, lockout doesn't make cannabis unsafe to consume. MasterGrowbot AI helps track recovery progress and optimize harvest timing even after lockout events, ensuring maximum potency and quality.",
     }
     ],
-    relatedSlugs: ["cannabis-nutrient-deficiency-guide", "cannabis-ph-guide", "how-to-grow-cannabis-indoors-beginners", "cal-mag-deficiency-cannabis"],
+    relatedSlugs: ["cannabis-nutrient-deficiency-guide", "cannabis-ph-guide", "how-to-grow-cannabis-indoors-beginners", "cannabis-flushing-guide", "best-cannabis-nutrient-calculators-2026", "cal-mag-deficiency-cannabis"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: Cal-Mag Deficiency in Cannabis: Symptoms and Fix
@@ -2138,7 +2143,7 @@ Our environmental monitoring integration connects light schedules with temperatu
       answer: "MasterGrowbot AI automatically tracks optimal light schedules for over 500 cannabis strains, sends alerts for schedule changes, and integrates lighting with environmental data for complete grow optimization. The app prevents common timing mistakes and maximizes yields through intelligent automation.",
     }
     ],
-    relatedSlugs: ["autoflowering-cannabis-growing-guide", "how-to-grow-cannabis-indoors-beginners", "cannabis-training-techniques"],
+    relatedSlugs: ["autoflowering-cannabis-growing-guide", "how-to-grow-cannabis-indoors-beginners", "cannabis-training-techniques", "cannabis-flowering-stage-week-by-week", "how-to-increase-thc-cannabis"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: Cannabis Root Problems: Signs, Causes, and Fixes
@@ -2291,7 +2296,7 @@ Regular inspections catch problems early when they're still treatable. Check for
       answer: "Transplanting during flower stresses plants significantly and may reduce yields. Focus on improving current conditions with better drainage and proper pH rather than transplanting.",
     }
     ],
-    relatedSlugs: ["cannabis-nutrient-deficiency-guide", "cannabis-ph-guide", "how-to-grow-cannabis-indoors-beginners"],
+    relatedSlugs: ["cannabis-nutrient-deficiency-guide", "cannabis-ph-guide", "how-to-grow-cannabis-indoors-beginners", "hydro-vs-soil-cannabis", "cannabis-root-zone-monitoring-soil-moisture-ph-temperature-fertility", "overwatered-vs-underwatered-cannabis"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: Cannabis Bud Rot (Botrytis): Identify and Treat It Fast
@@ -2427,7 +2432,7 @@ Proper disposal is also important - infected material should be sealed in plasti
       answer: "Botrytis spreads rapidly in high humidity environments above 60% RH, especially when temperature swings create condensation in dense canopies. Poor airflow allows spores to establish and spread throughout flower clusters within 24-48 hours.",
     }
     ],
-    relatedSlugs: ["spider-mites-cannabis-treatment", "powdery-mildew-cannabis-treatment", "cannabis-harvest-timing-trichomes"],
+    relatedSlugs: ["spider-mites-cannabis-treatment", "powdery-mildew-cannabis-treatment", "cannabis-harvest-timing-trichomes", "cannabis-defoliation-guide"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: Cannabis Flushing: When, Why, and How to Flush Your Plants
@@ -2676,7 +2681,7 @@ Strain-specific responses often contradict general growing advice, but these pat
       answer: "Digital apps offer superior data analysis, photo integration, and long-term storage compared to paper journals. Apps like MasterGrowbot AI automate data collection and provide insights impossible with manual tracking, though consistency matters more than format choice.",
     }
     ],
-    relatedSlugs: ["how-to-grow-cannabis-indoors-beginners", "best-cannabis-growing-apps-2026", "cannabis-training-techniques"],
+    relatedSlugs: ["how-to-grow-cannabis-indoors-beginners", "best-cannabis-growing-apps-2026", "cannabis-training-techniques", "best-cannabis-cultivation-software-home-growers", "growdiaries-vs-mastergrowbot-ai"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: VPD for Cannabis: Complete Guide to Vapor Pressure Deficit
@@ -2815,7 +2820,7 @@ Ignoring genetics and growth stage requirements leads to suboptimal results even
       answer: "No, rapid VPD changes stress cannabis plants and can cause environmental shock. Gradually adjust VPD over 3-5 days when transitioning between growth stages to allow plants to acclimate properly.",
     }
     ],
-    relatedSlugs: ["how-to-grow-cannabis-indoors-beginners", "cannabis-nutrient-deficiency-guide", "autoflowering-cannabis-growing-guide"],
+    relatedSlugs: ["how-to-grow-cannabis-indoors-beginners", "cannabis-nutrient-deficiency-guide", "autoflowering-cannabis-growing-guide", "cannabis-environment-monitor-vs-vpd-calculator", "cannabis-vpd-with-co2"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: Weed Growing Tips for Beginners: Start Right, Avoid Mistakes
@@ -2993,7 +2998,7 @@ For complete guidance on indoor growing fundamentals, review our detailed [how t
       answer: "Lower leaf yellowing during late flowering is normal senescence as plants redirect nutrients to developing buds. However, widespread yellowing indicates nutrient deficiencies, overwatering, or pH problems requiring immediate attention.",
     }
     ],
-    relatedSlugs: ["how-to-grow-cannabis-indoors-beginners", "cannabis-nutrient-deficiency-guide", "autoflowering-cannabis-growing-guide"],
+    relatedSlugs: ["how-to-grow-cannabis-indoors-beginners", "cannabis-nutrient-deficiency-guide", "autoflowering-cannabis-growing-guide", "outdoor-cannabis-growing-guide-beginners", "best-grow-room-tools-cannabis-beginners-2026"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: Cannabis Yield Optimization: How to Grow Bigger Harvests
@@ -3134,7 +3139,7 @@ Start your free trial today and join thousands of growers maximizing their harve
       answer: "Strategic defoliation during weeks 3 and 6 of flower increases yield by improving light penetration to bud sites. Remove only fan leaves blocking developing colas while maintaining overall photosynthesis capacity.",
     }
     ],
-    relatedSlugs: ["cannabis-training-techniques", "cannabis-harvest-timing-trichomes", "cannabis-nutrient-deficiency-guide", "how-to-increase-thc-cannabis"],
+    relatedSlugs: ["cannabis-training-techniques", "cannabis-harvest-timing-trichomes", "cannabis-nutrient-deficiency-guide", "cannabis-flowering-stage-week-by-week", "cannabis-defoliation-guide", "how-to-increase-thc-cannabis"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: Cannabis Defoliation: When, Why, and How to Do It Right
@@ -3404,7 +3409,7 @@ Download MasterGrowbot AI today and start your free trial to experience intellig
       answer: "Using a humidifier during flowering is generally not recommended since most grows need dehumidification rather than added moisture. However, if humidity drops below 35%, MasterGrowbot AI can help determine if brief humidification is needed to prevent excessive plant stress.",
     }
     ],
-    relatedSlugs: ["cannabis-vpd-guide", "powdery-mildew-cannabis-treatment", "cannabis-botrytis-bud-rot"],
+    relatedSlugs: ["cannabis-vpd-guide", "powdery-mildew-cannabis-treatment", "cannabis-botrytis-bud-rot", "cannabis-defoliation-guide"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: Best LED Grow Lights for Cannabis: What Actually Works
@@ -3639,6 +3644,7 @@ Start your free 7-day trial today and experience data-driven cultivation that ma
       "best-ai-plant-diagnosis-apps-cannabis",
       "cannabis-nutrient-deficiency-guide",
       "mastergrowbot-ai-pro-vs-premium-plans",
+      "cannabis-grow-ai",
       "how-to-grow-cannabis-indoors-beginners",
       "cannabis-plant-identifier-apps-2026",
       "how-to-calculate-thc-mg-in-homemade-edibles"
@@ -3721,6 +3727,8 @@ Start your free 7-day trial today and experience data-driven cultivation that ma
       "cannabis-grow-journal",
       "best-cannabis-growing-apps-2026",
       "cannabis-watering-schedule-guide",
+      "best-cannabis-cultivation-software-home-growers",
+      "growdiaries-vs-mastergrowbot-ai",
       "cannabis-humidity-guide",
       "best-cannabis-grow-tracking-apps-2026"
     ]
@@ -4253,7 +4261,7 @@ Sampling from only upper colas while ignoring lower bud development results in u
       answer: "MasterGrowbot AI analyzes trichome photos to identify development stages and recommends harvest timing based on desired effects. The app tracks progression over time and sends notifications when optimal harvest windows arrive, eliminating timing guesswork.",
     }
     ],
-    relatedSlugs: ["cannabis-harvest-timing-trichomes", "cannabis-yield-optimization"],
+    relatedSlugs: ["cannabis-harvest-timing-trichomes", "cannabis-yield-optimization", "cannabis-flushing-guide", "best-cannabis-trichome-camera-lens-options-harvest-timing", "how-to-increase-thc-cannabis"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: Grow with Jane vs MasterGrowbot AI: Which Cannabis App Is Better in 2026?
@@ -4461,7 +4469,7 @@ Total dissolved solids (TDS) or electrical conductivity (EC) measurements help m
       answer: "MasterGrowbot AI provides personalized daily watering reminders based on your specific growing conditions and tracks watering patterns through its AI journal system. The app learns your setup to optimize timing and help prevent overwatering or underwatering issues.",
     }
     ],
-    relatedSlugs: ["cannabis-nutrient-deficiency-guide", "cannabis-ph-guide", "how-to-grow-cannabis-indoors-beginners"],
+    relatedSlugs: ["cannabis-nutrient-deficiency-guide", "cannabis-ph-guide", "how-to-grow-cannabis-indoors-beginners", "weed-growing-tips-beginners", "hydro-vs-soil-cannabis", "cannabis-root-zone-monitoring-soil-moisture-ph-temperature-fertility", "overwatered-vs-underwatered-cannabis"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: Cannabis Flowering Stage Week by Week: Complete Timeline and Tips
@@ -4617,7 +4625,7 @@ Download MasterGrowbot AI today and start your free trial to experience intellig
       answer: "MasterGrowbot AI uses computer vision to analyze plant photos and identify specific flowering stages, providing week-by-week recommendations for feeding, environmental adjustments, and harvest timing. The grow journal tracks all flowering milestones automatically.",
     }
     ],
-    relatedSlugs: ["cannabis-harvest-timing-trichomes", "cannabis-trichome-stages-harvest-guide", "cannabis-light-schedules"],
+    relatedSlugs: ["cannabis-harvest-timing-trichomes", "cannabis-trichome-stages-harvest-guide", "cannabis-light-schedules", "cannabis-flushing-guide", "cannabis-defoliation-guide"],
   },
   // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // AUTO-PUBLISHED: How to Increase THC in Cannabis: 12 Proven Methods for Maximum Potency
@@ -5065,7 +5073,7 @@ Temperature requirements shift after germination - maintain 70-75°F during ligh
       answer: "MasterGrowbot AI's grow journal tracks germination rates by method, seed batch, and environmental conditions to identify your most successful techniques. The strain database also shows average germination rates for different genetics to help with seed selection.",
     }
     ],
-    relatedSlugs: ["how-to-grow-cannabis-indoors-beginners", "outdoor-cannabis-growing-guide-beginners"],
+    relatedSlugs: ["how-to-grow-cannabis-indoors-beginners", "outdoor-cannabis-growing-guide-beginners", "vpd-for-clones-and-seedlings"],
   },
   {
     slug: "cannabis-vpd-chart-by-growth-stage",
@@ -5188,6 +5196,7 @@ The fourth mistake is changing humidity too aggressively. Plants adapt best when
       "cannabis-vpd-guide",
       "best-vpd-calculator-apps-cannabis",
       "cannabis-humidity-guide",
+      "vpd-for-clones-and-seedlings",
       "cannabis-botrytis-bud-rot",
     ],
   },
@@ -5319,6 +5328,7 @@ The simplest workflow is to check each adjustment in the <a href="/vpd-calculato
     relatedSlugs: [
       "cannabis-vpd-chart-by-growth-stage",
       "cannabis-botrytis-bud-rot",
+      "cannabis-co2-monitor-guide",
     ],
   },
   {
@@ -5815,6 +5825,7 @@ The simplest workflow is to check your room in the <a href="/vpd-calculator" cla
       "best-cannabis-grow-tracking-apps-2026",
       "best-cannabis-grow-journal-apps-2026",
       "cannabis-grow-journal",
+      "cannabis-grow-ai",
       "cannabis-vpd-chart-by-growth-stage",
       "best-ai-cannabis-growing-apps-2026"
     ]
@@ -5939,6 +5950,7 @@ Finally, keep prevention in the same workflow as diagnosis. When a room keeps ha
       "best-ai-cannabis-growing-apps-2026",
       "best-cannabis-cultivation-software-home-growers",
       "best-cannabis-grow-tracking-apps-2026",
+      "ai-cannabis-grow-hardware-cameras-sensors-data-tools",
       "cannabis-plant-identifier-apps-2026",
       "cannabis-vpd-guide",
     ],
@@ -6017,6 +6029,7 @@ Finally, keep prevention in the same workflow as diagnosis. When a room keeps ha
       "cannabis-nutrient-deficiency-guide",
       "best-ai-cannabis-growing-apps-2026",
       "growdoc-vs-mastergrowbot-ai",
+      "how-to-take-better-cannabis-plant-diagnosis-photos",
       "yellow-leaves-on-cannabis-causes-and-fixes",
       "brown-spots-on-cannabis-leaves",
       "best-ai-plant-cameras-cannabis-growers-2026"
@@ -6631,6 +6644,10 @@ Use air-quality data as a habit trigger. If readings change suddenly, ask what c
       "best-cannabis-grow-tech-home-growers",
       "cannabis-vpd-guide",
       "flowering-humidity-chart-cannabis",
+      "cannabis-co2-monitor-guide",
+      "cannabis-air-quality-monitor-guide",
+      "cannabis-environment-monitor-vs-vpd-calculator",
+      "cannabis-grow-room-automation-beginners-sensors-before-controllers",
       "cannabis-botrytis-bud-rot",
       "best-ai-plant-cameras-cannabis-growers-2026",
     ],
@@ -6880,6 +6897,8 @@ Extra gadgets also create maintenance. Batteries, calibration, placement, cleani
       "best-cannabis-grow-tech-home-growers",
       "best-ai-plant-cameras-cannabis-growers-2026",
       "cannabis-grow-room-monitor-guide",
+      "cannabis-grow-room-automation-beginners-sensors-before-controllers",
+      "ai-cannabis-grow-hardware-cameras-sensors-data-tools",
       "best-cannabis-soil-moisture-ph-meters",
       "cannabis-vpd-guide",
     ],
@@ -7014,6 +7033,7 @@ Do not wipe away mildew, pests, residue, or leaf texture before taking the first
       "best-ai-plant-cameras-cannabis-growers-2026",
       "best-ai-plant-diagnosis-apps-cannabis",
       "best-ai-cannabis-growing-apps-2026",
+      "cannabis-plant-camera-vs-phone-camera",
       "best-cannabis-grow-tech-home-growers",
       "cannabis-vpd-guide",
     ],
@@ -7143,6 +7163,7 @@ Do not treat sensor readings as a replacement for inspection. A room can show ac
       "cannabis-grow-room-monitor-guide",
       "best-cannabis-grow-tech-home-growers",
       "cannabis-vpd-guide",
+      "cannabis-air-quality-monitor-guide",
       "flowering-humidity-chart-cannabis",
       "cannabis-botrytis-bud-rot",
       "best-cannabis-soil-moisture-ph-meters",
@@ -7952,6 +7973,8 @@ Scan the clearest plant photo in MasterGrowbot AI, then save readings and notes.
       "cannabis-grow-room-monitor-guide",
       "cannabis-environment-monitor-vs-vpd-calculator",
       "best-cannabis-grow-room-sensors-mold-heat-stress",
+      "cannabis-air-quality-monitor-guide",
+      "cannabis-vpd-with-co2",
       "best-cannabis-grow-tech-home-growers",
       "cannabis-grow-room-automation-beginners-sensors-before-controllers",
       "best-grow-room-tools-cannabis-beginners-2026",

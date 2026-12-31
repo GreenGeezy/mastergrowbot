@@ -80,6 +80,9 @@ export const growtechPilotGuide: GrowGuide = {
     "2x2-vs-4x2-grow-tent",
     "grow-tech-small-cannabis-grow-tents-tools-under-250",
     "100w-led-grow-light-buying-checklist",
+    "weed-growing-tips-beginners",
+    "grow-tent-kit-vs-buying-separately",
+    "best-grow-room-tools-cannabis-beginners-2026",
     "cannabis-grow-tech-kit-hardware-home-growers",
     "mastergrowbot-ai-pro-vs-premium-plans"
   ],

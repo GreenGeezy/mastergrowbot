@@ -134,6 +134,7 @@ Never try to wash, bake, decarboxylate, or extract moldy flower into butter or o
     'cannabis-botrytis-bud-rot',
     'powdery-mildew-cannabis-treatment',
     'cannabis-harvest-timing-trichomes',
+    'best-cannabis-trichome-camera-lens-options-harvest-timing',
     'cannabis-air-quality-monitor-guide',
     'what-to-do-after-cannabis-harvest-edibles-guide',
   ],

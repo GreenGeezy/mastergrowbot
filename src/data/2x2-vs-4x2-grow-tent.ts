@@ -84,6 +84,8 @@ export const growtechPilotGuide: GrowGuide = {
     "grow-tech-small-cannabis-grow-tents-tools-under-250",
     "ag1000-vs-spider-farmer-sf1000",
     "100w-led-grow-light-buying-checklist",
+    "grow-tent-kit-vs-buying-separately",
+    "grow-tent-setup-cost-under-400",
     "cannabis-grow-tech-kit-hardware-home-growers",
     "mastergrowbot-ai-pro-vs-premium-plans"
   ],

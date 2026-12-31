@@ -122,6 +122,7 @@ Whether you use butter or coconut oil, thorough mixing and uniform portioning ma
     'what-to-do-after-cannabis-harvest-edibles-guide',
     'best-apps-for-making-cannabis-edibles-at-home',
     'how-to-cure-cannabis',
+    'how-to-calculate-thc-mg-in-homemade-edibles',
     'trichomes-vs-mold-cannabis',
     'cannabis-harvest-timing-trichomes',
   ],

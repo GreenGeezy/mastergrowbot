@@ -18,6 +18,9 @@ export const publicPageLoaders = {
   VpdApp: () => import('@/pages/VpdApp'),
   EdibleRecipeFinder: () => import('@/pages/EdibleRecipeFinder'),
   EdibleDosageCalculator: () => import('@/pages/EdibleDosageCalculator'),
+  Contact: () => import('@/pages/Contact'),
+  PrivacyPolicy: () => import('@/pages/PrivacyPolicy'),
+  TermsOfService: () => import('@/pages/TermsOfService'),
 };
 export type PublicPageKey = keyof typeof publicPageLoaders;
 export type InitialPage = { key: PublicPageKey; component: ComponentType };
@@ -33,6 +36,9 @@ export const staticPublicRoutes: Record<string, PublicPageKey> = {
     '/vpd-app': 'VpdApp',
     '/edible-recipe-finder': 'EdibleRecipeFinder',
     '/edible-dosage-calculator': 'EdibleDosageCalculator',
+    '/contact': 'Contact',
+    '/privacy-policy': 'PrivacyPolicy',
+    '/terms-of-service': 'TermsOfService',
 };
 export function publicPageKey(path: string): PublicPageKey | undefined {
   return staticPublicRoutes[path] ?? (/^\/grow-guides\/[a-z0-9-]+$/.test(path) ? 'GrowGuideArticle' : undefined);

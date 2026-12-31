@@ -20,14 +20,14 @@ function CampaignCapture() {
 const LazyIndex = lazy(publicPageLoaders.Index);
 const LazyGrowWeek = lazy(publicPageLoaders.GrowWeek);
 const LazyNewsletter = lazy(publicPageLoaders.Newsletter);
-const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
-const TermsOfService = lazy(() => import("@/pages/TermsOfService"));
+const LazyPrivacyPolicy = lazy(publicPageLoaders.PrivacyPolicy);
+const LazyTermsOfService = lazy(publicPageLoaders.TermsOfService);
 const LazyGrowGuidesHub = lazy(publicPageLoaders.GrowGuidesHub);
 const LazyGrowGuideArticle = lazy(publicPageLoaders.GrowGuideArticle);
 const LazyVPDCalculator = lazy(publicPageLoaders.VPDCalculator);
 const LazyGrowLightCalculator = lazy(publicPageLoaders.GrowLightCalculator);
 const LazySymptomChecker = lazy(publicPageLoaders.SymptomChecker);
-const Contact = lazy(() => import("@/pages/Contact"));
+const LazyContact = lazy(publicPageLoaders.Contact);
 const LazyGrowTech = lazy(publicPageLoaders.GrowTech);
 const GrowTechCheckout = lazy(() => import("@/pages/GrowTechCheckout"));
 const GrowTechThankYou = lazy(() => import("@/pages/GrowTechThankYou"));
@@ -77,6 +77,9 @@ const App = ({ initialPage }: { initialPage?: InitialPage }) => {
   const EdibleRecipeFinder = initialPage?.key === 'EdibleRecipeFinder' ? initialPage.component : LazyEdibleRecipeFinder;
   const EdibleDosageCalculator = initialPage?.key === 'EdibleDosageCalculator' ? initialPage.component : LazyEdibleDosageCalculator;
   const LensKit = initialPage?.key === 'LensKit' ? initialPage.component : LazyLensKit;
+  const Contact = initialPage?.key === 'Contact' ? initialPage.component : LazyContact;
+  const PrivacyPolicy = initialPage?.key === 'PrivacyPolicy' ? initialPage.component : LazyPrivacyPolicy;
+  const TermsOfService = initialPage?.key === 'TermsOfService' ? initialPage.component : LazyTermsOfService;
   return (
     <TooltipProvider>
       <SurfaceLight />

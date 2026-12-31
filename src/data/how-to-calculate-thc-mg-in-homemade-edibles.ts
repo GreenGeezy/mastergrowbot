@@ -234,6 +234,7 @@ Disclosure: MasterGrowbot AI publishes this guide and develops both MasterGrowbo
     'what-to-do-after-cannabis-harvest-edibles-guide',
     'best-apps-for-making-cannabis-edibles-at-home',
     'how-to-cure-cannabis',
+    'cannabutter-vs-cannabis-coconut-oil-edibles',
     'cannabis-harvest-timing-trichomes',
   ],
 };
